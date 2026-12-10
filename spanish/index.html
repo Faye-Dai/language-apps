@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palabras</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#9c1c14">
+<link href="fonts/fonts.css" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Palabras">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+/* VOICE everyday learning: warm, encouraging, clear
+   IDEA a glazed Spanish ceramic tile (azulejo): each word is its own tile
+   PICTURE the large word tile with eight-point star corners, centred in every mode
+   COLOUR white glaze, pimentón red for "el" and structure, saffron for "la" and actions
+   TYPE Alegreya for Spanish words + Nunito Sans for everything else
+   LAYOUT red header band with stats and tabs; one column of tile + controls; bottom tab bar on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0e0c);--ink:light-dark(#2a1210,#f8ece8);--soft:light-dark(#6e4c45,#cfaea6);--blue:light-dark(#b3261e,#ff8f80);--band:#9c1c14;--tile:light-dark(#fdf4f0,#2b1613);--line:light-dark(#efd3c9,#4d2b25);--or:light-dark(#f0a500,#ffc247);--ok:light-dark(#1b7a3e,#5fd38a);--bad:light-dark(#c0272d,#ff7b7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.nl{font-family:Alegreya,Georgia,serif;font-weight:500}
+header{background:var(--band);color:#fff;padding:14px max(5vw,16px) 0}
+.hrow{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font:700 30px/1.05 Alegreya,Georgia,serif;letter-spacing:-.02em;margin-right:auto}
+.stat{display:flex;gap:6px;align-items:baseline;white-space:nowrap}.stat b{font-size:20px}.stat span{opacity:.85;font-size:14px}
+nav{max-width:880px;margin:10px auto 0;display:flex;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:600;opacity:.85}
+nav a.on{background:var(--bg);color:var(--blue);opacity:1}
+main{max-width:880px;margin:0 auto;padding:22px max(5vw,16px) 40px}
+h1{font:400 clamp(26px,5vw,36px)/1.08 Alegreya,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:18px;margin:28px 0 10px}
+.muted{color:var(--soft)}.small{font-size:14px}
+.btn{min-height:44px;padding:10px 18px;border-radius:12px;border:2px solid var(--blue);background:transparent;color:var(--blue);font-weight:700;cursor:pointer}
+.btn.pri{background:var(--blue);color:var(--bg)}.btn.or{background:var(--or);border-color:var(--or);color:#2a1210}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.btn:active{transform:translateY(1px)}.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,input,textarea{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:16px}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+.tile{position:relative;background:var(--tile);border:2px solid var(--line);border-radius:6px;padding:clamp(26px,5vw,44px) clamp(20px,5vw,48px);margin:16px 0;box-shadow:inset 0 0 0 8px var(--bg),inset 0 0 0 10px var(--line)}
+.tile svg.c{position:absolute;width:46px;height:46px;color:var(--blue);opacity:.9}
+.c1{top:12px;left:12px}.c2{top:12px;right:12px;transform:scaleX(-1)}.c3{bottom:12px;left:12px;transform:scaleY(-1)}.c4{bottom:12px;right:12px;transform:scale(-1)}
+.center{text-align:center}
+.word{font-size:clamp(38px,9vw,64px);line-height:1.05;letter-spacing:-.02em;margin:6px 0;overflow-wrap:anywhere}
+.art{display:inline-block;font:700 15px/1 "Nunito Sans",sans-serif;padding:6px 10px;border-radius:99px;vertical-align:middle;color:#fff;background:var(--blue)}
+.art.la{background:var(--or);color:#2a1210}.art.both{background:var(--soft)}
+.en{font-size:22px;font-weight:600}
+.say{border:0;background:transparent;color:var(--blue);cursor:pointer;width:44px;height:44px;border-radius:50%;vertical-align:middle}
+.say:hover{background:var(--line)}.say svg{width:24px;height:24px}
+.ex{margin:18px auto 0;max-width:520px;border-top:1px solid var(--line);padding-top:14px}
+.ex .nl{font-size:19px}
+.hook{margin:16px auto 0;max-width:520px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.hook b{color:var(--blue);display:block;font-size:14px}
+.veil .mean{display:none}.unveil{display:none}.veil .unveil{display:inline-flex}
+.chip{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.chip.m{color:var(--ok);border-color:var(--ok)}
+.today{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.big{font:400 clamp(48px,10vw,72px)/1 Alegreya,Georgia,serif;color:var(--blue)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:10px}
+.days i{aspect-ratio:1;border-radius:3px;background:var(--line)}.days i.y{background:var(--blue)}.days i.t{outline:2px solid var(--or);outline-offset:1px}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--blue)}
+.meter i.l{background:color-mix(in srgb,var(--blue) 35%,transparent)}
+.decks{display:grid;gap:10px}
+.deck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:12px}
+.deck .meter{grid-column:1}.deck .acts{grid-row:1/3;grid-column:2;display:flex;gap:8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.opt{min-height:56px;font-size:19px;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;cursor:pointer;text-align:center}
+.opt:hover{border-color:var(--blue)}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.play{width:96px;height:96px;border-radius:50%;border:0;background:var(--blue);color:var(--bg);cursor:pointer;margin:10px auto 0;display:grid;place-items:center}.play svg{width:44px;height:44px}
+.ans{width:100%;max-width:420px;font-size:20px;text-align:center}
+.fb{margin-top:18px;padding:14px;border-radius:10px;font-weight:600}
+.fb.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.fb.no{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.prog{height:6px;background:var(--line);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--or);transition:width .3s}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft)}.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form .full{grid-column:1/-1}.form input,.form select,.form textarea{width:100%}
+.note{font-size:13px;color:var(--soft);margin-top:30px}
+.paper{white-space:pre-wrap;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px auto;max-width:560px;font-size:17px;box-shadow:3px 3px 0 var(--line)}
+.snline{min-height:56px;border-bottom:2px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:8px 0}
+.snbag{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.tilew{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}.tilew.used{opacity:.25;border-style:dashed}
+.gap{display:inline-block;min-width:3em;border-bottom:3px solid var(--or);color:var(--blue)}
+.kb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.kbk{min-width:40px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--tile);font:500 19px Alegreya,Georgia,serif;cursor:pointer;color:var(--ink)}.kbk:hover{border-color:var(--blue)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:2px solid var(--line);border-radius:12px;padding:12px 14px}.kpi b{display:block;font:400 clamp(28px,6vw,38px)/1.1 Alegreya,Georgia,serif;color:var(--blue)}.kpi span{font-size:14px;color:var(--soft)}
+.fig{position:relative;height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:13px "Nunito Sans",sans-serif;fill:var(--soft)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:8px;white-space:nowrap;display:none;z-index:2}
+.bars{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;align-items:end;height:140px;border-bottom:1px solid var(--line)}
+.bars div{display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start;gap:0}.bars i{display:block;background:var(--blue);border-radius:0}.bars i.w{background:var(--or);margin-bottom:2px}.bars i:last-child{border-radius:3px 3px 0 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:6px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap}.confirm.on{display:flex}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){
+ header{padding-top:12px}nav{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:5;background:var(--band);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px 5px calc(5px + env(safe-area-inset-bottom))}nav a{border-radius:10px;padding:8px 2px;text-align:center;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ main{padding-bottom:110px}header{padding-bottom:12px}
+ .today{grid-template-columns:minmax(0,1fr)}
+ .deck{grid-template-columns:minmax(0,1fr)}.deck .acts{grid-row:auto;grid-column:1}
+ .form{grid-template-columns:minmax(0,1fr)}
+ .opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:50px}
+ .tile{padding:44px 18px}.tile svg.c{width:28px;height:28px}.c1{top:10px;left:10px}.c2{top:10px;right:10px}.c3{bottom:10px;left:10px}.c4{bottom:10px;right:10px}
+ table{font-size:14px}.hide-s{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="orn" viewBox="0 0 46 46"><path d="M2 2L24 2L13 6.6L17.6 17.6L6.6 13L2 24Z" fill="currentColor"/><path d="M2 31A29 29 0 0 0 31 2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 38A36 36 0 0 0 38 2" fill="none" stroke="var(--or)" stroke-width="2"/><path d="M33 27l4 6-4 6-4-6z" fill="var(--or)"/></symbol><symbol id="spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol></defs></svg>
+<header>
+ <div class="hrow"><div class="brand">Palabras</div>
+  <div class="stat"><b id="sStreak">0</b><span>day streak</span></div>
+  <div class="stat"><b id="sMast">0</b><span id="sMastOf">mastered</span></div>
+ </div>
+ <nav id="nav"><a href="#today">Today</a><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#sentences">Sentences</a><a href="#grammar">Verbs</a><a href="#exam">Exam</a><a href="#words">Words</a><a href="#progress">Progress</a></nav>
+</header>
+<main id="main"><p class="muted">Loading your words…</p></main>
+<script src="words.js"></script>
+<script src="exam.js"></script>
+<script src="grammar.js"></script>
+<script>
+{
+const IV=[0,1,2,4,7,15,30,60],MASTER=5,KEY="palabras-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const pad=n=>String(n).padStart(2,"0");
+const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>dstr(new Date());
+const addDays=n=>{const d=new Date();return dstr(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const corners='<svg class="c c1"><use href="#orn"/></svg><svg class="c c2"><use href="#orn"/></svg><svg class="c c3"><use href="#orn"/></svg><svg class="c c4"><use href="#orn"/></svg>';
+const spk=(t,lbl)=>`<button class="say" data-say="${esc(t)}" aria-label="${esc(lbl||"Listen")}"><svg><use href="#spk"/></svg></button>`;
+
+const DECKS=window.DECKS.concat([{id:"m",name:"My words"}]);
+/* Field names: nl = the Spanish word, exn = Spanish example (kept from the shared app code). */
+const autoPl=x=>{if(/[aeiouáéóíú]$/i.test(x))return x+"s";if(/z$/.test(x))return x.slice(0,-1)+"ces";if(/ión$/.test(x))return x.slice(0,-3)+"iones";if(/[áéóú][ns]$/.test(x))return x.slice(0,-2)+x.slice(-2,-1).normalize("NFD")[0]+x.slice(-1)+"es";return x+"es"};
+const IDS=new Set();const BASE=window.WORDS_RAW.trim().split("\n").map(l=>{const [deck,nl,art,en,exn,exe,hook,p]=l.split("|");let pl="";if(art&&p!=="-")pl=p||(nl.includes(" ")?"":autoPl(nl));let id=deck+":"+nl;if(IDS.has(id))id+="#"+(art||"2");IDS.add(id);return {id,deck,nl,art,en,exn,exe,hook,pl}});
+const plArt=w=>w.art==="la"?"las":w.art==="el"?"los":"los/las";
+const plFull=(w,x)=>/^(los|las) /.test(x)?x:plArt(w)+" "+x;
+const plText=w=>w.pl?w.pl.split(";").map(x=>plFull(w,x)).join(" or "):"";
+const spoken=w=>(w.art?w.art.split("/")[0]+" ":"")+w.nl;
+const artCls=a=>a==="el/la"?"both":a;
+const gendered=w=>w.art==="el"||w.art==="la";
+const kb=id=>`<div class="kb" role="group" aria-label="Spanish letters">${"á é í ó ú ü ñ ¿ ¡".split(" ").map(c=>`<button type="button" class="kbk" data-ins="${c}" data-for="${id}">${c}</button>`).join("")}</div>`;
+
+let S={v:1,t:0,srs:{},days:{},mine:[],learn:{},pdeck:"all",pmode:"mix"};
+try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j&&j.v)S=Object.assign(S,j)}catch(e){}
+const all=()=>BASE.concat(S.mine||[]);
+const byId=id=>all().find(w=>w.id===id);
+const isMist=w=>!!(S.srs[w.id]&&S.srs[w.id].m);
+const inDeck=d=>all().filter(w=>d==="all"||(d==="mist"?isMist(w):w.deck===d));
+const full=w=>(w.art?w.art+" ":"")+w.nl;
+
+/* ---------- saving: this device only (offline version) ---------- */
+let timer=0,sync="Your progress is saved on this device only. Back it up with Export progress in the Words tab";
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+function save(){S.t=Date.now();const keep=Object.keys(S.days).sort().slice(-90);S.days=Object.fromEntries(keep.map(k=>[k,S.days[k]]));if(S.log){const lk=Object.keys(S.log).sort().slice(-400);S.log=Object.fromEntries(lk.map(k=>[k,S.log[k]]))}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}stats()}
+let IMP=null;
+async function exportProgress(){const name="palabras-progress-"+today()+".json";const text=JSON.stringify(Object.assign({app:"palabras"},S));
+ try{const file=new File([text],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);impMsg("Saved "+name+" to your downloads.")}
+function impMsg(m){const n=$("#impMsg");if(n)n.textContent=m}
+function readImport(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||!j.v||!j.srs||typeof j.srs!=="object")throw 0;if(j.app&&j.app!=="palabras")return impMsg("That file is from a different app.");IMP=j;const n=Object.keys(j.srs).length,d=j.t?new Date(j.t).toLocaleDateString():"an unknown date";$("#impQ").textContent=`Replace the progress on this device with this file (${n} words started, saved ${d})?`;$("#impC").classList.add("on");impMsg("")}catch(e){IMP=null;impMsg("That file isn't a progress file from Palabras.")}};r.onerror=()=>impMsg("Couldn't read that file.");r.readAsText(file)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;
+ if(b.id==="exp")exportProgress();
+ else if(b.id==="imp"){const f=$("#impF");f.value="";f.click()}
+ else if(b.id==="impN"){IMP=null;$("#impC").classList.remove("on")}
+ else if(b.id==="impY"&&IMP){const j=IMP;IMP=null;delete j.app;S=Object.assign({v:1,t:0,srs:{},days:{},mine:[],learn:{},pdeck:"all",pmode:"mix"},j);save();route();toast("Progress imported.")}});
+document.addEventListener("change",e=>{if(e.target.id==="impF")readImport(e.target.files&&e.target.files[0])});
+
+/* ---------- speech: Spanish voices installed on the device ---------- */
+let VOICES=[];
+function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>(b.localService-a.localService)||((/es.ES/i.test(b.lang))-(/es.ES/i.test(a.lang))))}catch(e){VOICES=[]}const sel=$("#pVoice");if(sel)sel.innerHTML=voiceOpts();const h=$("#pVoiceHelp");if(h)h.innerHTML=voiceHelp()}
+try{loadVoices();speechSynthesis.addEventListener("voiceschanged",loadVoices)}catch(e){}
+function nlVoice(){if(S.voice&&S.voice!=="auto"){const v=VOICES.find(v=>v.name===S.voice);if(v)return v}return VOICES[0]||null}
+const voiceOpts=()=>[`<option value="auto">Automatic (fastest available)</option>`].concat(VOICES.map(v=>`<option value="${esc(v.name)}"${S.voice===v.name?" selected":""}>${esc(v.name)} · ${v.localService?"on this device, instant":"online"}</option>`)).join("");
+const IOSVOICE="On iPhone: open Settings, then Accessibility, then Spoken Content, then Voices, then Spanish, and download a voice (for example Spanish (Spain)). Then reopen this app.";
+const voiceHelp=()=>VOICES.length?`Voices "on this device" play instantly, even offline. Online voices need internet.`:`<b>No Spanish voice found on this device, so words can't be read aloud.</b> ${IOSVOICE}`;
+function toast(m){let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");el.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:9;max-width:90vw;text-align:center";document.body.appendChild(el)}el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",4000)}
+function browserSay(t,v,onFail){try{if(!window.speechSynthesis)return onFail();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(v){u.voice=v;u.lang=v.lang}else u.lang="es-ES";u.rate=.9;let started=false;u.onstart=()=>{started=true};u.onerror=()=>{if(!started)onFail()};speechSynthesis.speak(u);setTimeout(()=>{if(!started&&!speechSynthesis.speaking){try{speechSynthesis.cancel()}catch(e){}onFail()}},3000)}catch(e){onFail()}}
+let warned=false;const noSound=()=>!warned&&(warned=true)&&toast(VOICES.length?"Sound didn't play. Check your volume and the silent switch.":"No Spanish voice is installed on this device. "+IOSVOICE);
+function say(t){browserSay(t,nlVoice(),noSound)}
+
+/* ---------- spaced repetition ---------- */
+function grade(id,ok){const e=Object.assign({b:0,c:0,w:0},S.srs[id]);if(ok){e.b=Math.min(e.b+1,IV.length-1);e.c++;e.k=(e.k||0)+1;if(e.m&&e.k>=2)e.m=false}else{e.b=0;e.w++;e.m=true;e.k=0}e.d=addDays(IV[e.b]);S.srs[id]=e;const t=today();S.days[t]=(S.days[t]||0)+1;const g=logDay(t);g.a++;if(ok)g.r++;save()}
+function logDay(t){S.log=S.log||{};const g=S.log[t]=Object.assign({a:0,r:0},S.log[t]);const ws=all();g.L=ws.filter(w=>S.srs[w.id]).length;g.M=ws.filter(w=>S.srs[w.id]&&S.srs[w.id].b>=MASTER).length;return g}
+const status=w=>{const e=S.srs[w.id];return !e?"new":e.b>=MASTER?"mastered":"learning"};
+const isDue=w=>{const e=S.srs[w.id];return e&&e.d<=today()};
+function streak(){let n=0,d=new Date();if(!S.days[today()])d.setDate(d.getDate()-1);while(S.days[dstr(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function stats(){const m=all().filter(w=>status(w)==="mastered").length;$("#sStreak").textContent=streak();$("#sMast").textContent=m;$("#sMastOf").textContent="of "+all().length+" mastered";const n=$("#sync");if(n)n.textContent=sync}
+
+/* ---------- answer checking ---------- */
+const strip=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/\([^)]*\)/g," ").replace(/[.,!?¿¡'"’]/g,"").replace(/\s+/g," ").trim();
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const room=s=>s.length<=3?0:s.length<=6?1:2;
+function check(input,w,toNl){let g=strip(input);if(!g)return {ok:false};
+ if(toNl){let note="";const m=g.match(/^(el|la|los|las|un|una) (.+)$/);if(m&&w.art){g=m[2];const a={un:"el",una:"la",los:"el",las:"la"}[m[1]]||m[1];if(!w.art.split("/").includes(a)&&!w.art.split("/").includes(m[1]))note=`Right word, but it's “${w.art}”: ${full(w)}.`}
+  const raw=input.trim().toLowerCase().replace(/^(el|la|los|las|un|una)\s+/,"").replace(/[.,!?¿¡]/g,"").replace(/\s+/g," ");
+  const t=strip(w.nl),d=lev(g,t);if(d===0){if(raw!==w.nl.toLowerCase().replace(/[.,!?¿¡]/g,""))note=(note?note+" ":"")+`Watch the accents: it's spelled “${w.nl}”.`;return {ok:true,note}}if(d<=room(t))return {ok:true,note:(note?note+" ":"")+`Small typo: it's spelled “${w.nl}”.`};return {ok:false}}
+ const alts=w.en.split(/[;\/]/).map(a=>strip(a).replace(/^(to|a|an|the) /,"")).filter(Boolean);g=g.replace(/^(to|a|an|the) /,"");let best=99,hit="";
+ for(const a of alts){const d=lev(g,a);if(d<best){best=d;hit=a}}
+ if(best===0)return {ok:true,note:alts.length>1?`All meanings: ${w.en.replace(/;/g,",")}.`:""};if(best<=room(hit))return {ok:true,note:`Small typo: “${hit}”.`};return {ok:false}}
+
+function checkPl(input,w){const g=strip(input).replace(/^(los|las) /,"");if(!g)return {ok:false};let best=99,hit="";for(const a of w.pl.split(";").map(strip)){const d=lev(g,a);if(d<best){best=d;hit=a}}
+ if(best===0)return {ok:true,note:w.pl.includes(";")?`Both are fine: ${plText(w)}.`:""};if(best<=room(hit))return {ok:true,note:`Small typo: it's spelled “${plArt(w)} ${hit}”.`};return {ok:false}}
+/* ---------- views ---------- */
+const deckSel=(id,val,withAll)=>`<select id="${id}">${withAll?`<option value="all">All decks</option><option value="mist"${val==="mist"?" selected":""}>My mistakes (${all().filter(isMist).length})</option>`:""}${DECKS.filter(d=>d.id!=="m"||(S.mine||[]).length).map(d=>`<option value="${d.id}"${d.id===val?" selected":""}>${esc(d.name)}</option>`).join("")}</select>`;
+function hookHtml(h){if(!h)return"";const r=h.startsWith("R:"),t=h.replace(/^[RT]:/,"");return `<div class="hook"><b>${r?"Word root":"Memory trick"}</b>${esc(t)}</div>`}
+function cardHtml(w,extra,veil){return `<div class="tile center${veil?" veil":""}">${corners}
+ <div>${w.art?`<span class="art ${artCls(w.art)}">${w.art}</span> `:""}<span class="chip${status(w)==="mastered"?" m":""}">${status(w)}</span></div>
+ <div class="word nl">${esc(w.nl)} ${spk(spoken(w),"Listen to "+w.nl)}</div>
+ <div class="mean"><div class="en">${esc(w.en.replace(/;/g,","))}</div>${w.pl?`<div class="muted small" style="margin-top:4px">Plural: <span class="nl" style="font-size:16px;color:var(--ink)">${esc(plText(w))}</span></div>`:""}</div>
+ <button class="btn pri unveil" id="lShow" style="margin:12px auto 0">Show meaning</button>
+ ${w.exn?`<div class="ex"><div class="nl">${esc(w.exn)} ${spk(w.exn,"Listen to the example")}</div><div class="muted mean">${esc(w.exe)}</div></div>`:""}
+ <div class="mean">${hookHtml(w.hook)}</div>${extra||""}</div>`}
+
+function vToday(){const mc=all().filter(isMist).length,due=all().filter(isDue).length,news=all().filter(w=>!S.srs[w.id]).length,m=all().filter(w=>status(w)==="mastered").length;
+ const cells=[];for(let i=13;i>=0;i--){const k=addDays(-i);cells.push(`<i class="${S.days[k]?"y":""}${i===0?" t":""}" title="${k}${S.days[k]?": "+S.days[k]+" answers":""}"></i>`)}
+ const st=streak();
+ return `<div class="tile">${corners}<div class="today">
+ <div><h1>${due?`${due} word${due>1?"s":""} to review today`:S.t?"You're all caught up":"¡Hola! Let's start"}</h1>
+  <p class="muted">${due?"Words you missed come back sooner. Words you know wait longer.":news?`Learn a few new words, then practise them. ${news} new words are waiting.`:"Every word is learned. Practise extra any time."}</p>
+  <div class="row"><a class="btn or" href="#practice" id="goP" style="text-decoration:none;display:inline-flex;align-items:center">${due?"Review now":"Practise"}</a><a class="btn" href="#learn" style="text-decoration:none;display:inline-flex;align-items:center">Learn new words</a>${mc?`<button class="btn" data-prac="mist">Practise mistakes (${mc})</button>`:""}</div></div>
+ <div><div class="big">${st}</div><div class="muted">day${st===1?"":"s"} in a row</div><div class="days">${cells.join("")}</div>
+  <div class="small muted" style="margin-top:12px">Today ${Math.min(S.days[today()]||0,9999)} of ${S.goal||20} answers${(S.days[today()]||0)>=(S.goal||20)?" · goal reached!":""}</div><div class="meter" style="margin-bottom:4px"><i style="width:${Math.min(100,100*(S.days[today()]||0)/(S.goal||20))}%;background:var(--or)"></i></div>
+  <div class="small muted" style="margin-top:8px">${m} of ${all().length} mastered</div><div class="meter"><i style="width:${(100*m/all().length).toFixed(1)}%"></i></div></div>
+ </div></div>
+ <h2>Decks</h2><div class="decks">${DECKS.map(d=>{const ws=inDeck(d.id);if(!ws.length)return"";const L=ws.filter(w=>S.srs[w.id]).length,M=ws.filter(w=>status(w)==="mastered").length,D=ws.filter(isDue).length;
+  return `<div class="deck"><div><b>${esc(d.name)}</b> <span class="small muted">${ws.length} words · ${L} started · ${M} mastered${D?` · <b style="color:var(--or)">${D} due</b>`:""}</span></div>
+  <div class="meter" title="${M} mastered, ${L} started"><i style="width:${100*M/ws.length}%;float:left"></i><i class="l" style="width:${100*(L-M)/ws.length}%;float:left"></i></div>
+  <div class="acts"><button class="btn" data-learn="${d.id}">Learn</button><button class="btn pri" data-prac="${d.id}">Practise</button></div></div>`}).join("")}</div>
+ <p class="note"><span id="sync">${sync}</span>. Tip: on iPhone, open this page in Safari and choose Share, then Add to Home Screen, to use it like an app.</p>`}
+
+let L={deck:null,i:0};
+function vLearn(){const d=L.deck||S.lastDeck||"g";L.deck=d;const ws=inDeck(d);if(!ws.length)return `<h1>Learn</h1><p>No words in this deck yet.</p>`;
+ L.i=Math.max(0,Math.min(S.learn[d]??ws.findIndex(w=>!S.srs[w.id]),ws.length-1));if(L.i<0)L.i=0;const w=ws[L.i];
+ return `<div class="row" style="justify-content:space-between"><h1>Learn</h1>${deckSel("lDeck",d)}</div>
+ <div class="prog"><i style="width:${100*(L.i+1)/ws.length}%"></i></div><div class="small muted" style="margin-top:6px">Card ${L.i+1} of ${ws.length} · tap the speaker to hear it</div>
+ ${cardHtml(w,"",S.selftest)}
+ <label style="display:flex;gap:10px;align-items:center;justify-content:center;font-weight:400;font-size:15px;min-height:44px;margin:-4px 0 8px"><input type="checkbox" id="lSelf" style="min-height:0;width:22px;height:22px"${S.selftest?" checked":""}> Test yourself: hide the meaning until I tap</label>
+ <div class="row" style="justify-content:center"><button class="btn" id="lPrev"${L.i?"":" disabled"}>← Back</button><button class="btn" id="lKnow">I know this</button><button class="btn pri" id="lNext">Got it, next →</button></div>
+ <p class="center small muted">“Got it” adds the word to your practice. “I know this” schedules it for a later check.</p>`}
+function learnMark(know){const ws=inDeck(L.deck),w=ws[L.i];if(!S.srs[w.id])S.srs[w.id]=know?{b:3,c:1,w:0,d:addDays(IV[3])}:{b:0,c:0,w:0,d:today()};S.learn[L.deck]=Math.min(L.i+1,ws.length-1);S.lastDeck=L.deck;logDay(today());save();if(L.i+1>=ws.length){$("#main").innerHTML=`<div class="tile center">${corners}<h1>Deck done!</h1><p>You've seen all ${ws.length} words in ${esc(DECKS.find(d=>d.id===L.deck).name)}.</p><div class="row" style="justify-content:center"><button class="btn or" data-prac="${L.deck}">Practise them now</button></div></div>`;return}route()}
+
+/* practice session */
+let P=null;
+const MODES=[["mix","Mixed (recommended)"],["mc_en","Choose: English → Spanish"],["mc_nl","Choose: Spanish → English"],["ty_en","Type: English → Spanish"],["ty_nl","Type: Spanish → English"],["ls","Listen: type what you hear"],["pl","Plurals: type the plural"],["art","el or la?"]];
+function pickType(w,mode){if(mode!=="mix")return mode;const b=(S.srs[w.id]||{b:0}).b,r=Math.random();if(gendered(w)&&r<.15)return "art";if(w.pl&&b>=2&&r<.28)return "pl";if(b<=1)return r<.6?"mc_en":"mc_nl";if(b<=3)return ["mc_en","ty_nl","ty_en","ls"][Math.floor(Math.random()*4)];return r<.4?"ty_en":r<.75?"ty_nl":"ls"}
+function startPractice(deck,mode){S.pdeck=deck;S.pmode=mode;let pool=inDeck(deck);if(mode==="art")pool=pool.filter(gendered);if(mode==="pl")pool=pool.filter(w=>w.pl);
+ if(deck==="mist"){if(!pool.length){P=null;$("#main").innerHTML=`<div class="tile center">${corners}<h1>No mistakes to fix</h1><p class="muted">${all().some(isMist)?"None of your mistakes fit this exercise. Try Mixed.":"Words you get wrong collect here until you answer them right twice in a row."}</p><div class="row" style="justify-content:center"><a class="btn pri" href="#today" style="text-decoration:none;display:inline-flex;align-items:center">Back to today</a></div></div>`;return}
+  P={q:shuffle(pool).slice(0,15).map(w=>({w,type:pickType(w,mode)})),i:0,right:0,missed:[],extra:false,mist:true,answered:false};P.total=P.q.length;save();renderQ();return}
+ const due=pool.filter(isDue).sort((a,b)=>S.srs[a.id].d<S.srs[b.id].d?-1:1).slice(0,12);let q=due.slice();
+ if(q.length<10){const fresh=pool.filter(w=>!S.srs[w.id]).slice(0,Math.max(0,Math.min(q.length?5:8,10-q.length)));q=q.concat(fresh)}
+ let extra=false;if(q.length<6){const rest=shuffle(pool.filter(w=>S.srs[w.id]&&!q.includes(w))).sort((a,b)=>S.srs[a.id].b-S.srs[b.id].b).slice(0,10-q.length);if(rest.length&&!q.length)extra=true;q=q.concat(rest)}
+ q=shuffle(q).map(w=>({w,type:pickType(w,mode)}));P={q,i:0,right:0,missed:[],extra,answered:false,total:q.length};save();renderQ()}
+function vPractice(){return `<h1>Practice</h1><p class="muted">Due words first, then up to five new ones. About 10 questions a round. Pick “My mistakes” to drill only the words you got wrong.</p>
+ <div class="tile">${corners}<div class="form"><div><label for="pDeck">Deck</label>${deckSel("pDeck",S.pdeck,true)}</div><div><label for="pMode">Exercise</label><select id="pMode">${MODES.map(([k,n])=>`<option value="${k}"${k===S.pmode?" selected":""}>${n}</option>`).join("")}</select></div>
+ <div class="full"><label for="pVoice">Spanish voice</label><div class="row"><select id="pVoice" style="flex:1 1 240px">${voiceOpts()}</select><button class="btn" type="button" id="pVoiceTest">Test</button></div><div class="small muted" id="pVoiceHelp" style="margin-top:4px">${voiceHelp()}</div></div>
+ <div class="full"><label style="display:flex;gap:10px;align-items:center;font-weight:400;font-size:16px;min-height:44px"><input type="checkbox" id="pAuto" style="min-height:0;width:22px;height:22px"${S.auto!==false?" checked":""}> Play Spanish audio automatically</label></div>
+ <div class="full"><button class="btn or" id="pGo">Start a round</button></div></div></div>
+ <p class="small muted">Typing forgives small typos and accents, and tells you the right spelling. Accents are optional when you type, but you'll see the right spelling. For Spanish answers you can add the article (el, la, un, una) or leave it out. Use the letter buttons for á, é, ñ and the others.</p>`}
+function renderQ(){const it=P.q[P.i];if(!it)return endRound();const w=it.w,t=it.type;P.answered=false;
+ const head=`<div class="row" style="justify-content:space-between"><h1>Practice</h1><button class="btn" id="pQuit">End round</button></div><div class="prog"><i style="width:${100*P.i/P.q.length}%"></i></div>`;
+ if(!S.srs[w.id]&&!it.intro){$("#main").innerHTML=head+`<div class="small muted" style="margin-top:6px">New word: study it, then answer a question about it</div>`+cardHtml(w,`<div class="row" style="justify-content:center;margin-top:18px"><button class="btn or" id="qIntro">Quiz me →</button></div>`);$("#qIntro").focus({preventScroll:true});return}
+ let prompt="",body="";
+ if(t==="art"){prompt="el or la?";body=`<div class="word nl">${esc(w.nl)}</div><div class="muted">${esc(w.en)}</div><div class="opts" style="max-width:420px;margin-inline:auto"><button class="opt" data-art="el">el</button><button class="opt" data-art="la">la</button></div>`}
+ else if(t==="mc_en"||t==="mc_nl"){const toNl=t==="mc_en";let pool=all().filter(x=>x.id!==w.id&&x.nl!==w.nl&&x.en!==w.en);const same=shuffle(pool.filter(x=>x.deck===w.deck));const opts=shuffle([w].concat((same.length>=3?same:shuffle(pool)).slice(0,3)));
+  prompt=toNl?"Choose the Spanish word":"Choose the English meaning";body=`<div class="${toNl?"word":"word nl"}" style="${toNl?"font-size:clamp(30px,7vw,44px)":""}">${esc(toNl?w.en.replace(/;/g,","):w.nl)}${toNl?"":" "+spk(spoken(w))}</div><div class="opts">${opts.map(o=>`<button class="opt${toNl?" nl":""}" data-opt="${esc(o.id)}">${esc(toNl?full(o):o.en.replace(/;/g,","))}</button>`).join("")}</div>`}
+ else if(t==="pl"){prompt="Type the plural";body=`<div class="word nl">${esc(full(w))}</div><div class="muted">${esc(w.en.replace(/;/g,","))}</div>
+  <form id="tyF" style="margin-top:18px"><input id="tyIn" class="ans nl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="los … / las …" aria-label="Plural">${kb("tyIn")}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" type="button" id="tySkip">I don't know</button><button class="btn pri">Check</button></div></form>`}
+ else if(t==="ls"){prompt="Listen and type the Spanish word";body=`<button class="play" data-say="${esc(spoken(w))}" aria-label="Play the word again"><svg><use href="#spk"/></svg></button><div class="small muted" style="margin-top:6px">Tap to hear it again</div>
+  <form id="tyF" style="margin-top:18px"><input id="tyIn" class="ans nl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="What did you hear?" aria-label="Your answer">${kb("tyIn")}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" type="button" id="tySkip">I don't know</button><button class="btn pri">Check</button></div></form>`}
+ else{const toNl=t==="ty_en";prompt=toNl?"Type the Spanish word":"Type the English meaning";body=`<div class="${toNl?"word":"word nl"}" style="${toNl?"font-size:clamp(30px,7vw,44px)":""}">${esc(toNl?w.en.replace(/;/g,","):w.nl)}${toNl?"":" "+spk(spoken(w))}</div>
+  <form id="tyF" style="margin-top:18px"><input id="tyIn" class="ans${toNl?" nl":""}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${toNl?"Spanish":"English"}" aria-label="Your answer">${toNl?kb("tyIn"):""}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" type="button" id="tySkip">I don't know</button><button class="btn pri">Check</button></div></form>`}
+ $("#main").innerHTML=head+`<div class="small muted" style="margin-top:6px">Question ${P.i+1} of ${P.q.length}${P.mist?" · my mistakes":P.extra?" · extra practice":""}${!S.srs[w.id]?" · new word":""}</div>
+ <div class="tile center" id="qT">${corners}<div class="muted small" style="font-weight:700">${prompt}</div>${body}<div id="fb"></div></div>`;
+ const inp=$("#tyIn");if(inp)inp.focus();if(S.auto!==false&&(t==="mc_nl"||t==="ty_nl"||t==="ls"))say(spoken(w))}
+function answer(ok,note,yours){if(P.answered)return;P.answered=true;const it=P.q[P.i],w=it.w;P.prev=S.srs[w.id]?Object.assign({},S.srs[w.id]):null;grade(w.id,ok);if(ok)P.right++;else{if(!P.missed.includes(w))P.missed.push(w);if(!it.again)P.q.push({w,type:w.art&&it.type==="art"?"art":"mc_en",again:true})}
+ const f=$("#fb");f.innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"¡Muy bien! Correct.":"Not quite."}${yours&&!ok?` You wrote “${esc(yours)}”.`:""}${note?`<div style="font-weight:400;color:var(--ink)">${esc(note)}</div>`:""}</div>
+ <div style="margin-top:10px"><span class="nl" style="font-size:26px">${esc(full(w))}</span> ${spk(spoken(w))} <span class="muted">= ${esc(w.en.replace(/;/g,","))}</span></div>${w.pl?`<div class="small muted">Plural: <span class="nl" style="font-size:17px;color:var(--ink)">${esc(plText(w))}</span> ${spk(plText(w).split(" or ")[0].replace("los/las","los"),"Listen to the plural")}</div>`:""}
+ ${w.exn?`<div class="ex"><div class="nl">${esc(w.exn)} ${spk(w.exn)}</div><div class="muted">${esc(w.exe)}</div></div>`:""}${hookHtml(w.hook)}
+ <div class="row" style="justify-content:center;margin-top:16px">${!ok&&yours?`<button class="btn" id="qOver">I was right</button>`:""}<button class="btn or" id="qNext">Next →</button></div>`;
+ const tf=$("#tyF");if(tf)tf.querySelectorAll("input,button").forEach(e=>e.disabled=true);$("#qNext").focus();if(S.auto!==false&&(!ok||it.type.startsWith("mc")||it.type==="ty_en"))say(spoken(w))}
+function override(){if(!P||!P.answered)return;const it=P.q[P.i],w=it.w,t=today();if(P.prev)S.srs[w.id]=P.prev;else delete S.srs[w.id];S.days[t]=Math.max(0,(S.days[t]||1)-1);const g=logDay(t);g.a=Math.max(0,g.a-1);
+ P.q=P.q.filter((x,j)=>!(j>P.i&&x.again&&x.w===w));P.missed=P.missed.filter(x=>x!==w);grade(w.id,true);P.right++;const f=$("#fb .fb");f.className="fb ok";f.textContent="Counted as correct. Thanks for checking!";$("#qOver")?.remove();$("#qNext").focus()}
+function endRound(){const n=P.total,r=Math.min(P.right,n);$("#main").innerHTML=`<div class="tile center">${corners}<h1>${P.missed.length?"Round done":"Perfect round!"}</h1><div class="big">${P.right}/${P.q.length}</div><p class="muted">answers correct. ${P.missed.length?"The words you missed will come back sooner.":"Those words now wait longer before the next review."}</p>
+ ${P.missed.length?`<div class="scroll"><table style="max-width:460px;margin:0 auto"><tbody>${P.missed.map(w=>`<tr><td class="nl">${esc(full(w))}</td><td>${esc(w.en.replace(/;/g,","))}</td></tr>`).join("")}</tbody></table></div>`:""}
+ <div class="row" style="justify-content:center;margin-top:18px">${all().some(isMist)?`<button class="btn pri" data-prac="mist">Practise my mistakes (${all().filter(isMist).length})</button>`:""}<button class="btn or" id="pAgain">Another round</button><a class="btn" href="#today" style="text-decoration:none;display:inline-flex;align-items:center">Back to today</a></div></div>`;P=null}
+
+let W={q:"",deck:"all"};
+function vWords(){return `<h1>Words</h1><p class="muted">Browse every word, or add your own. Your words get the same cards and practice.</p>
+ <div class="tile">${corners}<h2 style="margin-top:0">Add a word</h2><form id="addF" class="form">
+ <div><label for="aNl">Spanish word *</label><input id="aNl" required autocapitalize="off" placeholder="la ventana → ventana"></div>
+ <div><label for="aArt">Gender (article)</label><select id="aArt"><option value="">None (not a noun)</option><option value="el">el (masculine)</option><option value="la">la (feminine)</option><option value="el/la">el/la (both)</option></select></div>
+ <div class="full"><label for="aEn">English meaning * <span class="muted">(separate options with ;)</span></label><input id="aEn" required placeholder="for example; e.g."></div>
+ <div><label for="aPl">Plural <span class="muted">(nouns only)</span></label><input id="aPl" autocapitalize="off" placeholder="ventanas (blank: added automatically)"></div><div>${kb("aNl")}</div>
+ <div><label for="aExn">Spanish example</label><input id="aExn"></div><div><label for="aExe">English example</label><input id="aExe"></div>
+ <div class="full"><label for="aHook">Memory hook</label><input id="aHook" placeholder="A Latin root, a similar English word, or a trick"></div>
+ <div class="full"><button class="btn or">Add to My words</button> <span id="aMsg" class="small muted"></span></div></form></div>
+ <div class="row"><input id="wQ" type="search" placeholder="Search Spanish or English" value="${esc(W.q)}" style="flex:1 1 220px" aria-label="Search words">${deckSel("wDeck",W.deck,true)}</div>
+ <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Spanish</th><th>English</th><th class="hide-s">Deck</th><th>Status</th></tr></thead><tbody id="wBody"></tbody></table></div>
+ <h2>Back up or move your progress</h2><p class="small muted">This offline version saves progress on this device only. Export saves your progress as a file. Import it on your other phone or computer to continue there.</p><div class="row"><button class="btn" id="exp">Export progress</button><button class="btn" id="imp">Import progress</button><input type="file" id="impF" accept=".json,application/json" style="display:none"><span class="confirm" id="impC"><span id="impQ"></span> <button class="btn or" id="impY">Yes, import</button><button class="btn" id="impN">Cancel</button></span></div><div class="small muted" id="impMsg" role="status" style="margin-top:6px"></div>
+ <h2>Start over</h2><div class="row"><button class="btn" id="rst">Reset all progress</button><span class="confirm" id="rstC">Erase streak and progress? <button class="btn or" id="rstY">Yes, reset</button><button class="btn" id="rstN">Cancel</button></span></div>`}
+function wRows(){const q=strip(W.q);const ws=inDeck(W.deck).filter(w=>!q||strip(w.nl).includes(q)||strip(w.en).includes(q));const dn=id=>(DECKS.find(d=>d.id===id)||{}).name||"";
+ $("#wBody").innerHTML=ws.map(w=>`<tr><td class="nl">${esc(full(w))}${w.pl?`<div class="small muted" style="font-family:"Nunito Sans",sans-serif">plural: ${esc(plText(w))}</div>`:""}</td><td>${esc(w.en.replace(/;/g,","))}</td><td class="hide-s small muted">${esc(dn(w.deck))}</td><td><span class="chip${status(w)==="mastered"?" m":""}">${status(w)}</span>${isMist(w)?` <span class="chip" style="color:var(--bad);border-color:var(--bad)">mistake</span>`:""}${w.deck==="m"?` <button class="btn" style="min-height:36px;padding:4px 10px" data-del="${esc(w.id)}">Delete</button>`:""}</td></tr>`).join("")||`<tr><td colspan="4" class="muted">No words match.</td></tr>`}
+
+
+/* ---------- progress statistics ---------- */
+let statRO=null;
+function bestStreak(){const ks=Object.keys(S.days).filter(k=>S.days[k]).sort();let best=0,run=0,prev=null;for(const k of ks){const [y,m,d]=k.split("-").map(Number);const pd=dstr(new Date(y,m-1,d-1));run=prev===pd?run+1:1;best=Math.max(best,run);prev=k}return Math.max(best,streak())}
+function series(n){const log=S.log||{},ks=Object.keys(log).sort();const out=[];let L=0,M=0;for(const k of ks)if(k<addDays(-(n-1))){L=log[k].L??L;M=log[k].M??M}
+ for(let i=n-1;i>=0;i--){const k=addDays(-i),g=log[k];if(g){L=g.L??L;M=g.M??M}out.push({k,L,M,a:g?g.a:(S.days[k]||0),r:g?g.r:0,has:!!g})}return out}
+const fmtD=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
+function vStats(){const ws=all(),srs=S.srs;let c=0,w=0;for(const x of ws){const e=srs[x.id];if(e){c+=e.c||0;w+=e.w||0}}
+ const started=ws.filter(x=>srs[x.id]).length,mast=ws.filter(x=>status(x)==="mastered").length,acc=c+w?Math.round(100*c/(c+w)):null,tot=Object.values(S.days).reduce((a,b)=>a+b,0);
+ const s30=series(30),maxA=Math.max(5,...s30.map(d=>d.a));
+ const decks=DECKS.map(d=>{const dw=inDeck(d.id);if(!dw.length)return"";let dc=0,dx=0;dw.forEach(x=>{const e=srs[x.id];if(e){dc+=e.c||0;dx+=e.w||0}});const st=dw.filter(x=>srs[x.id]).length,m=dw.filter(x=>status(x)==="mastered").length;
+  return `<tr><td>${esc(d.name)}</td><td class="r">${st}/${dw.length}</td><td class="r">${m}</td><td class="r">${dc+dx?Math.round(100*dc/(dc+dx))+"%":"–"}</td></tr>`}).join("");
+ const hard=ws.filter(x=>srs[x.id]&&srs[x.id].w).sort((a,b)=>srs[b.id].w-srs[a.id].w||srs[a.id].c-srs[b.id].c).slice(0,10);
+ return `<h1>Progress</h1><div class="row" style="justify-content:space-between"><p class="muted" style="margin:0">Your learning record, saved with your account.</p><label style="display:flex;gap:8px;align-items:center;margin:0">Daily goal <select id="goalSel">${[10,20,30,50,100].map(n=>`<option value="${n}"${(S.goal||20)===n?" selected":""}>${n} answers</option>`).join("")}</select></label></div>
+ <div class="kpis"><div class="kpi"><b>${started}</b><span>words started of ${ws.length}</span></div><div class="kpi"><b>${mast}</b><span>words mastered</span></div><div class="kpi"><b>${acc==null?"–":acc+"%"}</b><span>answers correct</span></div><div class="kpi"><b>${streak()}</b><span>day streak (best ${bestStreak()})</span></div><div class="kpi"><b>${tot}</b><span>answers in total</span></div><div class="kpi"><b>${ws.filter(isMist).length}</b><span>mistakes to fix</span></div></div>
+ <h2>Words started and mastered, last 30 days</h2><div class="legend"><span><i style="background:color-mix(in srgb,var(--blue) 30%,var(--bg))"></i>Started</span><span><i style="background:var(--blue)"></i>Mastered</span></div>
+ <div class="fig" id="gFig"><svg id="gSvg" role="img" aria-label="Words started and mastered over the last 30 days"></svg><div class="tip" id="gTip"></div></div>
+ <h2>Answers per day, last 30 days</h2><div class="legend"><span><i style="background:var(--blue)"></i>Right</span><span><i style="background:var(--or)"></i>Wrong</span><span>Tallest day: ${maxA} answers</span></div>
+ <div class="bars">${s30.map(d=>{const wr=d.has?d.a-d.r:0,rt=d.has?d.r:d.a;return `<div title="${fmtD(d.k)}: ${d.a} answers${d.has?`, ${d.r} right`:""}"><i style="height:${100*rt/maxA}%"></i>${wr?`<i class="w" style="height:${100*wr/maxA}%"></i>`:""}</div>`}).join("")}</div>
+ <div class="row small muted" style="justify-content:space-between"><span>${fmtD(s30[0].k)}</span><span>Today</span></div>
+ <h2>By deck</h2><div class="scroll"><table><thead><tr><th>Deck</th><th class="r">Started</th><th class="r">Mastered</th><th class="r">Correct</th></tr></thead><tbody>${decks}</tbody></table></div>
+ <h2>Hardest words</h2>${hard.length?`<div class="scroll"><table><thead><tr><th>Spanish</th><th>English</th><th class="r">Wrong</th><th class="r">Right</th></tr></thead><tbody>${hard.map(x=>`<tr><td class="nl">${esc(full(x))}</td><td>${esc(x.en.replace(/;/g,","))}</td><td class="r">${srs[x.id].w}</td><td class="r">${srs[x.id].c}</td></tr>`).join("")}</tbody></table></div><div class="row" style="margin-top:12px">${ws.some(isMist)?`<button class="btn pri" data-prac="mist">Practise my mistakes</button>`:""}</div>`:`<p class="muted">No mistakes yet. Words you get wrong will show here.</p>`}
+ <p class="note">Daily history starts from your first session with this version.</p>`}
+function drawGrowth(){const svg=$("#gSvg"),fig=$("#gFig"),tip=$("#gTip");if(!svg)return;const data=series(30);
+ const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const ml=34,mr=W<520?10:80,mt=12,mb=26,iw=W-ml-mr,ih=H-mt-mb;
+  const top=Math.max(10,...data.map(d=>d.L));const step=top<=20?5:top<=60?10:top<=150?25:50;const ymax=Math.ceil(top/step)*step;
+  const x=i=>ml+iw*i/(data.length-1),y=v=>mt+ih*(1-v/ymax);
+  const path=k=>data.map((d,i)=>(i?"L":"M")+x(i).toFixed(1)+","+y(d[k]).toFixed(1)).join("");
+  const area=k=>path(k)+`L${x(data.length-1)},${y(0)}L${x(0)},${y(0)}Z`;
+  let g="";for(let v=0;v<=ymax;v+=step)g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${ml-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const ticks=W<520?[0,29]:[0,7,14,21,29];g+=ticks.map(i=>`<text x="${x(i)}" y="${H-6}" text-anchor="${i===0?"start":i===29?"end":"middle"}">${i===29?"Today":fmtD(data[i].k)}</text>`).join("");
+  const last=data[data.length-1];
+  g+=`<path d="${area("L")}" fill="color-mix(in srgb,var(--blue) 18%,transparent)"/><path d="${path("L")}" fill="none" stroke="color-mix(in srgb,var(--blue) 45%,var(--bg))" stroke-width="2"/>`;
+  g+=`<path d="${area("M")}" fill="color-mix(in srgb,var(--blue) 55%,transparent)"/><path d="${path("M")}" fill="none" stroke="var(--blue)" stroke-width="2"/>`;
+  if(W>=520){const ly1=y(last.L),ly2=Math.max(y(last.M),ly1+18);g+=`<text x="${x(29)+8}" y="${ly1+4}" style="fill:var(--ink)">${last.L} started</text><text x="${x(29)+8}" y="${ly2+4}" style="fill:var(--ink)">${last.M} mastered</text>`}
+  g+=`<line id="gX" x1="0" x2="0" y1="${mt}" y2="${mt+ih}" stroke="var(--soft)" stroke-width="1" style="display:none"/><rect x="${ml}" y="${mt}" width="${iw}" height="${ih}" fill="transparent" id="gHit"/>`;
+  svg.innerHTML=g;
+  const hit=$("#gHit"),cx=$("#gX");
+  const move=ev=>{const r=svg.getBoundingClientRect();const px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;const i=Math.max(0,Math.min(29,Math.round((px-ml)/iw*29)));const d=data[i];cx.setAttribute("x1",x(i));cx.setAttribute("x2",x(i));cx.style.display="";tip.style.display="block";tip.textContent=`${fmtD(d.k)}: ${d.L} started, ${d.M} mastered`;const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,x(i)-tw/2))+"px";tip.style.top="-8px"};
+  const out=()=>{cx.style.display="none";tip.style.display="none"};
+  hit.addEventListener("pointermove",move);hit.addEventListener("pointerdown",move);hit.addEventListener("pointerleave",out)};
+ statRO=new ResizeObserver(draw);statRO.observe(fig);draw()}
+/* ---------- sentences ---------- */
+let SN=null;
+function countAnswer(ok){const t=today();S.days[t]=(S.days[t]||0)+1;const g=logDay(t);g.a++;if(ok)g.r++;save()}
+const tokens=s=>s.split(/\s+/).filter(Boolean);
+const bare=t=>t.replace(/[.,!?¿¡;:"“”]/g,"");
+const knownLower=new Set("yo tú él ella usted nosotros nosotras vosotros ellos ellas ustedes el la los las un una unos unas mi mis tu tus su sus nuestro nuestra este esta estos estas ese esa eso esto aquí allí hoy mañana ayer siempre nunca a veces en con de por para sin qué dónde quién cómo cuándo cuánto cuánta cuántos cuántas por qué cuál no sí me te se nos le les lo hay es está son están tengo tiene quiero puedo voy vamos hace hay ya todavía también muy mucho mucha cada después antes".split(" "));
+function puzzle(w){let ts=tokens(w.exn).map(bare).filter(Boolean);const f=ts[0];const low=f.toLowerCase();if(knownLower.has(low)||all().some(x=>x.nl===low))ts[0]=low;return ts}
+function snPool(deck,mode){return inDeck(deck).filter(w=>{if(!w.exn)return false;const n=tokens(w.exn).length;if(mode==="order")return n>=3&&n<=9;return !w.nl.includes(" ")&&tokens(w.exn).some(t=>bare(t).toLowerCase()===w.nl.toLowerCase())})}
+function startSentences(deck,mode){S.sdeck=deck;S.smode=mode;let pool=snPool(deck,mode);const started=pool.filter(w=>S.srs[w.id]);if(started.length>=8)pool=started;const q=shuffle(pool).slice(0,8).map(w=>({w,mode:mode==="mix"?(Math.random()<.5?"order":"gap"):mode}));
+ q.forEach(it=>{if(it.mode==="gap"&&!snPool("all","gap").includes(it.w))it.mode="order"});SN={q,i:0,right:0,answered:false};save();renderSN()}
+function vSentences(){return `<h1>Sentences</h1><p class="muted">Practise words inside real sentences. Words you've already started come first.</p>
+ <div class="tile">${corners}<div class="form"><div><label for="sDeck">Deck</label>${deckSel("sDeck",S.sdeck||"all",true)}</div><div><label for="sMode">Exercise</label><select id="sMode">${[["mix","Mixed"],["order","Put the words in order"],["gap","Fill in the missing word"]].map(([k,n])=>`<option value="${k}"${(S.smode||"mix")===k?" selected":""}>${n}</option>`).join("")}</select></div>
+ <div class="full"><button class="btn or" id="sGo">Start 8 sentences</button></div></div></div>
+ <h2>Spanish word order in one minute</h2><div class="hook" style="margin:0;max-width:none"><b>Subject, verb, object</b>Like English: <span class="nl">Ana come una manzana.</span> The subject pronoun is usually dropped, because the verb ending already says who: <span class="nl">Vivo en Delft</span> (I live in Delft).</div>
+ <div class="hook" style="max-width:none"><b>Adjectives after the noun</b><span class="nl">una casa blanca, un coche rojo</span>. A few common ones go before: <span class="nl">buen, mal, gran, mucho, poco, otro</span>: <span class="nl">un buen amigo, otra vez</span>.</div>
+ <div class="hook" style="max-width:none"><b>No and pronouns before the verb</b><span class="nl">No hablo alemán. Te quiero. Lo compro.</span> Questions often keep the same order and only change the tone, with <span class="nl">¿ … ?</span> around them: <span class="nl">¿Hablas español? ¿Dónde vives?</span></div>`}
+function renderSN(){const it=SN.q[SN.i];if(!it)return endSN();const w=it.w;SN.answered=false;let body="";
+ if(it.mode==="order"){const ts=puzzle(w);it.ts=ts;it.pick=[];it.bag=shuffle(ts.map((t,i)=>i));if(it.bag.every((v,i)=>v===i)&&ts.length>1)it.bag.reverse();
+  body=`<div class="muted small" style="font-weight:700">Put the words in order</div><div class="en" style="margin:8px 0 14px">${esc(w.exe)}</div><div id="snAns" class="snline"></div><div id="snBag" class="snbag"></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="snClear">Start again</button><button class="btn pri" id="snCheck" disabled>Check</button></div><div id="fb"></div>`}
+ else{const ts=tokens(w.exn);const k=ts.findIndex(t=>bare(t).toLowerCase()===w.nl.toLowerCase());it.k=k;const gap=ts.map((t,i)=>i===k?`<span class="gap">_____</span>${esc(t.slice(bare(t).length))}`:esc(t)).join(" ");
+  const pool=all().filter(x=>x.deck===w.deck&&x.id!==w.id&&!x.nl.includes(" ")&&x.nl!==w.nl&&(!!x.art===!!w.art)&&(/^to /.test(x.en)===/^to /.test(w.en)));const opts=shuffle([w].concat(shuffle(pool.length>=3?pool:all().filter(x=>x.id!==w.id&&!x.nl.includes(" "))).slice(0,3)));
+  body=`<div class="muted small" style="font-weight:700">Fill in the missing word</div><div class="nl" style="font-size:clamp(22px,5vw,30px);margin:12px 0 6px">${gap}</div><div class="muted">${esc(w.exe)}</div><div class="opts">${opts.map(o=>`<button class="opt nl" data-sgap="${esc(o.id)}">${esc(o.nl)}</button>`).join("")}</div><div id="fb"></div>`}
+ $("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h1>Sentences</h1><button class="btn" id="sQuit">End round</button></div><div class="prog"><i style="width:${100*SN.i/SN.q.length}%"></i></div><div class="small muted" style="margin-top:6px">Sentence ${SN.i+1} of ${SN.q.length}</div><div class="tile center">${corners}${body}</div>`;
+ if(it.mode==="order")drawBag()}
+function drawBag(){const it=SN.q[SN.i];$("#snAns").innerHTML=it.pick.map((ti,j)=>`<button class="tilew nl" data-spick="${j}">${esc(it.ts[ti])}</button>`).join("")||`<span class="muted small">Tap the words below</span>`;
+ $("#snBag").innerHTML=it.bag.map((ti,j)=>it.pick.includes(ti)?`<button class="tilew nl used" disabled>${esc(it.ts[ti])}</button>`:`<button class="tilew nl" data-sbag="${ti}">${esc(it.ts[ti])}</button>`).join("");$("#snCheck").disabled=it.pick.length!==it.ts.length}
+function snFeedback(ok,extra){const it=SN.q[SN.i],w=it.w;SN.answered=true;if(ok)SN.right++;countAnswer(ok);
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"¡Muy bien!":"Not quite."}${extra?`<div style="font-weight:400;color:var(--ink)">${extra}</div>`:""}</div><div class="ex" style="border:0"><div class="nl" style="font-size:22px">${esc(w.exn)} ${spk(w.exn)}</div><div class="muted">${esc(w.exe)}</div></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn or" id="snNext">Next →</button></div>`;
+ $("#snNext").focus();if(S.auto!==false)say(w.exn)}
+function endSN(){const n=SN.q.length;$("#main").innerHTML=`<div class="tile center">${corners}<h1>Round done</h1><div class="big">${SN.right}/${n}</div><p class="muted">sentences correct.</p><div class="row" style="justify-content:center"><button class="btn or" id="sAgain">Another round</button><a class="btn" href="#today" style="text-decoration:none;display:inline-flex;align-items:center">Back to today</a></div></div>`;SN=null}
+
+/* ---------- exam practice (DELE style) ---------- */
+let E=null;
+const PARTS=[["read","Reading","Comprensión de lectura","Short texts such as notes, emails, notices and ads, with multiple-choice questions."],["listen","Listening","Comprensión auditiva","Short conversations, messages and announcements. Listen, then answer. The transcript appears after you answer."],["write","Writing","Expresión e interacción escritas","Fill in forms and write short messages, then compare with a model answer."],["speak","Speaking","Expresión e interacción orales","Answer questions out loud, then listen to a model answer."]];
+const ROUND={read:4,listen:4,write:2,speak:8},ukey=u=>u.title||u.q;
+function examUnits(level,part){return(((window.EXAM||{})[level]||{})[part])||[]}
+function seenCount(level,part){const s=new Set((S.eseen||{})[level+part]||[]);return examUnits(level,part).filter(u=>s.has(ukey(u))).length}
+function pickUnits(level,part){const src=examUnits(level,part),k=level+part,n=Math.min(ROUND[part]||8,src.length);S.eseen=S.eseen||{};let seen=new Set(S.eseen[k]||[]);let fresh=shuffle(src.filter(u=>!seen.has(ukey(u))));if(!fresh.length){seen=new Set();fresh=shuffle(src)}const pick=fresh.slice(0,n);if(pick.length<n)pick.push(...shuffle(src.filter(u=>!pick.includes(u))).slice(0,n-pick.length));pick.forEach(u=>seen.add(ukey(u)));S.eseen[k]=[...seen];return pick}
+function roundItems(part,units){return(part==="read"||part==="listen")?units.flatMap(t=>t.qs.map((q,i)=>Object.assign({t,first:i===0},q))):units.slice()}
+function examItems(level,part){return roundItems(part,examUnits(level,part))}
+function vExam(){const lv=S.elevel||"A1",X=(window.EXAM||{})[lv]||{};const res=S.exam||{};
+ return `<h1>Exam practice</h1><p class="muted">Practice in the style of the DELE ${lv} exam from the Instituto Cervantes. These are original practice questions written for this app, not official exam material.</p>
+ <div class="row" role="group" aria-label="Level"><button class="btn${lv==="A1"?" pri":""}" data-elv="A1">A1</button><button class="btn${lv==="A2"?" pri":""}" data-elv="A2">A2</button></div>
+ <div class="decks" style="margin-top:14px">${PARTS.filter(p=>X[p[0]]).map(([k,en,es,desc])=>{const n=examItems(lv,k).length,u=examUnits(lv,k).length,sc=seenCount(lv,k),r=res[lv+k],unit=k==="read"?"texts":k==="listen"?"recordings":k==="write"?"tasks":"questions";return `<div class="deck"><div><b>${en}</b> <span class="small muted">${es} · ${u} ${unit}${u!==n?` (${n} questions)`:""} · ${sc} of ${u} seen${r?` · last ${r.last}/${r.n}, best ${r.bp}%`:""}</span><div class="small muted" style="margin-top:2px">${desc}</div></div><div class="acts"><button class="btn pri" data-epart="${k}">Start</button></div></div>`}).join("")}</div>
+ <div class="deck" style="margin-top:14px"><div><b>Official model exams</b> <span class="small muted">Instituto Cervantes · free PDF</span><div class="small muted" style="margin-top:2px">The Instituto Cervantes publishes a free model exam for each level, with audio and answer keys. Do it too: it shows the real exam layout and timing.</div></div><div class="acts"><a class="btn" href="https://examenes.cervantes.es/sites/default/files/1.9.1.3_dele_a1_modelo0.pdf" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">A1 ↗</a><a class="btn" href="https://examenes.cervantes.es/sites/default/files/A2_MODELO_0_v2.pdf" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">A2 ↗</a></div></div>
+ <p class="note">Each round takes items you haven't seen yet (4 texts, 4 recordings, 2 writing tasks or 8 speaking questions). Once you've seen them all, it starts again. The DELE A1 and A2 have four parts: reading, listening, writing and speaking. To pass you need 60 of 100 points, with at least 30 in reading plus writing and 30 in listening plus speaking.</p>`}
+function startExam(part){const lv=S.elevel||"A1";E={lv,part,items:roundItems(part,pickUnits(lv,part)),i:0,right:0,answered:false};save();renderE()}
+const paper=t=>`<div class="paper">${esc(t)}</div>`;
+function renderE(){const it=E.items[E.i];if(!it)return endE();E.answered=false;const pt=PARTS.find(p=>p[0]===E.part);let body="";
+ if(E.part==="read")body=`<div class="small muted" style="font-weight:700">${esc(it.t.title)}</div>${paper(it.t.text)}<p style="font-weight:600;font-size:18px">${esc(it.q)}</p>${eopts(it)}`;
+ else if(E.part==="listen"){const txt=it.t.lines.map(l=>l[1]).join(" ");body=`<div class="small muted" style="font-weight:700">${esc(it.t.title)}</div><button class="play" data-say="${esc(txt)}" aria-label="Play"><svg><use href="#spk"/></svg></button><div class="small muted" style="margin:6px 0 10px">Tap to listen. You can listen as often as you like.</div><p style="font-weight:600;font-size:18px">${esc(it.q)}</p>${eopts(it)}`}
+ else if(E.part==="write"){body=`<div class="small muted" style="font-weight:700">${esc(it.title)}</div><p style="font-size:18px">${esc(it.prompt)}</p>${it.checklist?`<ul style="text-align:left;max-width:520px;margin:0 auto 10px">${it.checklist.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}
+  ${it.kind==="form"?`<div class="form" style="text-align:left">${it.fields.map((f,j)=>`<div><label for="ef${j}">${esc(f)}</label><input id="ef${j}" autocomplete="off"></div>`).join("")}</div>`:`<textarea id="eText" rows="7" style="width:100%;text-align:left;font-size:17px;line-height:1.5" placeholder="Escribe aquí…" autocapitalize="sentences"></textarea>${kb("eText")}`}
+  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" id="eDone">I'm done: show the model answer</button></div><div id="efb"></div>`}
+ else if(E.part==="speak")body=`<p style="font-size:20px;font-weight:600" class="nl">${esc(it.q)} ${spk(it.q)}</p>${it.en?`<p class="muted small">${esc(it.en)}</p>`:""}<p class="muted">Say your answer out loud, in a full sentence. Then compare.</p><div class="row" style="justify-content:center"><button class="btn pri" id="eModel">Show model answer</button></div><div id="efb"></div>`;
+ $("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h1>${pt[1]} ${E.lv}</h1><button class="btn" id="eQuit">End</button></div><div class="prog"><i style="width:${100*E.i/E.items.length}%"></i></div><div class="small muted" style="margin-top:6px">${pt[2]} · ${E.i+1} of ${E.items.length}</div><div class="tile center">${corners}${body}</div>`;
+ if(E.part==="listen"&&it.first&&S.auto!==false)say(it.t.lines.map(l=>l[1]).join(" "));if(E.part==="speak"&&S.auto!==false)say(it.q)}
+const eopts=it=>`<div class="opts" style="grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto">${shuffle(it.opts.map((o,j)=>[o,j])).map(([o,j])=>`<button class="opt" style="font-size:17px;text-align:left;padding-inline:16px" data-eopt="${j}">${esc(o)}</button>`).join("")}</div><div id="efb"></div>`;
+function eAnswer(j){if(E.answered)return;E.answered=true;const it=E.items[E.i],ok=j===it.a;if(ok)E.right++;countAnswer(ok);
+ document.querySelectorAll("[data-eopt]").forEach(b=>{const k=+b.dataset.eopt;if(k===it.a)b.classList.add("ok");else if(k===j)b.classList.add("no");b.disabled=true});
+ const tr=E.part==="listen"?`<details style="text-align:left;margin-top:10px" open><summary>Transcript</summary>${it.t.lines.map(l=>`<div><b>${esc(l[0])}:</b> <span class="nl">${esc(l[1])}</span></div>`).join("")}</details>`:"";
+ $("#efb").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"¡Muy bien! Correct.":"Not quite. The right answer is: "+esc(it.opts[it.a])}${it.explain?`<div style="font-weight:400;color:var(--ink)">${esc(it.explain)}</div>`:""}</div>${tr}<div class="row" style="justify-content:center;margin-top:14px"><button class="btn or" id="eNext">Next →</button></div>`;$("#eNext").focus()}
+function eReveal(){const it=E.items[E.i];E.answered=true;let check="";
+ if(E.part==="write"){if(it.kind==="form"){const empty=it.fields.filter((f,j)=>!$("#ef"+j).value.trim()).length;check=empty?`<div class="fb no">${empty} field${empty>1?"s are":" is"} still empty.</div>`:`<div class="fb ok">All fields filled in.</div>`}
+  else{const v=$("#eText").value.trim(),n=tokens(v).length,greet=/^(¡?hola|querid[oa]s?|estimad[oa]s?|buen[oa]s|señor|señora)/i.test(v),close=/(saludos|abrazo|besos|un beso|hasta (pronto|luego|mañana|el)|atentamente|gracias|nos vemos|cuídate)/i.test(v);
+   check=`<div class="hook" style="max-width:520px"><b>Quick check</b>${n} words${n<it.minWords?` (aim for at least ${it.minWords})`:" ✓"}<br>${greet?"✓ Starts with a greeting":"✗ Start with a greeting, such as Hola… or Querida…"}<br>${close?"✓ Ends with a closing":"✗ End with a closing, such as Un abrazo, Saludos or Hasta pronto"}<br>Now check the list above yourself: did you cover every point?</div>`}}
+ $("#efb").innerHTML=`${check}<div class="hook" style="max-width:560px"><b>Model answer</b><div class="nl" style="white-space:pre-wrap;font-size:17px">${esc(it.model)}</div>${spk(it.model,"Listen to the model answer")}${it.modelEn?`<div class="muted small" style="margin-top:6px">${esc(it.modelEn)}</div>`:""}</div>
+ <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-eself="0">I need more practice</button><button class="btn or" data-eself="1">I did it well →</button></div>`;
+ if(E.part==="speak"&&S.auto!==false)say(it.model)}
+function endE(){const n=E.items.length,k=E.lv+E.part;S.exam=S.exam||{};const prev=S.exam[k];const pct=Math.round(100*E.right/n);S.exam[k]={last:E.right,n,bp:Math.max(pct,prev?prev.bp:0)};save();const mc=["read","listen"].includes(E.part);
+ $("#main").innerHTML=`<div class="tile center">${corners}<h1>${PARTS.find(p=>p[0]===E.part)[1]} ${E.lv} done</h1><div class="big">${E.right}/${n}</div><p class="muted">${mc?(pct>=60?"That's at the DELE pass level. ¡Bien hecho!":"Aim for 60% or more. Try again after some more practice."):"tasks you rated as done well."}</p><div class="row" style="justify-content:center"><button class="btn or" data-epart="${E.part}">Next round</button><a class="btn" href="#exam" style="text-decoration:none;display:inline-flex;align-items:center">All exam parts</a></div></div>`;E=null}
+
+/* ---------- verb and grammar drills ---------- */
+let G=null;
+/* index into a verb row: 2 yo, 3 tú, 4 él/ella/usted, 5 nosotros, 6 vosotros, 7 ellos/ellas/ustedes */
+const GPRON=[["yo",2],["tú",3],["usted",4,"you, formal"],["él",4],["ella",4],["nosotros",5],["nosotras",5],["vosotros",6,"you all, Spain"],["ustedes",7,"you all"],["ellos",7],["ellas",7]];
+const GDRILLS=[["pres","Present tense","hablo, hablas, habla","Type the right form of the verb."],["irr","Irregular verbs","soy, tengo, voy, puedo","The same drill, only with irregular and stem-changing verbs."],["pret","Past: preterite","ayer hablé, comí, fui","Finished actions at a set time in the past (ayer, el año pasado)."],["perf","Past: present perfect","hoy he hablado, has comido","Past actions in a time that isn't over yet (hoy, esta semana, nunca)."],["imp","Past: imperfect","antes hablaba, comía, era","Habits and descriptions in the past (antes, de niño, siempre)."],["mixp","Past tenses mixed","ayer · hoy · antes","All three past tenses together, with a time word to guide you."],["serestar","Ser or estar","es médica · está cansada","Choose the right verb for the sentence."],["adj","Adjective agreement","un coche rojo · unas casas rojas","Choose the form that matches the noun."]];
+const GD=()=>window.GRAMMAR||{};
+const gRows=k=>String(GD()[k]||"").trim().split("\n").filter(Boolean).map(l=>l.split("|"));
+const alts=s=>String(s||"").split("/").filter(Boolean);
+const pick1=a=>a[Math.floor(Math.random()*a.length)];
+function adjItem(){const [m,f,mp,fp,aen]=pick1(gRows("adjs")),[n,art,pl,nen]=pick1(gRows("nouns"));const plural=Math.random()<.45,def=Math.random()<.5;
+ const fem=art==="la",ans=plural?(fem?fp:mp):(fem?f:m);const before=def?(plural?(fem?"las":"los"):art):(plural?(fem?"unas":"unos"):(fem?"una":"un"));const noun=plural?pl:n;
+ const opts=[...new Set([m,f,mp,fp])];const inv=m===f;
+ const why=`<b>${esc(n)}</b> is ${fem?"feminine":"masculine"}${plural?", here plural":""}, so: <b>${esc(ans)}</b>.${inv?` <span class="nl">${esc(m)}</span> has the same form for masculine and feminine; only the plural changes.`:""}`;
+ return {k:"adj",before,noun,ans,opts,why,en:aen+" · "+(plural?nen+"s":nen)}}
+function seItem(){const [sen,ser,est,r,en,why]=pick1(gRows("se"));return {k:"se",sen,opts:[ser,est],ans:r==="s"?ser:est,en,why}}
+const TENSE={pres:["Present tense","",""],pret:["Preterite","Ayer","yesterday"],perf:["Present perfect","Hoy","today"],imp:["Imperfect","Antes","in the past, back then"]};
+const HABER=["he","has","ha","hemos","habéis","han"];
+const enOf=inf=>{const v=gRows("verbs").find(x=>x[0]===inf);return v?v[1]:""};
+function pastItem(k){const v=pick1(gRows("past").filter(r=>r[0]!=="haber")),[p,ix,note]=pick1(GPRON),i=ix-2;const inf=v[0];let forms,kind="";
+ if(k==="pret"){forms=v.slice(1,7);kind=v[14]}else if(k==="perf"){forms=HABER.map(h=>h+" "+v[7]);kind=/(to|cho)$/.test(v[7])&&!/(ado|ido)$/.test(v[7])?"part":""}else{forms=v.slice(8,14);kind=["ser","ir","ver"].includes(inf)?"i":""}
+ return {k,inf,en:enOf(inf),forms,kind,p,note,ans:[forms[i]]}}
+function gItems(k){if(k==="pret"||k==="perf"||k==="imp")return Array.from({length:10},()=>pastItem(k));if(k==="mixp")return Array.from({length:10},()=>pastItem(pick1(["pret","perf","imp"])));if(k==="adj")return Array.from({length:10},adjItem);if(k==="serestar"){const out=[],seen=new Set();let guard=0;while(out.length<10&&guard++<200){const it=seItem();if(!seen.has(it.sen)){seen.add(it.sen);out.push(it)}}return out}
+ const vs=gRows("verbs").filter(v=>k==="pres"||v[8]!=="r");return Array.from({length:10},()=>{const v=pick1(vs),[p,ix,note]=pick1(GPRON);return {k:"pres",inf:v[0],en:v[1],forms:v.slice(2,8),kind:v[8],p,note,ans:alts(v[ix])}})}
+function vGrammar(){const res=S.gram||{};
+ return `<h1>Verbs & grammar</h1><p class="muted">Short drills for the grammar you need for A1 and A2. Each round has 10 questions.</p>
+ <div class="decks" style="margin-top:14px">${GDRILLS.map(([k,en,ex,d])=>{const r=res[k];return `<div class="deck"><div><b>${en}</b> <span class="small muted nl">${ex}${r?` · last ${r.last}/${r.n}, best ${r.bp}%`:""}</span><div class="small muted" style="margin-top:2px">${d}</div></div><div class="acts"><button class="btn pri" data-gram="${k}">Start</button></div></div>`}).join("")}</div>
+ <h2>Present tense</h2><div class="hook" style="margin:0;max-width:none"><b>Regular endings</b>Take off -ar, -er or -ir and add the ending for the person.<br><span class="nl">hablar: hablo, hablas, habla, hablamos, habláis, hablan</span><br><span class="nl">comer: como, comes, come, comemos, coméis, comen</span><br><span class="nl">vivir: vivo, vives, vive, vivimos, vivís, viven</span><br>Usted takes the él form, ustedes the ellos form. Pronouns are usually left out: <span class="nl">Hablo español.</span></div>
+ <div class="hook" style="max-width:none"><b>Stem-changing verbs</b>The stressed vowel splits in every form except nosotros and vosotros: <span class="nl">e → ie (quiero, queremos), o → ue (puedo, podemos), e → i (pido, pedimos)</span>. Jugar does u → ue: <span class="nl">juego</span>.</div>
+ <div class="hook" style="max-width:none"><b>Irregular yo forms</b><span class="nl">tengo, hago, pongo, salgo, vengo, digo, traigo, conozco, sé, doy, veo</span>. The most irregular: <span class="nl">ser (soy, eres, es…), estar (estoy, estás, está…), ir (voy, vas, va…), haber (hay)</span>.</div>
+ <h2>Three past tenses</h2><div class="hook" style="margin:0;max-width:none"><b>Preterite: finished, at a set time</b><span class="nl">Ayer hablé con Ana. El verano pasado fuimos a Cádiz.</span><br><span class="nl">-ar: hablé, hablaste, habló, hablamos, hablasteis, hablaron</span><br><span class="nl">-er/-ir: comí, comiste, comió, comimos, comisteis, comieron</span><br>Common irregulars: <span class="nl">fui (ser and ir), tuve, estuve, hice, dije, pude, puse, quise, vine, di, vi</span>.</div>
+ <div class="hook" style="max-width:none"><b>Present perfect: a time that isn't over</b><span class="nl">he, has, ha, hemos, habéis, han</span> + participle (<span class="nl">-ado, -ido</span>): <span class="nl">Hoy he trabajado mucho. ¿Has estado en México?</span> Used in Spain with hoy, esta semana, este año, ya, todavía no, nunca. Irregular participles: <span class="nl">hecho, dicho, visto, escrito, puesto, vuelto, abierto, roto, muerto</span>.</div>
+ <div class="hook" style="max-width:none"><b>Imperfect: habits and background</b><span class="nl">De niña vivía en un pueblo. Siempre íbamos a la playa. Hacía sol.</span><br><span class="nl">-ar: hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban</span> · <span class="nl">-er/-ir: comía, comías…</span><br>Only three irregulars: <span class="nl">ser (era), ir (iba), ver (veía)</span>.</div>
+ <h2>Ser or estar</h2><div class="hook" style="margin:0;max-width:none"><b>Ser: what something is</b>Identity, job, origin, nationality, what it's made of, time and date, lasting character: <span class="nl">Soy Ana. Es ingeniera. Somos de Chile. Son las tres. Es simpático.</span></div>
+ <div class="hook" style="max-width:none"><b>Estar: where and how it is now</b>Location, feelings, states that can change, and the -ando/-iendo form: <span class="nl">Estoy en Delft. Está cansada. La sopa está fría. Estamos comiendo.</span> Events use ser for their place: <span class="nl">La fiesta es en mi casa.</span></div>
+ <div class="hook" style="max-width:none"><b>Same adjective, two meanings</b><span class="nl">Es aburrido</span> (he's boring) · <span class="nl">Está aburrido</span> (he's bored). <span class="nl">Es listo</span> (clever) · <span class="nl">Está listo</span> (ready).</div>
+ <h2>Adjectives</h2><div class="hook" style="margin:0;max-width:none"><b>Match gender and number</b>Adjectives agree with the noun and usually come after it: <span class="nl">el coche rojo, la casa roja, los coches rojos, las casas rojas</span>. Adjectives ending in -e or a consonant don't change for gender: <span class="nl">un perro grande, una casa grande, un libro azul, una falda azul</span>. Plural: -s after a vowel, -es after a consonant (<span class="nl">azules</span>), z becomes c (<span class="nl">feliz → felices</span>).</div>
+ <div class="hook" style="max-width:none"><b>Nationalities</b>Ones ending in a consonant do take -a: <span class="nl">un chico español, una chica española, alemán → alemana, inglés → inglesa</span>.</div>`}
+function startGram(k){G={k,q:gItems(k),i:0,right:0,answered:false};renderG()}
+function renderG(){const it=G.q[G.i];if(!it)return endG();G.answered=false;const d=GDRILLS.find(x=>x[0]===G.k);let body="";
+ if(it.k==="adj")body=`<div class="muted small" style="font-weight:700">Which form fits?</div><div class="nl" style="font-size:clamp(26px,6vw,36px);margin:14px 0 4px">${esc(it.before)} ${esc(it.noun)} <span class="gap">_____</span></div><div class="muted">${esc(it.en)}</div><div class="opts" style="max-width:480px;margin-inline:auto">${shuffle(it.opts).map(o=>`<button class="opt nl" data-gadj="${esc(o)}">${esc(o)}</button>`).join("")}</div><div id="fb"></div>`;
+ else if(it.k==="se")body=`<div class="muted small" style="font-weight:700">Ser or estar?</div><div class="nl" style="font-size:clamp(24px,5.5vw,32px);margin:14px 0 4px">${esc(it.sen).replace("___",'<span class="gap">_____</span>')}</div><div class="muted">${esc(it.en)}</div><div class="opts" style="max-width:420px;margin-inline:auto">${it.opts.map(o=>`<button class="opt nl" data-gadj="${esc(o)}">${esc(o)}</button>`).join("")}</div><div id="fb"></div>`;
+ else{const inf=it.inf,en=it.en,T=TENSE[it.k];body=`<div class="muted small" style="font-weight:700">${T[0]}</div><div class="nl" style="font-size:clamp(26px,6vw,36px);margin:14px 0 4px">${T[1]?esc(T[1])+", ":""}${esc(it.p)} <span class="gap">_____</span></div><div class="muted">${it.note?esc(it.note)+" · ":""}<span class="nl">${esc(inf)}</span> · ${esc(en)}</div>
+  <form id="gF" style="margin-top:18px"><input id="gIn" class="ans nl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${it.k==="perf"?"he hablado":it.k==="pret"?"hablé":it.k==="imp"?"hablaba":"habla"}" aria-label="Your answer">${kb("gIn")}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" type="button" id="gSkip">I don't know</button><button class="btn pri">Check</button></div></form><div id="fb"></div>`}
+ $("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h1>${d[1]}</h1><button class="btn" id="gQuit">End</button></div><div class="prog"><i style="width:${100*G.i/G.q.length}%"></i></div><div class="small muted" style="margin-top:6px">Question ${G.i+1} of ${G.q.length}</div><div class="tile center">${corners}${body}</div>`;
+ $("#gIn")?.focus()}
+function gFeedback(ok,html,sayTxt){G.answered=true;if(ok)G.right++;countAnswer(ok);$("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"¡Muy bien!":"Not quite."}<div style="font-weight:400;color:var(--ink);margin-top:4px">${html}</div></div><div class="row" style="justify-content:center;margin-top:14px">${sayTxt?spk(sayTxt):""}<button class="btn or" id="gNext">Next →</button></div>`;$("#gNext").focus();if(sayTxt&&S.auto!==false)say(sayTxt)}
+function gChoose(t){const it=G.q[G.i],ok=t.dataset.gadj===it.ans;document.querySelectorAll("[data-gadj]").forEach(b=>{if(b.dataset.gadj===it.ans)b.classList.add("ok");else if(b===t)b.classList.add("no");b.disabled=true});
+ const line=it.k==="adj"?`${it.before} ${it.noun} ${it.ans}`:it.sen.replace("___",it.ans);gFeedback(ok,`<span class="nl">${esc(line)}</span><div class="small" style="margin-top:6px">${it.k==="adj"?it.why:esc(it.why)}</div>`,line)}
+function gCheck(v,skip){const it=G.q[G.i];if(G.answered)return;const g=strip(v),ok=!skip&&it.ans.some(a=>strip(a)===g);const T=TENSE[it.k],full=`${T[1]?T[1]+", ":""}${it.p} ${it.ans[0]}`;
+ document.querySelectorAll("#gF input,#gF button").forEach(b=>b.disabled=true);
+ let note=`<span class="nl">${esc(full)}</span>${it.ans.length>1?` <span class="muted small">(also: ${it.ans.slice(1).map(esc).join(", ")})</span>`:""}`;
+ const raw=v.trim().toLowerCase();if(ok&&!it.ans.some(a=>a.toLowerCase()===raw))note+=`<div class="small" style="margin-top:6px">Watch the accent: <span class="nl">${esc(it.ans[0])}</span>.</div>`;
+ const kind=it.kind,KN=it.k==="pres"?{i:"Irregular verb.",g:"Irregular yo form, the rest is regular."}:it.k==="pret"?{i:"Irregular in the preterite: learn these by heart. No accents on the irregular forms (hice, tuvo).",sp:"Spelling change in the yo form only, to keep the sound: c→qu, g→gu, z→c.","3":"Stem change only in él/ella and ellos (e→i, o→u).",y:"The i between vowels becomes y: leyó, leyeron."}:it.k==="perf"?{part:"Irregular past participle."}:{i:"One of only three irregular verbs in the imperfect: ser, ir, ver."};
+ if(kind&&KN[kind])note+=`<div class="small" style="margin-top:6px">${KN[kind]}</div>`;else if(it.k==="pres"&&kind&&kind!=="r")note+=`<div class="small" style="margin-top:6px">Stem change ${esc(kind)} (not in nosotros and vosotros).</div>`;
+ if(it.k==="mixp"||G.k==="mixp")note+=`<div class="small" style="margin-top:6px">${it.k==="pret"?"<b>Ayer</b> points to a finished moment: preterite.":it.k==="perf"?"<b>Hoy</b> is a time that isn't over: present perfect.":"<b>Antes</b> (back then) describes a habit in the past: imperfect."}</div>`;
+ note+=`<div class="small muted" style="margin-top:6px">${esc(it.inf)} (${esc(TENSE[it.k][0].toLowerCase())}): ${it.forms.map(esc).join(", ")}</div>`;
+ if(!ok&&!skip&&v.trim())note+=`<div class="small muted" style="margin-top:4px">You wrote: <span class="nl">${esc(v)}</span></div>`;gFeedback(ok,note,full.replace(/\//g," o "))}
+function endG(){const n=G.q.length,k=G.k;S.gram=S.gram||{};const prev=S.gram[k],pct=Math.round(100*G.right/n);S.gram[k]={last:G.right,n,bp:Math.max(pct,prev?prev.bp:0)};save();
+ $("#main").innerHTML=`<div class="tile center">${corners}<h1>Round done</h1><div class="big">${G.right}/${n}</div><p class="muted">${pct>=80?"¡Bien hecho!":"Keep going: the rules stick with practice."}</p><div class="row" style="justify-content:center"><button class="btn or" data-gram="${k}">Another round</button><a class="btn" href="#grammar" style="text-decoration:none;display:inline-flex;align-items:center">All drills</a></div></div>`;G=null}
+
+/* ---------- routing and events ---------- */
+const busy=()=>(P&&location.hash==="#practice")||(SN&&location.hash==="#sentences")||(E&&location.hash==="#exam")||(G&&location.hash==="#grammar");
+function route(){const h=(location.hash||"#today").slice(1);const VIEWS={today:vToday,learn:vLearn,practice:vPractice,sentences:vSentences,grammar:vGrammar,exam:vExam,words:vWords,progress:vStats};const v=VIEWS[h]?h:"today";
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v));
+ if(v==="practice"&&P){renderQ();stats();return}if(v==="sentences"&&SN){renderSN();stats();return}if(v==="exam"&&E){renderE();stats();return}if(v==="grammar"&&G){renderG();stats();return}
+ if(statRO){statRO.disconnect();statRO=null}$("#main").innerHTML=VIEWS[v]();if(v==="words")wRows();if(v==="progress")drawGrowth();stats();window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+const go=h=>{if(location.hash===h)route();else location.hash=h};
+document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;
+ if(t.dataset.say!==undefined){say(t.dataset.say);return}
+ if(t.dataset.ins){const el=document.getElementById(t.dataset.for);if(el&&!el.disabled){const a=el.selectionStart??el.value.length,b=el.selectionEnd??el.value.length;el.value=el.value.slice(0,a)+t.dataset.ins+el.value.slice(b);el.focus();el.setSelectionRange(a+1,a+1);el.dispatchEvent(new Event("input",{bubbles:true}))}return}
+ if(t.dataset.learn){L.deck=t.dataset.learn;S.lastDeck=L.deck;go("#learn");return}
+ if(t.dataset.prac){P=null;startPractice(t.dataset.prac,S.pmode||"mix");if(location.hash!=="#practice")history.replaceState(null,"","#practice");document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#practice"));return}
+ if(t.dataset.opt&&P&&!P.answered){const w=P.q[P.i].w,ok=t.dataset.opt===w.id;t.classList.add(ok?"ok":"no");document.querySelectorAll(".opt").forEach(o=>{if(o.dataset.opt===w.id)o.classList.add("ok")});answer(ok);return}
+ if(t.dataset.art&&P&&!P.answered){const w=P.q[P.i].w,ok=t.dataset.art===w.art;t.classList.add(ok?"ok":"no");document.querySelectorAll("[data-art]").forEach(o=>{if(o.dataset.art===w.art)o.classList.add("ok")});answer(ok,ok?"":`It's “${full(w)}”.`);return}
+ if(t.dataset.sbag!==undefined&&SN&&!SN.answered){const it=SN.q[SN.i];it.pick.push(+t.dataset.sbag);drawBag();return}
+ if(t.dataset.spick!==undefined&&SN&&!SN.answered){const it=SN.q[SN.i];it.pick.splice(+t.dataset.spick,1);drawBag();return}
+ if(t.dataset.sgap&&SN&&!SN.answered){const it=SN.q[SN.i],ok=t.dataset.sgap===it.w.id;document.querySelectorAll("[data-sgap]").forEach(b=>{if(b.dataset.sgap===it.w.id)b.classList.add("ok");else if(b===t)b.classList.add("no");b.disabled=true});snFeedback(ok,ok?"":`The missing word is “${esc(tokens(it.w.exn)[it.k].replace(/[.,!?]/g,""))}”.`);return}
+ if(t.dataset.gram){startGram(t.dataset.gram);if(location.hash!=="#grammar")history.replaceState(null,"","#grammar");document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#grammar"));return}
+ if(t.dataset.gadj!==undefined&&G&&!G.answered){gChoose(t);return}
+ if(t.dataset.elv){S.elevel=t.dataset.elv;save();route();return}
+ if(t.dataset.epart){startExam(t.dataset.epart);return}
+ if(t.dataset.eopt!==undefined&&E){eAnswer(+t.dataset.eopt);return}
+ if(t.dataset.eself!==undefined&&E){if(t.dataset.eself==="1")E.right++;countAnswer(t.dataset.eself==="1");E.i++;renderE();return}
+ if(t.dataset.del){S.mine=S.mine.filter(w=>w.id!==t.dataset.del);delete S.srs[t.dataset.del];save();wRows();return}
+ switch(t.id){
+  case "lPrev":S.learn[L.deck]=Math.max(0,L.i-1);route();break;
+  case "lNext":learnMark(false);break;case "lKnow":learnMark(true);break;
+  case "pGo":startPractice($("#pDeck").value,$("#pMode").value);break;
+  case "qNext":P.i++;renderQ();break;
+  case "pVoiceTest":say("Hola, ¿qué tal?");break;
+  case "lShow":t.closest(".tile").classList.remove("veil");break;
+  case "sGo":startSentences($("#sDeck").value,$("#sMode").value);break;
+  case "sQuit":SN=null;route();break;
+  case "sAgain":startSentences(S.sdeck||"all",S.smode||"mix");break;
+  case "snClear":if(SN&&!SN.answered){SN.q[SN.i].pick=[];drawBag()}break;
+  case "snCheck":if(SN&&!SN.answered){const it=SN.q[SN.i],got=it.pick.map(i=>it.ts[i]).join(" "),want=it.ts.join(" ");const ok=got.toLowerCase()===want.toLowerCase();document.querySelectorAll(".tilew").forEach(b=>b.disabled=true);snFeedback(ok,ok?"":`You wrote: <span class="nl">${esc(got)}</span>`)}break;
+  case "snNext":SN.i++;renderSN();break;
+  case "eQuit":E=null;route();break;
+  case "gQuit":G=null;route();break;
+  case "gNext":G.i++;renderG();break;
+  case "gSkip":gCheck("",true);break;
+  case "eNext":E.i++;renderE();break;
+  case "eDone":case "eModel":eReveal();break;
+  case "qIntro":P.q[P.i].intro=true;renderQ();break;
+  case "qOver":override();break;
+  case "tySkip":answer(false,"","");break;
+  case "pQuit":P=null;route();break;
+  case "pAgain":startPractice(S.pdeck,S.pmode);break;
+  case "rst":$("#rstC").classList.add("on");break;case "rstN":$("#rstC").classList.remove("on");break;
+  case "rstY":S.srs={};S.days={};S.learn={};S.log={};save();route();break;}});
+document.addEventListener("change",e=>{if(e.target.id==="pAuto"){S.auto=e.target.checked;save()}if(e.target.id==="pVoice"){S.voice=e.target.value;save();say("Hola, ¿qué tal?")}if(e.target.id==="lSelf"){S.selftest=e.target.checked;save();route()}if(e.target.id==="goalSel"){S.goal=+e.target.value;save();route()}if(e.target.id==="lDeck"){L.deck=e.target.value;S.lastDeck=L.deck;route()}if(e.target.id==="wDeck"){W.deck=e.target.value;wRows()}});
+document.addEventListener("mousedown",e=>{if(e.target.closest(".kbk"))e.preventDefault()});
+document.addEventListener("input",e=>{if(e.target.id==="wQ"){W.q=e.target.value;wRows()}});
+document.addEventListener("submit",e=>{e.preventDefault();
+ if(e.target.id==="gF"&&G&&!G.answered){const v=$("#gIn").value;if(!v.trim())return;gCheck(v)}
+ if(e.target.id==="tyF"&&P&&!P.answered){const it=P.q[P.i],v=$("#tyIn").value;if(!v.trim())return;const r=it.type==="pl"?checkPl(v,it.w):check(v,it.w,it.type==="ty_en"||it.type==="ls");answer(r.ok,r.note,v)}
+ if(e.target.id==="addF"){const nl=$("#aNl").value.trim(),en=$("#aEn").value.trim();if(!nl||!en)return;const id="m:"+nl.toLowerCase();if(all().some(w=>w.id===id)){$("#aMsg").textContent="That word is already in My words.";return}
+  const h=$("#aHook").value.trim();S.mine=(S.mine||[]).concat([{id,deck:"m",nl,art:$("#aArt").value,en,exn:$("#aExn").value.trim(),exe:$("#aExe").value.trim(),pl:$("#aArt").value?($("#aPl").value.trim().replace(/^(los|las) /i,"")||autoPl(nl)):"",hook:h?"T:"+h:""}]);save();e.target.reset();$("#aMsg").textContent=`Added “${nl}”.`;wRows()}});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea"))return;const h=location.hash;
+ if(h==="#learn"&&!P){if(e.key==="ArrowRight")$("#lNext")?.click();if(e.key==="ArrowLeft")$("#lPrev")?.click()}
+ if(P&&P.answered&&e.key==="Enter"){e.preventDefault();$("#qNext")?.click()}
+ if(G&&G.answered&&e.key==="Enter"){e.preventDefault();$("#gNext")?.click()}
+ if(G&&!G.answered&&/^[1-4]$/.test(e.key)){const o=document.querySelectorAll("[data-gadj]")[+e.key-1];if(o)o.click()}
+ if(SN&&SN.answered&&e.key==="Enter"){e.preventDefault();$("#snNext")?.click()}
+ if(E&&E.answered&&e.key==="Enter"&&$("#eNext")){e.preventDefault();$("#eNext").click()}
+ if(E&&!E.answered&&/^[1-4]$/.test(e.key)){const o=document.querySelectorAll("[data-eopt]")[+e.key-1];if(o)o.click()}
+ if(P&&!P.answered&&/^[1-4]$/.test(e.key)){const o=document.querySelectorAll(".opt")[+e.key-1];if(o)o.click()}});
+route();
+}
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>
