@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordbench</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b1f4b">
+<link href="fonts/fonts.css" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Wordbench">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+/* VOICE calm, encouraging, precise: a good engineering tutor
+   IDEA a technical drawing sheet: every word sits on its own sheet with crop marks and a title block
+   PICTURE the large word sheet with faint grid, crop marks and an IPA line, centred in every mode
+   COLOUR white paper, oxford blue band and ink, magenta for actions and the answer
+   TYPE Red Hat Display for English headwords + Red Hat Text and system Chinese for everything else; IPA in Noto Sans
+   LAYOUT oxford band with stats and tabs; one column of sheet + controls; bottom tab bar on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8eeff);--soft:light-dark(#4c5a7d,#a6b3d6);--blue:light-dark(#0b1f4b,#9db4ff);--band:#0b1f4b;--tile:light-dark(#f7f9fd,#0e1a3c);--grid:light-dark(#e6ebf6,#16244d);--line:light-dark(#cbd5ec,#2a3a6c);--or:light-dark(#e0115f,#ff5c97);--ok:light-dark(#127a45,#5fd38a);--bad:light-dark(#c0272d,#ff7b7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.en,.nl{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif;font-weight:700}
+.ipa{font-family:"Noto Sans","Segoe UI","Lucida Sans Unicode",sans-serif;font-weight:400;color:var(--soft);letter-spacing:.01em}
+header{background:var(--band);color:#fff;padding:14px max(5vw,16px) 0}
+.hrow{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font:700 26px/1.05 "Red Hat Display",sans-serif;letter-spacing:-.01em;margin-right:auto}.brand small{font:500 14px "Red Hat Text","PingFang SC","Microsoft YaHei",sans-serif;opacity:.8;margin-left:8px}
+.stat{display:flex;gap:6px;align-items:baseline;white-space:nowrap}.stat b{font-size:20px}.stat span{opacity:.85;font-size:14px}
+nav{max-width:880px;margin:10px auto 0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .ni{display:none}
+nav a{color:#fff;text-decoration:none;padding:10px 16px;white-space:nowrap;flex:0 0 auto;border-radius:8px 8px 0 0;font-weight:500;opacity:.85}
+nav a.on{background:var(--bg);color:var(--blue);opacity:1;font-weight:700}
+main{max-width:880px;margin:0 auto;padding:22px max(5vw,16px) 40px}
+h1{font:700 clamp(26px,5vw,34px)/1.15 "Red Hat Display","PingFang SC","Microsoft YaHei",sans-serif;margin:0 0 6px;text-wrap:balance}
+h2{font-size:18px;margin:28px 0 10px}
+h3{font-size:15px;margin:22px 0 8px;color:var(--soft)}
+.muted{color:var(--soft)}.small{font-size:14px}
+.btn{min-height:44px;padding:10px 18px;border-radius:8px;border:2px solid var(--blue);background:transparent;color:var(--blue);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.pri{background:var(--blue);color:var(--bg)}.btn.or{background:var(--or);border-color:var(--or);color:#fff}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.btn:active{transform:translateY(1px)}.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,input,textarea{min-height:44px;border:2px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg);font-size:16px}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
+.tile{position:relative;background-color:var(--tile);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px;border:1.5px solid var(--line);border-radius:4px;padding:clamp(30px,5vw,46px) clamp(20px,5vw,48px);margin:16px 0}
+.tile svg.c{position:absolute;width:22px;height:22px;color:var(--blue);opacity:.75}
+.c1{top:8px;left:8px}.c2{top:8px;right:8px;transform:scaleX(-1)}.c3{bottom:8px;left:8px;transform:scaleY(-1)}.c4{bottom:8px;right:8px;transform:scale(-1)}
+.tb{position:absolute;right:0;bottom:0;border-top:1.5px solid var(--line);border-left:1.5px solid var(--line);font-size:12px;color:var(--soft);padding:3px 10px;background:var(--tile);border-radius:4px 0 4px 0}
+.center{text-align:center}
+.word{font-size:clamp(34px,8vw,58px);line-height:1.1;letter-spacing:-.01em;margin:6px 0 2px;overflow-wrap:anywhere}
+.word.ph{font-size:clamp(24px,5.5vw,34px);line-height:1.25}
+.ipa.lg{font-size:19px;display:block;margin-bottom:4px}
+.pos{display:inline-block;font:700 13px/1 "Red Hat Text",sans-serif;padding:6px 10px;border-radius:99px;vertical-align:middle;color:#fff;background:var(--blue)}
+:root .pos{color:var(--bg)}
+.zh{font-size:22px;font-weight:700}
+.say{border:0;background:transparent;color:var(--or);cursor:pointer;width:44px;height:44px;border-radius:50%;vertical-align:middle}
+.say:hover{background:var(--line)}.say svg{width:24px;height:24px}
+.ex{margin:18px auto 0;max-width:540px;border-top:1px dashed var(--line);padding-top:14px}
+.ex .s{font-size:19px;font-family:"Red Hat Text",sans-serif}.ex .s b,.gapS b{color:var(--or)}
+.hook{margin:16px auto 0;max-width:540px;text-align:left;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:4px;padding:12px 14px}
+.hook b{color:var(--or);display:block;font-size:14px}
+.veil .mean{display:none}.unveil{display:none}.veil .unveil{display:inline-flex}
+.chip{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--soft);white-space:nowrap;background:var(--bg)}
+.chip.m{color:var(--ok);border-color:var(--ok)}
+.today{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.big{font:700 clamp(48px,10vw,72px)/1 "Red Hat Display",sans-serif;color:var(--or)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:10px}
+.days i{aspect-ratio:1;border-radius:2px;background:var(--line)}.days i.y{background:var(--blue)}.days i.t{outline:2px solid var(--or);outline-offset:1px}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--blue)}
+.meter i.l{background:color-mix(in srgb,var(--blue) 35%,transparent)}
+.decks{display:grid;gap:10px}
+.deck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 16px;border:1.5px solid var(--line);border-radius:8px}
+.deck .meter{grid-column:1}.deck .acts{grid-row:1/3;grid-column:2;display:flex;gap:8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.opt{min-height:56px;font-size:18px;border:2px solid var(--line);background:var(--bg);border-radius:8px;padding:10px;cursor:pointer;text-align:center;line-height:1.35}
+.opt:hover{border-color:var(--blue)}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.play{width:96px;height:96px;border-radius:50%;border:0;background:var(--or);color:#fff;cursor:pointer;margin:10px auto 0;display:grid;place-items:center}.play svg{width:44px;height:44px}
+.ans{width:100%;max-width:440px;font-size:20px;text-align:center}
+.fb{margin-top:18px;padding:14px;border-radius:8px;font-weight:700}
+.fb.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.fb.no{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.prog{height:6px;background:var(--line);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--or);transition:width .3s}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft)}.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form .full{grid-column:1/-1}.form input,.form select,.form textarea{width:100%}
+.note{font-size:13px;color:var(--soft);margin-top:30px}
+.snline{min-height:56px;border-bottom:2px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:8px 0}
+.snbag{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.tilew{min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid var(--blue);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer;font-family:"Red Hat Text",sans-serif}.tilew.used{opacity:.25;border-style:dashed}
+.gap{display:inline-block;min-width:3.5em;border-bottom:3px solid var(--or);color:var(--or)}
+.gapS{font-size:clamp(20px,4.6vw,26px);margin:12px 0 6px;line-height:1.5}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1.5px solid var(--line);border-radius:8px;padding:12px 14px}.kpi b{display:block;font:700 clamp(28px,6vw,38px)/1.1 "Red Hat Display",sans-serif;color:var(--blue)}.kpi span{font-size:14px;color:var(--soft)}
+.fig{position:relative;height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:13px "Red Hat Text",sans-serif;fill:var(--soft)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:8px;white-space:nowrap;display:none;z-index:2}
+.bars{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;align-items:end;height:140px;border-bottom:1px solid var(--line)}
+.bars div{display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start}.bars i{display:block;background:var(--blue)}.bars i.w{background:var(--or);margin-bottom:2px}.bars i:last-child{border-radius:3px 3px 0 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:6px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap}.confirm.on{display:flex}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px;min-height:44px}.chk input{min-height:0;width:22px;height:22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){
+ header{padding-top:12px;padding-bottom:12px}
+ nav{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:5;background:var(--band);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:5px 2px calc(5px + env(safe-area-inset-bottom));overflow:visible}
+ nav a{border-radius:8px;padding:6px 0 5px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;line-height:1.1}
+ nav .ni{display:block;width:22px;height:22px}
+ main{padding-bottom:110px}
+ .today{grid-template-columns:minmax(0,1fr)}
+ .deck{grid-template-columns:minmax(0,1fr)}.deck .acts{grid-row:auto;grid-column:1}
+ .form{grid-template-columns:minmax(0,1fr)}
+ .opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:50px}
+ .tile{padding:40px 16px}
+ table{font-size:14px}.hide-s,.tb{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-today" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-learn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="15" rx="2"/><path d="M8 5V4h11a2 2 0 0 1 2 2v12"/></symbol><symbol id="i-practice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></symbol><symbol id="i-sentences" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h16M4 16h10"/></symbol><symbol id="i-words" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></symbol><symbol id="i-progress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V12M12 20V5M19 20v-9M3 20h18"/></symbol><symbol id="orn" viewBox="0 0 22 22"><path d="M1 12V1h11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 6h4M6 6v4" fill="none" stroke="currentColor" stroke-width="1"/></symbol><symbol id="spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol></defs></svg>
+<header>
+ <div class="hrow"><div class="brand">Wordbench<small>英语 B2 词汇</small></div>
+  <div class="stat"><b id="sStreak">0</b><span>天连续</span></div>
+  <div class="stat"><b id="sMast">0</b><span id="sMastOf">已掌握</span></div>
+ </div>
+ <nav id="nav"><a href="#today"><svg class="ni" aria-hidden="true"><use href="#i-today"/></svg><span>今天</span></a><a href="#learn"><svg class="ni" aria-hidden="true"><use href="#i-learn"/></svg><span>学习</span></a><a href="#practice"><svg class="ni" aria-hidden="true"><use href="#i-practice"/></svg><span>练习</span></a><a href="#sentences"><svg class="ni" aria-hidden="true"><use href="#i-sentences"/></svg><span>句子</span></a><a href="#words"><svg class="ni" aria-hidden="true"><use href="#i-words"/></svg><span>词表</span></a><a href="#progress"><svg class="ni" aria-hidden="true"><use href="#i-progress"/></svg><span>进度</span></a></nav>
+</header>
+<main id="main"><p class="muted">正在加载单词…</p></main>
+<script src="words.js"></script>
+<script>
+{
+const IV=[0,1,2,4,7,15,30,60],MASTER=5,KEY="wordbench-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const pad=n=>String(n).padStart(2,"0");
+const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>dstr(new Date());
+const addDays=n=>{const d=new Date();return dstr(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const corners='<svg class="c c1"><use href="#orn"/></svg><svg class="c c2"><use href="#orn"/></svg><svg class="c c3"><use href="#orn"/></svg><svg class="c c4"><use href="#orn"/></svg>';
+const spk=(t,lbl)=>`<button class="say" data-say="${esc(t)}" aria-label="${esc(lbl||"播放读音")}"><svg><use href="#spk"/></svg></button>`;
+
+const DECKS=window.DECKS.concat([{id:"m",name:"我的单词"}]);
+const GROUPS=[["日常生活","dkhtsovap"],["工作与工程","wgrecnxif"],["实用句型","123456"],["自己添加","m"]];
+const PH=new Set(DECKS.filter(d=>d.f).map(d=>d.id));
+const POSN={n:"名词",v:"动词",adj:"形容词",adv:"副词",pv:"短语动词",prep:"介词",conj:"连词",exp:"短语",phr:"短语"};
+const mk=o=>Object.assign(o,{ph:PH.has(o.deck)||o.en.trim().split(/\s+/).length>3});
+const BASE=window.WORDS_RAW.trim().split("\n").map(l=>{const [deck,en,pos,zh,exe,exz,hook,ipa]=l.split("|");return mk({id:deck+":"+en,deck,en,pos,zh,exe,exz,hook,ipa})});
+
+let S={v:1,t:0,srs:{},days:{},mine:[],learn:{},pdeck:"all",pmode:"mix"};
+try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j&&j.v)S=Object.assign(S,j)}catch(e){}
+const all=()=>BASE.concat((S.mine||[]).map(mk));
+const byId=id=>all().find(w=>w.id===id);
+const isMist=w=>!!(S.srs[w.id]&&S.srs[w.id].m);
+const inDeck=d=>all().filter(w=>d==="all"||(d==="mist"?isMist(w):d==="daily"?"dkhtsovap".includes(w.deck):d==="work"?"wgrecnxif".includes(w.deck):w.deck===d));
+const zhs=w=>w.zh.replace(/；/g,"，");
+const plain=s=>String(s||"").replace(/[\[\]]/g,"");
+const exHtml=s=>esc(s).replace(/\[([^\]]*)\]/,"<b>$1</b>");
+const target=w=>{const m=(w.exe||"").match(/\[([^\]]+)\]/);return m?m[1]:""};
+
+/* ---------- saving: this device only (offline version) ---------- */
+let timer=0,sync="进度只保存在本设备。请在“词表”页用“导出进度”做备份";
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+function save(){S.t=Date.now();const keep=Object.keys(S.days).sort().slice(-90);S.days=Object.fromEntries(keep.map(k=>[k,S.days[k]]));if(S.log){const lk=Object.keys(S.log).sort().slice(-400);S.log=Object.fromEntries(lk.map(k=>[k,S.log[k]]))}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}stats()}
+let IMP=null;
+async function exportProgress(){const name="wordbench-progress-"+today()+".json";const text=JSON.stringify(Object.assign({app:"wordbench"},S));
+ try{const file=new File([text],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);impMsg("已保存 "+name+" 到下载文件夹。")}
+function impMsg(m){const n=$("#impMsg");if(n)n.textContent=m}
+function readImport(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||!j.v||!j.srs||typeof j.srs!=="object")throw 0;if(j.app&&j.app!=="wordbench")return impMsg("这个文件来自另一个应用。");IMP=j;const n=Object.keys(j.srs).length,d=j.t?new Date(j.t).toLocaleDateString("zh-CN"):"未知日期";$("#impQ").textContent=`用这个文件（已学 ${n} 个词，保存于 ${d}）替换本设备上的进度吗？`;$("#impC").classList.add("on");impMsg("")}catch(e){IMP=null;impMsg("这不是 Wordbench 的进度文件。")}};r.onerror=()=>impMsg("无法读取这个文件。");r.readAsText(file)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;
+ if(b.id==="exp")exportProgress();
+ else if(b.id==="imp"){const f=$("#impF");f.value="";f.click()}
+ else if(b.id==="impN"){IMP=null;$("#impC").classList.remove("on")}
+ else if(b.id==="impY"&&IMP){const j=IMP;IMP=null;delete j.app;S=Object.assign({v:1,t:0,srs:{},days:{},mine:[],learn:{},pdeck:"all",pmode:"mix"},j);save();route();toast("进度已导入。")}});
+document.addEventListener("change",e=>{if(e.target.id==="impF")readImport(e.target.files&&e.target.files[0])});
+
+/* ---------- speech: English voices installed on the device ---------- */
+let VOICES=[];
+function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>(b.localService-a.localService)||((/en.US/i.test(b.lang))-(/en.US/i.test(a.lang)))||((/en.GB/i.test(b.lang))-(/en.GB/i.test(a.lang))))}catch(e){VOICES=[]}const sel=$("#pVoice");if(sel)sel.innerHTML=voiceOpts()}
+try{loadVoices();speechSynthesis.addEventListener("voiceschanged",loadVoices)}catch(e){}
+function enVoice(){if(S.voice&&S.voice!=="auto"){const v=VOICES.find(v=>v.name===S.voice);if(v)return v}return VOICES[0]||null}
+const voiceOpts=()=>[`<option value="auto">自动（最快的可用语音）</option>`].concat(VOICES.map(v=>`<option value="${esc(v.name)}"${S.voice===v.name?" selected":""}>${esc(v.name)} · ${esc(v.lang)} · ${v.localService?"本机，即时":"在线"}</option>`)).join("");
+function toast(m){let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");el.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:9;max-width:90vw;text-align:center";document.body.appendChild(el)}el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",4000)}
+function browserSay(t,v,onFail){try{if(!window.speechSynthesis)return onFail();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=S.slow?.75:.95;let started=false;u.onstart=()=>{started=true};u.onerror=()=>{if(!started)onFail()};speechSynthesis.speak(u);setTimeout(()=>{if(!started&&!speechSynthesis.speaking){try{speechSynthesis.cancel()}catch(e){}onFail()}},3000)}catch(e){onFail()}}
+let warned=false;const noSound=()=>!warned&&(warned=true)&&toast("这里无法播放声音。请检查音量和静音开关，或换个浏览器试试。");
+function say(t){t=plain(t);if(!t)return;browserSay(t,enVoice(),noSound)}
+
+/* ---------- spaced repetition ---------- */
+function grade(id,ok){const e=Object.assign({b:0,c:0,w:0},S.srs[id]);if(ok){e.b=Math.min(e.b+1,IV.length-1);e.c++;e.k=(e.k||0)+1;if(e.m&&e.k>=2)e.m=false}else{e.b=0;e.w++;e.m=true;e.k=0}e.d=addDays(IV[e.b]);S.srs[id]=e;const t=today();S.days[t]=(S.days[t]||0)+1;const g=logDay(t);g.a++;if(ok)g.r++;save()}
+function logDay(t){S.log=S.log||{};const g=S.log[t]=Object.assign({a:0,r:0},S.log[t]);const ws=all();g.L=ws.filter(w=>S.srs[w.id]).length;g.M=ws.filter(w=>S.srs[w.id]&&S.srs[w.id].b>=MASTER).length;return g}
+const status=w=>{const e=S.srs[w.id];return !e?"new":e.b>=MASTER?"mastered":"learning"};
+const STN={new:"新词",learning:"学习中",mastered:"已掌握"};
+const isDue=w=>{const e=S.srs[w.id];return e&&e.d<=today()};
+function streak(){let n=0,d=new Date();if(!S.days[today()])d.setDate(d.getDate()-1);while(S.days[dstr(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function stats(){const m=all().filter(w=>status(w)==="mastered").length;$("#sStreak").textContent=streak();$("#sMast").textContent=m;$("#sMastOf").textContent="/ "+all().length+" 已掌握";const n=$("#sync");if(n)n.textContent=sync}
+
+/* ---------- answer checking (British and American spelling both count) ---------- */
+const strip=s=>plain(s).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/\([^)]*\)/g," ").replace(/[’‘]/g,"'").replace(/[.,!?"“”;:]/g,"").replace(/-/g," ").replace(/\s+/g," ").trim();
+const usuk=s=>s.split(" ").map(x=>x.replace(/is(e|ed|es|ing|ation|ations)$/,"iz$1").replace(/ys(e|ed|es|ing)$/,"yz$1").replace(/([^aeiou])our(s|ed|ing|hood|able)?$/,"$1or$2").replace(/([bcdfgkpt])re(s)?$/,"$1er$2").replace(/([aeiou])ll(ed|ing|er)$/,"$1l$2").replace(/^aluminium/,"aluminum").replace(/^cosy/,"cozy").replace(/mme$/,"m").replace(/ence$/,"ense").replace(/^grey/,"gray")).join(" ");
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const room=s=>s.length<=4?0:s.length<=8?1:2;
+function checkEn(input,want){let g=usuk(strip(input)),t=usuk(strip(want));if(!g)return {ok:false};g=g.replace(/^(to|a|an|the) /,"");t=t.replace(/^(to|a|an|the) /,"");const d=lev(g,t);
+ if(d===0)return {ok:true,note:strip(input)!==strip(want)?`英式／美式拼写都算对。本应用写作“${plain(want)}”。`:""};if(d<=room(t))return {ok:true,note:`有个小拼写错误：正确拼写是“${plain(want)}”。`};return {ok:false}}
+
+/* ---------- views ---------- */
+const deckSel=(id,val,withAll)=>`<select id="${id}">${withAll?`<option value="all">全部词组</option><option value="daily"${val==="daily"?" selected":""}>日常生活（全部）</option><option value="work"${val==="work"?" selected":""}>工作与工程（全部）</option><option value="mist"${val==="mist"?" selected":""}>我的错题 (${all().filter(isMist).length})</option>`:""}${DECKS.filter(d=>d.id!=="m"||(S.mine||[]).length).map(d=>`<option value="${d.id}"${d.id===val?" selected":""}>${esc(d.name)}</option>`).join("")}</select>`;
+const HK={R:"词根词源",T:"记忆技巧",N:"用法搭配",C:"易混辨析",P:"发音提示"};
+function hookHtml(h){if(!h)return"";const k=(h.match(/^([RTNCP]):/)||[])[1]||"T",t=h.replace(/^[RTNCP]:/,"");return `<div class="hook"><b>${HK[k]}</b>${esc(t)}</div>`}
+const head=w=>`<div class="word en${w.ph?" ph":""}">${esc(w.en)} ${spk(w.en,"播放 "+w.en)}</div>${w.ipa?`<span class="ipa lg">/${esc(w.ipa)}/</span>`:""}`;
+function cardHtml(w,extra,veil){const dn=(DECKS.find(d=>d.id===w.deck)||{}).name||"";return `<div class="tile center${veil?" veil":""}">${corners}
+ <div><span class="pos">${esc(POSN[w.pos]||w.pos)}</span> <span class="chip${status(w)==="mastered"?" m":""}">${STN[status(w)]}</span></div>
+ ${head(w)}
+ <div class="mean"><div class="zh">${esc(zhs(w))}</div></div>
+ <button class="btn pri unveil" id="lShow" style="margin:12px auto 0">显示中文意思</button>
+ ${w.exe?`<div class="ex"><div class="s">${exHtml(w.exe)} ${spk(w.exe,"播放例句")}</div><div class="muted mean">${esc(w.exz)}</div></div>`:""}
+ <div class="mean">${hookHtml(w.hook)}</div>${extra||""}<div class="tb">${esc(dn)}</div></div>`}
+
+function vToday(){const mc=all().filter(isMist).length,due=all().filter(isDue).length,news=all().filter(w=>!S.srs[w.id]).length,m=all().filter(w=>status(w)==="mastered").length;
+ const cells=[];for(let i=13;i>=0;i--){const k=addDays(-i);cells.push(`<i class="${S.days[k]?"y":""}${i===0?" t":""}" title="${k}${S.days[k]?"：答题 "+S.days[k]+" 次":""}"></i>`)}
+ const st=streak(),done=S.days[today()]||0,goal=S.goal||20;
+ const deckRow=d=>{const ws=inDeck(d.id);if(!ws.length)return"";const L=ws.filter(w=>S.srs[w.id]).length,M=ws.filter(w=>status(w)==="mastered").length,D=ws.filter(isDue).length;
+  return `<div class="deck"><div><b>${esc(d.name)}</b> <span class="small muted">${ws.length} 个 · 已学 ${L} · 已掌握 ${M}${D?` · <b style="color:var(--or)">待复习 ${D}</b>`:""}</span></div>
+  <div class="meter" title="已掌握 ${M}，已学 ${L}"><i style="width:${100*M/ws.length}%;float:left"></i><i class="l" style="width:${100*(L-M)/ws.length}%;float:left"></i></div>
+  <div class="acts"><button class="btn" data-learn="${d.id}">学习</button><button class="btn pri" data-prac="${d.id}">练习</button></div></div>`};
+ return `<div class="tile">${corners}<div class="today">
+ <div><h1>${due?`今天有 ${due} 个词要复习`:S.t?"今天的复习都完成了":"欢迎！我们开始吧"}</h1>
+  <p class="muted">${due?"答错的词会更快回来，记住的词会隔更久再出现。":news?`先学几个新词，再做练习。还有 ${news} 个新词等着你。`:"所有词都学过了，随时可以加练。"}</p>
+  <div class="row"><a class="btn or" href="#practice">${due?"开始复习":"开始练习"}</a><a class="btn" href="#learn">学新词</a>${mc?`<button class="btn" data-prac="mist">练错题 (${mc})</button>`:""}</div></div>
+ <div><div class="big">${st}</div><div class="muted">天连续学习</div><div class="days">${cells.join("")}</div>
+  <div class="small muted" style="margin-top:12px">今天已答 ${Math.min(done,9999)} / ${goal} 题${done>=goal?" · 目标达成！":""}</div><div class="meter" style="margin-bottom:4px"><i style="width:${Math.min(100,100*done/goal)}%;background:var(--or)"></i></div>
+  <div class="small muted" style="margin-top:8px">已掌握 ${m} / ${all().length}</div><div class="meter"><i style="width:${(100*m/all().length).toFixed(1)}%"></i></div></div>
+ </div></div>
+ ${GROUPS.map(([g,ids])=>{const rows=DECKS.filter(d=>ids.includes(d.id)).map(deckRow).join("");return rows?`<h2>${g}</h2><div class="decks">${rows}</div>`:""}).join("")}
+ <p class="note"><span id="sync">${sync}</span>。小贴士：在 iPhone 上用 Safari 打开本页，点“分享”→“添加到主屏幕”，就能像 App 一样使用。音标为美式发音，英式和美式拼写都算对。</p>`}
+
+let L={deck:null,i:0};
+function vLearn(){const d=L.deck||S.lastDeck||"d";L.deck=d;const ws=inDeck(d);if(!ws.length)return `<h1>学习</h1><p>这个词组里还没有单词。</p>`;
+ L.i=Math.max(0,Math.min(S.learn[d]??ws.findIndex(w=>!S.srs[w.id]),ws.length-1));if(L.i<0)L.i=0;const w=ws[L.i];
+ return `<div class="row" style="justify-content:space-between"><h1>学习</h1>${deckSel("lDeck",d)}</div>
+ <div class="prog"><i style="width:${100*(L.i+1)/ws.length}%"></i></div><div class="small muted" style="margin-top:6px">第 ${L.i+1} / ${ws.length} 张 · 点喇叭听读音</div>
+ ${cardHtml(w,"",S.selftest)}
+ <label class="chk" style="justify-content:center;margin:-4px 0 8px"><input type="checkbox" id="lSelf"${S.selftest?" checked":""}> 自测模式：先隐藏中文，点按钮再显示</label>
+ <div class="row" style="justify-content:center"><button class="btn" id="lPrev"${L.i?"":" disabled"}>← 上一个</button><button class="btn" id="lKnow">我已经会了</button><button class="btn pri" id="lNext">记住了，下一个 →</button></div>
+ <p class="center small muted">“记住了”会把这个词加入练习；“我已经会了”会安排在以后再检查一次。</p>`}
+function learnMark(know){const ws=inDeck(L.deck),w=ws[L.i];if(!S.srs[w.id])S.srs[w.id]=know?{b:3,c:1,w:0,d:addDays(IV[3])}:{b:0,c:0,w:0,d:today()};S.learn[L.deck]=Math.min(L.i+1,ws.length-1);S.lastDeck=L.deck;logDay(today());save();if(L.i+1>=ws.length){$("#main").innerHTML=`<div class="tile center">${corners}<h1>这个词组学完了！</h1><p>你已经看过“${esc(DECKS.find(d=>d.id===L.deck).name)}”的全部 ${ws.length} 个词。</p><div class="row" style="justify-content:center"><button class="btn or" data-prac="${L.deck}">现在就练习</button></div></div>`;return}route()}
+
+/* practice session */
+let P=null;
+const MODES=[["mix","混合练习（推荐）"],["mc_zh","选择：看英文选中文"],["mc_en","选择：看中文选英文"],["ty_en","拼写：看中文写英文"],["gap","例句填空：写出正确形式"],["ls_mc","听力：听音选意思"],["ls","听写：听音写单词"],["ord","句型：排列单词顺序"]];
+const canType=w=>!w.ph,canGap=w=>!w.ph&&!!target(w),canOrd=w=>w.ph&&w.en.split(/\s+/).length>=3;
+const fits=(w,t)=>t==="ty_en"||t==="ls"?canType(w):t==="gap"?canGap(w):t==="ord"?canOrd(w):true;
+function pickType(w,mode){if(mode!=="mix")return mode;const b=(S.srs[w.id]||{b:0}).b,r=Math.random(),pick=a=>{a=a.filter(t=>fits(w,t));return a[Math.floor(Math.random()*a.length)]};
+ if(b<=1)return r<.6?"mc_zh":"mc_en";if(b<=3)return pick(["mc_en","ty_en","ls_mc","gap","ord"]);return pick(["ty_en","gap","gap","ls","ord","ord"])||"mc_en"}
+function startPractice(deck,mode){S.pdeck=deck;S.pmode=mode;let pool=inDeck(deck).filter(w=>mode==="mix"||fits(w,mode));
+ const none=(h,t)=>{P=null;$("#main").innerHTML=`<div class="tile center">${corners}<h1>${h}</h1><p class="muted">${t}</p><div class="row" style="justify-content:center"><a class="btn pri" href="#practice" id="pBack">换个练习</a><a class="btn" href="#today">回到今天</a></div></div>`};
+ if(!pool.length&&mode!=="mix"&&inDeck(deck).length){toast("这个词组不适合“"+MODES.find(m=>m[0]===mode)[1]+"”，本轮改用混合练习。");mode="mix";pool=inDeck(deck)}
+ if(!pool.length)return none("还没有可以练的词",deck==="mist"?"答错的词会收集在这里，连续答对两次后移出。":"这个词组里还没有单词。");
+ if(deck==="mist"){P={q:shuffle(pool).slice(0,15).map(w=>({w,type:pickType(w,mode)})),i:0,right:0,missed:[],extra:false,mist:true,answered:false};P.total=P.q.length;save();renderQ();return}
+ const due=pool.filter(isDue).sort((a,b)=>S.srs[a.id].d<S.srs[b.id].d?-1:1).slice(0,12);let q=due.slice();
+ if(q.length<10){const fresh=pool.filter(w=>!S.srs[w.id]).slice(0,Math.max(0,Math.min(q.length?5:8,10-q.length)));q=q.concat(fresh)}
+ let extra=false;if(q.length<6){const rest=shuffle(pool.filter(w=>S.srs[w.id]&&!q.includes(w))).sort((a,b)=>S.srs[a.id].b-S.srs[b.id].b).slice(0,10-q.length);if(rest.length&&!q.length)extra=true;q=q.concat(rest)}
+ q=shuffle(q).map(w=>({w,type:pickType(w,mode)}));P={q,i:0,right:0,missed:[],extra,answered:false,total:q.length};save();renderQ()}
+function vPractice(){return `<h1>练习</h1><p class="muted">先复习到期的词，再加最多五个新词，每轮大约 10 题。选“我的错题”只练答错过的词。</p>
+ <div class="tile">${corners}<div class="form"><div><label for="pDeck">词组</label>${deckSel("pDeck",S.pdeck,true)}</div><div><label for="pMode">练习方式</label><select id="pMode">${MODES.map(([k,n])=>`<option value="${k}"${k===S.pmode?" selected":""}>${n}</option>`).join("")}</select></div>
+ <div class="full"><label for="pVoice">英语语音</label><div class="row"><select id="pVoice" style="flex:1 1 240px">${voiceOpts()}</select><button class="btn" type="button" id="pVoiceTest">试听</button></div><div class="small muted" style="margin-top:4px">“本机”语音会立刻播放；在线语音可能要等一两秒。</div></div>
+ <div class="full"><label class="chk"><input type="checkbox" id="pAuto"${S.auto!==false?" checked":""}> 自动播放英文读音</label><label class="chk"><input type="checkbox" id="pSlow"${S.slow?" checked":""}> 慢速朗读</label></div>
+ <div class="full"><button class="btn or" id="pGo">开始一轮</button></div></div></div>
+ <p class="small muted">拼写题会容忍小的拼写错误，并告诉你正确写法。英式拼写（colour, organise）和美式拼写（color, organize）都算对。</p>`}
+const typeForm=(ph,lab)=>`<form id="tyF" style="margin-top:18px"><input id="tyIn" class="ans en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${ph}" aria-label="${lab}"><div class="row" style="justify-content:center;margin-top:12px"><button class="btn" type="button" id="tySkip">我不知道</button><button class="btn pri">检查</button></div></form>`;
+function distract(w,n){const pool=all().filter(x=>x.id!==w.id&&x.en.toLowerCase()!==w.en.toLowerCase()&&x.zh!==w.zh&&x.ph===w.ph);const same=shuffle(pool.filter(x=>x.deck===w.deck));return (same.length>=n?same:same.concat(shuffle(pool.filter(x=>x.deck!==w.deck)))).slice(0,n)}
+function renderQ(){const it=P.q[P.i];if(!it)return endRound();const w=it.w,t=it.type;P.answered=false;
+ const top=`<div class="row" style="justify-content:space-between"><h1>练习</h1><button class="btn" id="pQuit">结束本轮</button></div><div class="prog"><i style="width:${100*P.i/P.q.length}%"></i></div>`;
+ if(!S.srs[w.id]&&!it.intro){$("#main").innerHTML=top+`<div class="small muted" style="margin-top:6px">新词：先看一看，然后回答一道题</div>`+cardHtml(w,`<div class="row" style="justify-content:center;margin-top:18px"><button class="btn or" id="qIntro">开始答题 →</button></div>`);$("#qIntro").focus({preventScroll:true});if(S.auto!==false)say(w.en);return}
+ let prompt="",body="";
+ if(t==="mc_en"||t==="mc_zh"){const toEn=t==="mc_en";const opts=shuffle([w].concat(distract(w,3)));
+  prompt=toEn?"选出对应的英文":"选出正确的中文意思";body=`<div class="${toEn?"zh":"word en"+(w.ph?" ph":"")}" style="${toEn?"font-size:clamp(24px,6vw,36px);margin:8px 0":""}">${esc(toEn?zhs(w):w.en)}${toEn?"":" "+spk(w.en)}</div><div class="opts">${opts.map(o=>`<button class="opt${toEn?" en":""}" data-opt="${esc(o.id)}">${esc(toEn?o.en:zhs(o))}</button>`).join("")}</div>`}
+ else if(t==="ls_mc"){const opts=shuffle([w].concat(distract(w,3)));prompt="听一听，选出正确的意思";body=`<button class="play" data-say="${esc(w.en)}" aria-label="再听一遍"><svg><use href="#spk"/></svg></button><div class="small muted" style="margin-top:6px">点按钮再听一遍</div><div class="opts">${opts.map(o=>`<button class="opt" data-opt="${esc(o.id)}">${esc(zhs(o))}</button>`).join("")}</div>`}
+ else if(t==="ls"){prompt="听写：写出你听到的英文";body=`<button class="play" data-say="${esc(w.en)}" aria-label="再听一遍"><svg><use href="#spk"/></svg></button><div class="small muted" style="margin-top:6px">点按钮再听一遍</div>`+typeForm("你听到了什么？","你的答案")}
+ else if(t==="gap"){const tg=target(w);it.want=tg;const s=esc(w.exe).replace(/\[([^\]]*)\]/,`<span class="gap">${esc(tg[0])}${"_".repeat(Math.max(3,tg.length-1))}</span>`);
+  prompt="例句填空：写出空格里的词（注意词形）";body=`<div class="gapS">${s}</div><div class="muted">${esc(w.exz)}</div><div class="small muted" style="margin-top:6px">提示：${esc(zhs(w))}</div>`+typeForm("填空","填空")}
+ else if(t==="ord"){const ts=tokens(w.en).map(bare).filter(Boolean);it.ts=ts;it.pick=[];it.bag=shuffle(ts.map((x,i)=>i));if(it.bag.every((v,i)=>v===i)&&ts.length>1)it.bag.reverse();
+  prompt="把单词排成正确的句子";body=`<div class="zh" style="margin:8px 0 14px">${esc(zhs(w))}</div><div id="snAns" class="snline"></div><div id="snBag" class="snbag"></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="snClear">重来</button><button class="btn pri" id="snCheck" disabled>检查</button></div>`}
+ else{prompt="看中文，写出英文";body=`<div class="zh" style="font-size:clamp(24px,6vw,36px);margin:8px 0">${esc(zhs(w))}</div><div class="small muted"><span class="pos">${esc(POSN[w.pos]||w.pos)}</span> 以 <b class="en">${esc(w.en[0])}</b> 开头 · ${w.en.length} 个字母${w.en.includes(" ")?"（含空格）":""}</div>`+typeForm("英文","你的答案")}
+ $("#main").innerHTML=top+`<div class="small muted" style="margin-top:6px">第 ${P.i+1} / ${P.q.length} 题${P.mist?" · 我的错题":P.extra?" · 加练":""}${!S.srs[w.id]?" · 新词":""}</div>
+ <div class="tile center" id="qT">${corners}<div class="muted small" style="font-weight:700">${prompt}</div>${body}<div id="fb"></div></div>`;
+ if(t==="ord")drawBag(it);
+ const inp=$("#tyIn");if(inp)inp.focus();if(S.auto!==false&&(t==="mc_zh"||t==="ls"||t==="ls_mc"))say(w.en)}
+function drawBag(it){$("#snAns").innerHTML=it.pick.map((ti,j)=>`<button class="tilew" data-spick="${j}">${esc(it.ts[ti])}</button>`).join("")||`<span class="muted small">点下面的单词</span>`;
+ $("#snBag").innerHTML=it.bag.map(ti=>it.pick.includes(ti)?`<button class="tilew used" disabled>${esc(it.ts[ti])}</button>`:`<button class="tilew" data-sbag="${ti}">${esc(it.ts[ti])}</button>`).join("");$("#snCheck").disabled=it.pick.length!==it.ts.length}
+const cur=()=>P&&!P.answered?P.q[P.i]:SN&&!SN.answered?SN.q[SN.i]:null;
+function answer(ok,note,yours){if(P.answered)return;P.answered=true;const it=P.q[P.i],w=it.w;P.prev=S.srs[w.id]?Object.assign({},S.srs[w.id]):null;grade(w.id,ok);if(ok)P.right++;else{if(!P.missed.includes(w))P.missed.push(w);if(!it.again)P.q.push({w,type:"mc_en",again:true})}
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"答对了！":"不太对。"}${yours&&!ok?` 你写的是“${esc(yours)}”。`:""}${note?`<div style="font-weight:400;color:var(--ink)">${esc(note)}</div>`:""}</div>
+ <div style="margin-top:10px"><span class="en" style="font-size:26px">${esc(w.en)}</span> ${spk(w.en)} ${w.ipa?`<span class="ipa">/${esc(w.ipa)}/</span>`:""} <div class="muted">${esc(zhs(w))}</div></div>
+ ${w.exe?`<div class="ex"><div class="s">${exHtml(w.exe)} ${spk(w.exe)}</div><div class="muted">${esc(w.exz)}</div></div>`:""}${hookHtml(w.hook)}
+ <div class="row" style="justify-content:center;margin-top:16px">${!ok&&yours?`<button class="btn" id="qOver">我其实答对了</button>`:""}<button class="btn or" id="qNext">下一题 →</button></div>`;
+ const tf=$("#tyF");if(tf)tf.querySelectorAll("input,button").forEach(e=>e.disabled=true);document.querySelectorAll("#qT .tilew,#snClear,#snCheck").forEach(b=>b.disabled=true);$("#qNext").focus();if(S.auto!==false&&(!ok||it.type.startsWith("mc_en")||it.type==="ty_en"))say(it.type==="gap"&&w.exe?w.exe:w.en)}
+function override(){if(!P||!P.answered)return;const it=P.q[P.i],w=it.w,t=today();if(P.prev)S.srs[w.id]=P.prev;else delete S.srs[w.id];S.days[t]=Math.max(0,(S.days[t]||1)-1);const g=logDay(t);g.a=Math.max(0,g.a-1);
+ P.q=P.q.filter((x,j)=>!(j>P.i&&x.again&&x.w===w));P.missed=P.missed.filter(x=>x!==w);grade(w.id,true);P.right++;const f=$("#fb .fb");f.className="fb ok";f.textContent="已算作答对。谢谢你仔细核对！";$("#qOver")?.remove();$("#qNext").focus()}
+function endRound(){$("#main").innerHTML=`<div class="tile center">${corners}<h1>${P.missed.length?"本轮完成":"全部答对！"}</h1><div class="big">${P.right}/${P.q.length}</div><p class="muted">题答对。${P.missed.length?"答错的词会更快再出现。":"这些词会隔更久再复习。"}</p>
+ ${P.missed.length?`<div class="scroll"><table style="max-width:480px;margin:0 auto"><tbody>${P.missed.map(w=>`<tr><td class="en">${esc(w.en)}</td><td>${esc(zhs(w))}</td></tr>`).join("")}</tbody></table></div>`:""}
+ <div class="row" style="justify-content:center;margin-top:18px">${all().some(isMist)?`<button class="btn pri" data-prac="mist">练错题 (${all().filter(isMist).length})</button>`:""}<button class="btn or" id="pAgain">再来一轮</button><a class="btn" href="#today">回到今天</a></div></div>`;P=null}
+
+let W={q:"",deck:"all"};
+function vWords(){return `<h1>词表</h1><p class="muted">浏览所有单词和句型，也可以添加自己的词。自己加的词同样有卡片和练习。</p>
+ <div class="tile">${corners}<h2 style="margin-top:0">添加单词</h2><form id="addF" class="form">
+ <div><label for="aEn">英文 *</label><input id="aEn" required autocapitalize="off" placeholder="e.g. throughput"></div>
+ <div><label for="aPos">词性</label><select id="aPos">${Object.entries(POSN).filter(([k])=>k!=="phr").map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
+ <div class="full"><label for="aZh">中文意思 * <span class="muted">（多个意思用“；”分开）</span></label><input id="aZh" required placeholder="吞吐量；处理能力"></div>
+ <div><label for="aExe">英文例句 <span class="muted">（可用 [ ] 标出这个词）</span></label><input id="aExe" placeholder="The [throughput] doubled."></div><div><label for="aExz">例句中文</label><input id="aExz"></div>
+ <div class="full"><label for="aHook">记忆提示</label><input id="aHook" placeholder="词根、联想或用法"></div>
+ <div class="full"><button class="btn or">加入“我的单词”</button> <span id="aMsg" class="small muted"></span></div></form></div>
+ <div class="row"><input id="wQ" type="search" placeholder="搜索英文或中文" value="${esc(W.q)}" style="flex:1 1 220px" aria-label="搜索单词">${deckSel("wDeck",W.deck,true)}</div>
+ <div class="scroll" style="margin-top:12px"><table><thead><tr><th>英文</th><th>中文</th><th class="hide-s">词组</th><th>状态</th></tr></thead><tbody id="wBody"></tbody></table></div>
+ <h2>备份或换设备</h2><p class="small muted">离线版只把进度保存在本设备上。“导出”把进度存成一个文件；在另一台手机或电脑上“导入”这个文件，就能接着学。</p><div class="row"><button class="btn" id="exp">导出进度</button><button class="btn" id="imp">导入进度</button><input type="file" id="impF" accept=".json,application/json" style="display:none"><span class="confirm" id="impC"><span id="impQ"></span> <button class="btn or" id="impY">确定导入</button><button class="btn" id="impN">取消</button></span></div><div class="small muted" id="impMsg" role="status" style="margin-top:6px"></div>
+ <h2>重新开始</h2><div class="row"><button class="btn" id="rst">清除全部进度</button><span class="confirm" id="rstC">确定清除连续天数和全部进度吗？<button class="btn or" id="rstY">确定清除</button><button class="btn" id="rstN">取消</button></span></div>`}
+function wRows(){const q=strip(W.q),qr=W.q.trim();const ws=inDeck(W.deck).filter(w=>!qr||strip(w.en).includes(q)||w.zh.includes(qr));const dn=id=>(DECKS.find(d=>d.id===id)||{}).name||"";
+ $("#wBody").innerHTML=ws.slice(0,800).map(w=>`<tr><td><span class="en">${esc(w.en)}</span> ${spk(w.en)}${w.ipa?`<div class="ipa small">/${esc(w.ipa)}/</div>`:""}</td><td>${esc(zhs(w))}</td><td class="hide-s small muted">${esc(dn(w.deck))}</td><td><span class="chip${status(w)==="mastered"?" m":""}">${STN[status(w)]}</span>${isMist(w)?` <span class="chip" style="color:var(--bad);border-color:var(--bad)">错题</span>`:""}${w.deck==="m"?` <button class="btn" style="min-height:36px;padding:4px 10px" data-del="${esc(w.id)}">删除</button>`:""}</td></tr>`).join("")||`<tr><td colspan="4" class="muted">没有匹配的单词。</td></tr>`}
+
+/* ---------- progress statistics ---------- */
+let statRO=null;
+function bestStreak(){const ks=Object.keys(S.days).filter(k=>S.days[k]).sort();let best=0,run=0,prev=null;for(const k of ks){const [y,m,d]=k.split("-").map(Number);const pd=dstr(new Date(y,m-1,d-1));run=prev===pd?run+1:1;best=Math.max(best,run);prev=k}return Math.max(best,streak())}
+function series(n){const log=S.log||{},ks=Object.keys(log).sort();const out=[];let L=0,M=0;for(const k of ks)if(k<addDays(-(n-1))){L=log[k].L??L;M=log[k].M??M}
+ for(let i=n-1;i>=0;i--){const k=addDays(-i),g=log[k];if(g){L=g.L??L;M=g.M??M}out.push({k,L,M,a:g?g.a:(S.days[k]||0),r:g?g.r:0,has:!!g})}return out}
+const fmtD=k=>{const [y,m,d]=k.split("-").map(Number);return m+"月"+d+"日"};
+function vStats(){const ws=all(),srs=S.srs;let c=0,w=0;for(const x of ws){const e=srs[x.id];if(e){c+=e.c||0;w+=e.w||0}}
+ const started=ws.filter(x=>srs[x.id]).length,mast=ws.filter(x=>status(x)==="mastered").length,acc=c+w?Math.round(100*c/(c+w)):null,tot=Object.values(S.days).reduce((a,b)=>a+b,0);
+ const s30=series(30),maxA=Math.max(5,...s30.map(d=>d.a));
+ const decks=DECKS.map(d=>{const dw=inDeck(d.id);if(!dw.length)return"";let dc=0,dx=0;dw.forEach(x=>{const e=srs[x.id];if(e){dc+=e.c||0;dx+=e.w||0}});const st=dw.filter(x=>srs[x.id]).length,m=dw.filter(x=>status(x)==="mastered").length;
+  return `<tr><td>${esc(d.name)}</td><td class="r">${st}/${dw.length}</td><td class="r">${m}</td><td class="r">${dc+dx?Math.round(100*dc/(dc+dx))+"%":"–"}</td></tr>`}).join("");
+ const hard=ws.filter(x=>srs[x.id]&&srs[x.id].w).sort((a,b)=>srs[b.id].w-srs[a.id].w||srs[a.id].c-srs[b.id].c).slice(0,10);
+ return `<h1>进度</h1><div class="row" style="justify-content:space-between"><p class="muted" style="margin:0">你的学习记录。</p><label style="display:flex;gap:8px;align-items:center;margin:0">每日目标 <select id="goalSel">${[10,20,30,50,100].map(n=>`<option value="${n}"${(S.goal||20)===n?" selected":""}>${n} 题</option>`).join("")}</select></label></div>
+ <div class="kpis" style="margin-top:14px"><div class="kpi"><b>${started}</b><span>已学 / 共 ${ws.length}</span></div><div class="kpi"><b>${mast}</b><span>已掌握</span></div><div class="kpi"><b>${acc==null?"–":acc+"%"}</b><span>正确率</span></div><div class="kpi"><b>${streak()}</b><span>天连续（最长 ${bestStreak()}）</span></div><div class="kpi"><b>${tot}</b><span>累计答题</span></div><div class="kpi"><b>${ws.filter(isMist).length}</b><span>待纠正的错题</span></div></div>
+ <h2>最近 30 天已学和已掌握的词</h2><div class="legend"><span><i style="background:color-mix(in srgb,var(--blue) 30%,var(--bg))"></i>已学</span><span><i style="background:var(--blue)"></i>已掌握</span></div>
+ <div class="fig" id="gFig"><svg id="gSvg" role="img" aria-label="最近30天已学和已掌握的词数"></svg><div class="tip" id="gTip"></div></div>
+ <h2>最近 30 天每日答题</h2><div class="legend"><span><i style="background:var(--blue)"></i>答对</span><span><i style="background:var(--or)"></i>答错</span><span>最多的一天：${maxA} 题</span></div>
+ <div class="bars">${s30.map(d=>{const wr=d.has?d.a-d.r:0,rt=d.has?d.r:d.a;return `<div title="${fmtD(d.k)}：${d.a} 题${d.has?`，答对 ${d.r}`:""}"><i style="height:${100*rt/maxA}%"></i>${wr?`<i class="w" style="height:${100*wr/maxA}%"></i>`:""}</div>`}).join("")}</div>
+ <div class="row small muted" style="justify-content:space-between"><span>${fmtD(s30[0].k)}</span><span>今天</span></div>
+ <h2>按词组</h2><div class="scroll"><table><thead><tr><th>词组</th><th class="r">已学</th><th class="r">已掌握</th><th class="r">正确率</th></tr></thead><tbody>${decks}</tbody></table></div>
+ <h2>最难的词</h2>${hard.length?`<div class="scroll"><table><thead><tr><th>英文</th><th>中文</th><th class="r">错</th><th class="r">对</th></tr></thead><tbody>${hard.map(x=>`<tr><td class="en">${esc(x.en)}</td><td>${esc(zhs(x))}</td><td class="r">${srs[x.id].w}</td><td class="r">${srs[x.id].c}</td></tr>`).join("")}</tbody></table></div><div class="row" style="margin-top:12px">${ws.some(isMist)?`<button class="btn pri" data-prac="mist">练错题</button>`:""}</div>`:`<p class="muted">还没有错题。答错的词会显示在这里。</p>`}`}
+function drawGrowth(){const svg=$("#gSvg"),fig=$("#gFig"),tip=$("#gTip");if(!svg)return;const data=series(30);
+ const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const ml=34,mr=W<520?10:80,mt=12,mb=26,iw=W-ml-mr,ih=H-mt-mb;
+  const top=Math.max(10,...data.map(d=>d.L));const step=top<=20?5:top<=60?10:top<=150?25:top<=400?50:100;const ymax=Math.ceil(top/step)*step;
+  const x=i=>ml+iw*i/(data.length-1),y=v=>mt+ih*(1-v/ymax);
+  const path=k=>data.map((d,i)=>(i?"L":"M")+x(i).toFixed(1)+","+y(d[k]).toFixed(1)).join("");
+  const area=k=>path(k)+`L${x(data.length-1)},${y(0)}L${x(0)},${y(0)}Z`;
+  let g="";for(let v=0;v<=ymax;v+=step)g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${ml-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const ticks=W<520?[0,29]:[0,7,14,21,29];g+=ticks.map(i=>`<text x="${x(i)}" y="${H-6}" text-anchor="${i===0?"start":i===29?"end":"middle"}">${i===29?"今天":fmtD(data[i].k)}</text>`).join("");
+  const last=data[data.length-1];
+  g+=`<path d="${area("L")}" fill="color-mix(in srgb,var(--blue) 18%,transparent)"/><path d="${path("L")}" fill="none" stroke="color-mix(in srgb,var(--blue) 45%,var(--bg))" stroke-width="2"/>`;
+  g+=`<path d="${area("M")}" fill="color-mix(in srgb,var(--blue) 55%,transparent)"/><path d="${path("M")}" fill="none" stroke="var(--blue)" stroke-width="2"/>`;
+  if(W>=520){const ly1=y(last.L),ly2=Math.max(y(last.M),ly1+18);g+=`<text x="${x(29)+8}" y="${ly1+4}" style="fill:var(--ink)">已学 ${last.L}</text><text x="${x(29)+8}" y="${ly2+4}" style="fill:var(--ink)">已掌握 ${last.M}</text>`}
+  g+=`<line id="gX" x1="0" x2="0" y1="${mt}" y2="${mt+ih}" stroke="var(--soft)" stroke-width="1" style="display:none"/><rect x="${ml}" y="${mt}" width="${iw}" height="${ih}" fill="transparent" id="gHit"/>`;
+  svg.innerHTML=g;
+  const hit=$("#gHit"),cx=$("#gX");
+  const move=ev=>{const r=svg.getBoundingClientRect();const px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;const i=Math.max(0,Math.min(29,Math.round((px-ml)/iw*29)));const d=data[i];cx.setAttribute("x1",x(i));cx.setAttribute("x2",x(i));cx.style.display="";tip.style.display="block";tip.textContent=`${fmtD(d.k)}：已学 ${d.L}，已掌握 ${d.M}`;const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,x(i)-tw/2))+"px";tip.style.top="-8px"};
+  const out=()=>{cx.style.display="none";tip.style.display="none"};
+  hit.addEventListener("pointermove",move);hit.addEventListener("pointerdown",move);hit.addEventListener("pointerleave",out)};
+ statRO=new ResizeObserver(draw);statRO.observe(fig);draw()}
+
+/* ---------- sentences ---------- */
+let SN=null;
+function countAnswer(ok){const t=today();S.days[t]=(S.days[t]||0)+1;const g=logDay(t);g.a++;if(ok)g.r++;save()}
+const tokens=s=>plain(s).split(/\s+/).filter(Boolean);
+const bare=t=>t.replace(/^[“"(]+|[.,!?;:"”)]+$/g,"");
+function sentenceOf(w){return w.ph?w.en:plain(w.exe)}
+function snPool(deck,mode){return inDeck(deck).filter(w=>{const s=sentenceOf(w);if(!s)return false;const n=tokens(s).length;if(mode==="order")return n>=4&&n<=12;return canGap(w)})}
+function startSentences(deck,mode){S.sdeck=deck;S.smode=mode;let pool=snPool(deck,mode==="mix"?"order":mode);if(!pool.length)pool=snPool("all",mode==="mix"?"order":mode);const started=pool.filter(w=>S.srs[w.id]);if(started.length>=8)pool=started;
+ const q=shuffle(pool).slice(0,8).map(w=>({w,mode:mode==="mix"?(canGap(w)&&Math.random()<.5?"gap":"order"):mode}));SN={q,i:0,right:0,answered:false};save();renderSN()}
+function vSentences(){return `<h1>句子</h1><p class="muted">在真实的句子里练单词。已经学过的词优先出现。</p>
+ <div class="tile">${corners}<div class="form"><div><label for="sDeck">词组</label>${deckSel("sDeck",S.sdeck||"all",true)}</div><div><label for="sMode">练习方式</label><select id="sMode">${[["mix","混合"],["order","连词成句"],["gap","选词填空"]].map(([k,n])=>`<option value="${k}"${(S.smode||"mix")===k?" selected":""}>${n}</option>`).join("")}</select></div>
+ <div class="full"><button class="btn or" id="sGo">开始 8 个句子</button></div></div></div>
+ <h2>中国学生常见的语序问题</h2><div class="hook" style="margin:0;max-width:none"><b>时间、地点放在句尾</b>中文说“我明天在办公室开会”，英文通常说 <span class="en">I have a meeting in the office tomorrow.</span> 顺序一般是：主语 + 动词 + 宾语 + 地点 + 时间。</div>
+ <div class="hook" style="max-width:none"><b>形容词在名词前，长修饰语在名词后</b><span class="en">a durable coating</span>（耐用的涂层），但 <span class="en">the report on the left</span>、<span class="en">the engineer who designed it</span>：介词短语和从句放在名词后面。</div>
+ <div class="hook" style="max-width:none"><b>问句要倒装</b><span class="en">Is the project on track? When does the meeting start?</span> 间接问句不倒装：<span class="en">Can you tell me when the meeting starts?</span></div>`}
+function renderSN(){const it=SN.q[SN.i];if(!it)return endSN();const w=it.w;SN.answered=false;let body="";
+ if(it.mode==="order"){const ts=tokens(sentenceOf(w)).map(bare).filter(Boolean);it.ts=ts;it.pick=[];it.bag=shuffle(ts.map((t,i)=>i));if(it.bag.every((v,i)=>v===i)&&ts.length>1)it.bag.reverse();
+  body=`<div class="muted small" style="font-weight:700">连词成句</div><div class="zh" style="margin:8px 0 14px;font-size:20px">${esc(w.ph?zhs(w):w.exz)}</div><div id="snAns" class="snline"></div><div id="snBag" class="snbag"></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="snClear">重来</button><button class="btn pri" id="snCheck" disabled>检查</button></div><div id="fb"></div>`}
+ else{const s=esc(w.exe).replace(/\[([^\]]*)\]/,`<span class="gap">_____</span>`);
+  const pool=all().filter(x=>!x.ph&&x.id!==w.id&&x.en!==w.en&&x.pos===w.pos);const same=pool.filter(x=>x.deck===w.deck);const opts=shuffle([w].concat(shuffle(same.length>=3?same:pool).slice(0,3)));
+  body=`<div class="muted small" style="font-weight:700">选词填空（空格里的词可能要变形）</div><div class="gapS">${s}</div><div class="muted">${esc(w.exz)}</div><div class="opts">${opts.map(o=>`<button class="opt en" data-sgap="${esc(o.id)}">${esc(o.en)}</button>`).join("")}</div><div id="fb"></div>`}
+ $("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h1>句子</h1><button class="btn" id="sQuit">结束本轮</button></div><div class="prog"><i style="width:${100*SN.i/SN.q.length}%"></i></div><div class="small muted" style="margin-top:6px">第 ${SN.i+1} / ${SN.q.length} 句</div><div class="tile center">${corners}${body}</div>`;
+ if(it.mode==="order")drawBag(it)}
+function snFeedback(ok,extra){const it=SN.q[SN.i],w=it.w;SN.answered=true;if(ok)SN.right++;countAnswer(ok);const s=sentenceOf(w);
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"答对了！":"不太对。"}${extra?`<div style="font-weight:400;color:var(--ink)">${extra}</div>`:""}</div><div class="ex" style="border:0"><div class="s" style="font-size:21px">${w.ph?esc(s):exHtml(w.exe)} ${spk(s)}</div><div class="muted">${esc(w.ph?zhs(w):w.exz)}</div></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn or" id="snNext">下一句 →</button></div>`;
+ $("#snNext").focus();if(S.auto!==false)say(s)}
+function endSN(){const n=SN.q.length;$("#main").innerHTML=`<div class="tile center">${corners}<h1>本轮完成</h1><div class="big">${SN.right}/${n}</div><p class="muted">句答对。</p><div class="row" style="justify-content:center"><button class="btn or" id="sAgain">再来一轮</button><a class="btn" href="#today">回到今天</a></div></div>`;SN=null}
+
+function route(){const h=(location.hash||"#today").slice(1);const VIEWS={today:vToday,learn:vLearn,practice:vPractice,sentences:vSentences,words:vWords,progress:vStats};const v=VIEWS[h]?h:"today";
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v));
+ if(v==="practice"&&P){renderQ();stats();return}if(v==="sentences"&&SN){renderSN();stats();return}
+ if(statRO){statRO.disconnect();statRO=null}$("#main").innerHTML=VIEWS[v]();if(v==="words")wRows();if(v==="progress")drawGrowth();stats();window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===(location.hash||"#today")){e.preventDefault();if(a.id==="pBack")P=null;route()}});
+const go=h=>{if(location.hash===h)route();else location.hash=h};
+function ordCheck(it,done){const got=it.pick.map(i=>it.ts[i]).join(" "),want=it.ts.join(" ");const ok=strip(got)===strip(want);done(ok,ok?"":`你排的是：<span class="en">${esc(got)}</span>`)}
+document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;
+ if(t.dataset.say!==undefined){say(t.dataset.say);return}
+ if(t.dataset.learn){L.deck=t.dataset.learn;S.lastDeck=L.deck;go("#learn");return}
+ if(t.dataset.prac){P=null;startPractice(t.dataset.prac,S.pmode&&t.dataset.prac!=="mist"?S.pmode:"mix");if(location.hash!=="#practice")history.replaceState(null,"","#practice");document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#practice"));return}
+ if(t.dataset.opt&&P&&!P.answered){const w=P.q[P.i].w,ok=t.dataset.opt===w.id;t.classList.add(ok?"ok":"no");document.querySelectorAll(".opt").forEach(o=>{if(o.dataset.opt===w.id)o.classList.add("ok");o.disabled=true});answer(ok);return}
+ if(t.dataset.sbag!==undefined){const it=cur();if(it&&it.bag){it.pick.push(+t.dataset.sbag);drawBag(it)}return}
+ if(t.dataset.spick!==undefined){const it=cur();if(it&&it.bag){it.pick.splice(+t.dataset.spick,1);drawBag(it)}return}
+ if(t.dataset.sgap&&SN&&!SN.answered){const it=SN.q[SN.i],ok=t.dataset.sgap===it.w.id;document.querySelectorAll("[data-sgap]").forEach(b=>{if(b.dataset.sgap===it.w.id)b.classList.add("ok");else if(b===t)b.classList.add("no");b.disabled=true});snFeedback(ok,`答案是 <b class="en">${esc(it.w.en)}</b>，在句中写作“${esc(target(it.w))}”。`);return}
+ if(t.dataset.del){S.mine=S.mine.filter(w=>w.id!==t.dataset.del);delete S.srs[t.dataset.del];save();wRows();return}
+ switch(t.id){
+  case "lPrev":S.learn[L.deck]=Math.max(0,L.i-1);route();break;
+  case "lNext":learnMark(false);break;case "lKnow":learnMark(true);break;
+  case "pGo":startPractice($("#pDeck").value,$("#pMode").value);break;
+  case "qNext":P.i++;renderQ();break;
+  case "pVoiceTest":say("Hello! Shall we get started?");break;
+  case "lShow":t.closest(".tile").classList.remove("veil");break;
+  case "sGo":startSentences($("#sDeck").value,$("#sMode").value);break;
+  case "sQuit":SN=null;route();break;
+  case "sAgain":startSentences(S.sdeck||"all",S.smode||"mix");break;
+  case "snClear":{const it=cur();if(it&&it.bag){it.pick=[];drawBag(it)}}break;
+  case "snCheck":{const it=cur();if(!it||!it.bag)break;document.querySelectorAll(".tilew").forEach(b=>b.disabled=true);if(P&&!P.answered)ordCheck(it,(ok,x)=>answer(ok,ok?"":"正确顺序："+it.ts.join(" ")));else if(SN&&!SN.answered)ordCheck(it,snFeedback)}break;
+  case "snNext":SN.i++;renderSN();break;
+  case "qIntro":P.q[P.i].intro=true;renderQ();break;
+  case "qOver":override();break;
+  case "tySkip":answer(false,"","");break;
+  case "pQuit":P=null;route();break;
+  case "pAgain":startPractice(S.pdeck,S.pmode);break;
+  case "rst":$("#rstC").classList.add("on");break;case "rstN":$("#rstC").classList.remove("on");break;
+  case "rstY":S.srs={};S.days={};S.learn={};S.log={};save();route();break;}});
+document.addEventListener("change",e=>{const id=e.target.id;if(id==="pAuto"){S.auto=e.target.checked;save()}if(id==="pSlow"){S.slow=e.target.checked;save()}if(id==="pVoice"){S.voice=e.target.value;save();say("Hello! Shall we get started?")}if(id==="lSelf"){S.selftest=e.target.checked;save();route()}if(id==="goalSel"){S.goal=+e.target.value;save();route()}if(id==="lDeck"){L.deck=e.target.value;S.lastDeck=L.deck;route()}if(id==="wDeck"){W.deck=e.target.value;wRows()}});
+document.addEventListener("input",e=>{if(e.target.id==="wQ"){W.q=e.target.value;wRows()}});
+document.addEventListener("submit",e=>{e.preventDefault();
+ if(e.target.id==="tyF"&&P&&!P.answered){const it=P.q[P.i],v=$("#tyIn").value;if(!v.trim())return;
+  if(it.type==="gap"){const r=checkEn(v,it.want);if(!r.ok&&checkEn(v,it.w.en).ok)return answer(false,`词选对了，但这里要用“${it.want}”这个形式。`,v);return answer(r.ok,r.note,v)}
+  const r=checkEn(v,it.w.en);answer(r.ok,r.note,v)}
+ if(e.target.id==="addF"){const en=$("#aEn").value.trim(),zh=$("#aZh").value.trim();if(!en||!zh)return;const id="m:"+en.toLowerCase();if(all().some(w=>w.id===id)){$("#aMsg").textContent="“我的单词”里已经有这个词了。";return}
+  let exe=$("#aExe").value.trim().replace(/\|/g," ");if(exe&&!exe.includes("[")){const k=exe.toLowerCase().indexOf(en.toLowerCase());if(k>=0)exe=exe.slice(0,k)+"["+exe.slice(k,k+en.length)+"]"+exe.slice(k+en.length)}
+  if((exe.match(/\[/g)||[]).length>1)exe=exe.replace(/[\[\]]/g,"");
+  const h=$("#aHook").value.trim();S.mine=(S.mine||[]).concat([{id,deck:"m",en,pos:$("#aPos").value,zh:zh.replace(/;/g,"；"),exe,exz:$("#aExz").value.trim(),hook:h?"T:"+h:"",ipa:""}]);save();e.target.reset();$("#aMsg").textContent=`已添加“${en}”。`;wRows()}});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea"))return;const h=location.hash;
+ if(h==="#learn"&&!P){if(e.key==="ArrowRight")$("#lNext")?.click();if(e.key==="ArrowLeft")$("#lPrev")?.click()}
+ if(P&&P.answered&&e.key==="Enter"){e.preventDefault();$("#qNext")?.click()}
+ if(SN&&SN.answered&&e.key==="Enter"){e.preventDefault();$("#snNext")?.click()}
+ if(((P&&!P.answered)||(SN&&!SN.answered))&&/^[1-4]$/.test(e.key)){const o=document.querySelectorAll(".opt")[+e.key-1];if(o)o.click()}});
+route();
+}
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>
