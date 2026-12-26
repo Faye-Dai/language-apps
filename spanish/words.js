@@ -21,7 +21,9 @@ window.DECKS = [
   {id:"q", name:"City & services"},
   {id:"y", name:"Work & money"},
   {id:"r", name:"Society & news"},
-  {id:"d", name:"Everyday nouns"}
+  {id:"d", name:"Everyday nouns"},
+  {id:"i", name:"B1: ideas & opinions"},
+  {id:"j", name:"B1: work & society"}
 ];
 window.WORDS_RAW = `
 g|hola||hello; hi|¡Hola! ¿Qué tal?|Hi! How are you?|T:The h is silent: say "ola". It's the most common greeting at any time of day.
@@ -689,7 +691,7 @@ e|frío|el|cold|Hace mucho frío.|It's very cold.|R:From Latin frigidus. Hace fr
 e|temperatura|la|temperature|La temperatura es de veinte grados.|The temperature is twenty degrees.|R:The same as English "temperature".
 e|grado|el|degree|Hoy hace treinta grados.|Today it's thirty degrees.|R:From Latin gradus (step), as in English "grade" and "gradual".
 e|tormenta|la|storm|Esta noche hay tormenta.|There's a storm tonight.|R:From Latin tormentum, as in English "torment".
-e|primavera|la|spring|En primavera hay muchas flores.|In spring there are lots of flowers.|R:From Latin primo vere (at the beginning of spring): the first green.
+e|primavera|la|spring|En primavera hay muchas flores.|In spring there are lots of flowers.|R:From Latin primo vere (at the beginning of spring), like the name of the flower "primula" (first).
 e|verano|el|summer|En verano voy a la playa.|In summer I go to the beach.|R:From Latin veranum (tempus), the spring-summer season.
 e|otoño|el|autumn|En otoño caen las hojas.|In autumn the leaves fall.|R:From Latin autumnus, the same root as English "autumn".
 e|invierno|el|winter|El invierno en Holanda es largo.|Winter in Holland is long.|R:From Latin hibernum (tempus), as in English "hibernate".
@@ -703,7 +705,7 @@ e|campo|el|countryside; field|Mis abuelos viven en el campo.|My grandparents liv
 e|árbol|el|tree|Hay un árbol en el jardín.|There's a tree in the garden.|R:From Latin arbor, as in English "arboretum".|árboles
 e|flor|la|flower|Te regalo unas flores.|I'm giving you some flowers.|R:From Latin flos, floris, as in English "flower" and "floral".|flores
 e|hoja|la|leaf; sheet (of paper)|Las hojas son amarillas en otoño.|The leaves are yellow in autumn.|R:From Latin folia, as in English "foliage" and "folio". Latin f became h.
-e|cielo|el|sky; heaven|El cielo está azul.|The sky is blue.|R:From Latin caelum, as in English "celestial" and "ceiling".
+e|cielo|el|sky; heaven|El cielo está azul.|The sky is blue.|R:From Latin caelum, as in English "celestial".
 e|luna|la|moon|Hay luna llena.|There's a full moon.|R:From Latin luna, as in English "lunar".
 e|estrella|la|star|Esta noche se ven las estrellas.|You can see the stars tonight.|R:From Latin stella, as in English "stellar".
 e|tierra|la|earth; land; soil|La Tierra gira alrededor del Sol.|The Earth goes round the Sun.|R:From Latin terra, as in English "terrain" and "territory".
@@ -2037,4 +2039,120 @@ z|¡Ánimo!||Cheer up!; Go for it!|¡Ánimo con el examen!|Good luck with the ex
 z|¡Por supuesto!||Of course!|¿Puedo pasar? ¡Por supuesto!|May I come in? Of course!|T:A firm, polite yes.
 z|en serio||seriously; really|¿En serio? No lo sabía.|Really? I didn't know.|T:¿En serio? = Really?
 z|sin duda||without a doubt|Es, sin duda, la mejor paella.|It's without a doubt the best paella.|R:duda from Latin dubitare, as in English "doubt".
+i|aconsejar||to advise|Te puedo aconsejar un buen libro.|I can recommend you a good book.|R:From consejo (advice), as in English "counsel".
+i|actitud|la|attitude|Me gusta tu actitud positiva.|I like your positive attitude.|R:Same origin as English "attitude".
+i|adecuado||suitable; appropriate|Este no es el momento adecuado.|This isn't the right moment.|R:From Latin adaequatus (made equal), as in English "adequate".
+i|alcanzar||to reach; to achieve|Queremos alcanzar un acuerdo.|We want to reach an agreement.|T:Also to reach with your hand: no alcanzo = I can't reach.
+i|ambiente|el|atmosphere; environment|El bar tiene muy buen ambiente.|The bar has a very good atmosphere.|R:From Latin ambiens (going around), as in English "ambient". El medio ambiente = the environment.
+i|animar||to encourage; to cheer up|Voy a animar a mi amiga.|I'm going to cheer up my friend.|R:From Latin animus (spirit), as in English "animate".
+i|arrepentirse||to regret|Nadie va a arrepentirse.|Nobody is going to regret it.|R:From Latin paenitere (to regret), as in English "repent". Stem change: me arrepiento.
+i|asunto|el|matter; subject (of an email)|Es un asunto importante.|It's an important matter.|T:Asunto is the word at the top of every email in Spanish.
+i|atreverse||to dare|Hay que atreverse a hablar.|You have to dare to speak.|T:Always with a: no me atrevo a preguntar = I don't dare to ask.
+i|averiguar||to find out|Tengo que averiguar la verdad.|I have to find out the truth.|R:From Latin verificare (to make true), like English "verify".
+i|capaz||capable; able|Eres capaz de hacerlo.|You are capable of doing it.|R:From Latin capax, as in English "capable". Plural: capaces.
+i|comportamiento|el|behaviour|Su comportamiento fue extraño.|His behaviour was strange.|R:From comportarse (to behave), as in the English word "comportment".
+i|comportarse||to behave|Los niños saben comportarse.|The children know how to behave.|R:From Latin comportare (to carry together): how you carry yourself.
+i|comprobar||to check; to verify|Voy a comprobar la dirección.|I'm going to check the address.|R:con + probar (to test), as in English "prove". Stem change: compruebo.
+i|conocimiento|el|knowledge|Tiene un gran conocimiento del tema.|She has great knowledge of the subject.|R:From conocer (to know), as in English "cognition".
+i|consecuencia|la|consequence|Es la consecuencia de tu decisión.|It's the consequence of your decision.|R:From Latin consequentia (what follows), as in English "consequence".
+i|convencer||to convince|No me vas a convencer.|You're not going to convince me.|R:From Latin convincere (to conquer completely): vencer = to defeat. Yo convenzo.
+i|culpa|la|fault; blame|No es culpa tuya.|It's not your fault.|R:From Latin culpa (fault), as in English "culprit" and "culpable".
+i|culpable||guilty|No me siento culpable.|I don't feel guilty.|R:From culpa (fault), the same word as English "culpable".
+i|demostrar||to show; to prove|Quiero demostrar que es posible.|I want to prove that it's possible.|R:From Latin demonstrare, as in English "demonstrate". Stem change: demuestro.
+i|describir||to describe|¿Puedes describir la foto?|Can you describe the photo?|R:From Latin describere (to write down), as in English "describe".
+i|desear||to wish; to want|Te quiero desear mucha suerte.|I want to wish you lots of luck.|T:In shops you hear ¿Qué desea? = What would you like?
+i|deseo|el|wish; desire|Pide un deseo y apaga las velas.|Make a wish and blow out the candles.|T:Pedir un deseo = to make a wish.
+i|destacar||to stand out; to highlight|Quiero destacar una idea.|I want to highlight one idea.|T:Two uses: destacar algo (to highlight) and destacar por algo (to stand out for something).
+i|desventaja|la|disadvantage|El precio es una desventaja.|The price is a disadvantage.|R:des (dis-) + ventaja (advantage).
+i|disculpa|la|apology; excuse|Te debo una disculpa.|I owe you an apology.|R:dis + culpa (fault): taking the fault away. ¡Disculpa! = Excuse me!
+i|distinguir||to distinguish; to tell apart|No puedo distinguir los colores.|I can't tell the colours apart.|R:From Latin distinguere, as in English "distinguish". Yo distingo.
+i|duda|la|doubt; question|Tengo una duda sobre el ejercicio.|I have a question about the exercise.|R:From Latin dubitare (to doubt), as in English "doubt" and "dubious".
+i|dudar||to doubt; to hesitate|No hay que dudar tanto.|There's no need to hesitate so much.|R:From Latin dubitare, as in English "dubious". Dudo que + subjunctive.
+i|enfrentarse||to face; to confront|Hay que enfrentarse a los problemas.|You have to face your problems.|R:From frente (front, forehead), as in English "confront". With a or con.
+i|engañar||to deceive; to cheat|No me vas a engañar otra vez.|You're not going to deceive me again.|T:Las apariencias engañan = appearances are deceptive.
+i|envidia|la|envy|¡Qué envidia me das!|I'm so jealous of you!|R:From Latin invidia, as in English "envy" and "invidious".
+i|esfuerzo|el|effort|Aprender un idioma es un esfuerzo.|Learning a language is an effort.|R:From fuerza (strength), as in English "effort" and "force".
+i|exigente||demanding|Mi profesora es muy exigente.|My teacher is very demanding.|R:From exigir (to demand), as in English "exigent".
+i|exigir||to demand; to require|El cliente puede exigir una factura.|The customer can demand an invoice.|R:From Latin exigere, as in English "exigency". Yo exijo.
+i|falta|la|lack; mistake|Es una falta de respeto.|It's a lack of respect.|T:Hace falta = is needed: hace falta más tiempo.
+i|fracasar||to fail|El plan no puede fracasar.|The plan can't fail.|R:Same family as fracaso (failure), like English "fracas". For exams it's suspender.
+i|habilidad|la|skill; ability|Tiene habilidad para los idiomas.|She has a talent for languages.|R:From Latin habilitas, as in English "ability".
+i|hecho|el|fact|Es un hecho que todos conocen.|It's a fact that everyone knows.|R:From hacer (to do): a thing done, as Latin factum gives English "fact". De hecho = in fact.
+i|impedir||to prevent; to stop|La lluvia va a impedir el partido.|The rain is going to prevent the match.|R:From Latin impedire (to shackle the feet), as in English "impede". Stem change: impido.
+i|imprescindible||essential; indispensable|El agua es imprescindible.|Water is essential.|R:im (not) + prescindir (to do without): what you can't do without.
+i|incapaz||incapable; unable|Es incapaz de mentir.|He is incapable of lying.|R:in (not) + capaz (capable). Plural: incapaces.
+i|influencia|la|influence|Tiene mucha influencia en su hijo.|She has a lot of influence on her son.|R:From Latin influere (to flow in), as in English "influence".
+i|influir||to influence|El sueño puede influir en la memoria.|Sleep can influence memory.|R:From Latin influere (to flow in). With en. Yo influyo.
+i|injusto||unfair|¡Eso es injusto!|That's unfair!|R:in (not) + justo (fair), as in English "unjust".
+i|intento|el|attempt; try|Lo consiguió en el primer intento.|He managed it at the first attempt.|R:From intentar (to try), as in English "intent".
+i|juventud|la|youth; young people|En mi juventud viajé mucho.|In my youth I travelled a lot.|R:From joven (young), Latin iuventus, as in English "juvenile".
+i|justo||fair; just|No es justo para los demás.|It isn't fair to the others.|R:From Latin iustus, as in English "just". Justo ahora = right now.
+i|logro|el|achievement|Terminar la carrera fue un gran logro.|Finishing the degree was a great achievement.|R:From lograr (to achieve), as in English "lucre" (gain).
+i|lograr||to achieve; to manage (to)|Quiero lograr mis metas.|I want to achieve my goals.|R:From Latin lucrari (to gain), as in English "lucrative". Logré abrirlo = I managed to open it.
+i|madurez|la|maturity|Actuó con mucha madurez.|She acted with great maturity.|R:From maduro (ripe, mature), as in English "maturity".
+i|merecer||to deserve|Debes merecer el premio.|You must deserve the prize.|R:From Latin merere (to deserve), as in English "merit". Yo merezco.
+i|meta|la|goal; finish line|Mi meta es hablar bien español.|My goal is to speak Spanish well.|R:From Latin meta, the turning post in a Roman racecourse.
+i|objetivo|el|objective; aim|Nuestro objetivo es ayudar.|Our aim is to help.|R:Same origin as English "objective".
+i|opinar||to think; to give an opinion|Todos pueden opinar.|Everyone can give their opinion.|R:From Latin opinari, as in English "opine" and "opinion". ¿Qué opinas? = What do you think?
+i|paciencia|la|patience|Hay que tener paciencia.|You have to be patient.|R:From Latin patientia, as in English "patience".
+i|pertenecer||to belong|Quiero pertenecer a este grupo.|I want to belong to this group.|R:From Latin pertinere, as in English "pertain". With a. Yo pertenezco.
+i|pesimista||pessimistic|No seas tan pesimista.|Don't be so pessimistic.|R:From Latin pessimus (worst), as in English "pessimist". Same form for men and women.
+i|preocupación|la|worry; concern|El trabajo es mi mayor preocupación.|Work is my biggest worry.|R:From preocupar (to worry), as in English "preoccupation".
+i|realidad|la|reality|En realidad, no lo sé.|Actually, I don't know.|R:From real, as in English "reality". En realidad = actually.
+i|reconocer||to recognise; to admit|Tengo que reconocer mi error.|I have to admit my mistake.|R:re + conocer (to know), as in English "recognise". Yo reconozco.
+i|rechazar||to reject; to turn down|No puedo rechazar esta oferta.|I can't turn down this offer.|R:From Old French rechacier (to drive back), as in English "chase".
+i|rendirse||to give up; to surrender|No hay que rendirse nunca.|You should never give up.|R:From Latin reddere (to give back), as in English "surrender". Stem change: me rindo.
+i|respetar||to respect|Debes respetar las normas.|You must respect the rules.|R:From Latin respectare (to look back at), as in English "respect".
+i|respeto|el|respect|Trata a todos con respeto.|He treats everyone with respect.|R:From Latin respectus, as in English "respect". No c in Spanish!
+i|resumen|el|summary|Escribe un resumen del texto.|Write a summary of the text.|R:From resumir (to sum up). False friend: a résumé (CV) is a currículum.|resúmenes
+i|resumir||to summarise|¿Puedes resumir la historia?|Can you summarise the story?|R:From Latin resumere (to take up again). False friend: "to resume" is reanudar.
+i|sentido|el|sense; meaning|Eso no tiene sentido.|That doesn't make sense.|R:From sentir (to feel), as in English "sense". Tener sentido = to make sense.
+i|sinceridad|la|honesty; sincerity|Gracias por tu sinceridad.|Thank you for your honesty.|R:From Latin sinceritas, as in English "sincerity".
+i|sino||but (rather)|No es rojo, sino azul.|It isn't red, but blue.|T:Use sino after a negative to correct it: no A, sino B.
+i|soledad|la|loneliness; solitude|A veces me gusta la soledad.|Sometimes I like solitude.|R:From solo (alone), Latin solitas, as in English "solitude".
+i|superar||to overcome; to get over|Logró superar su miedo.|He managed to overcome his fear.|R:From Latin superare (to go above), from super (above), as in English "super".
+i|suponer||to suppose; to assume|Es fácil suponer la respuesta.|It's easy to guess the answer.|R:sub + poner (to put), as in English "suppose". Yo supongo.
+i|tolerante||tolerant|Es una persona muy tolerante.|She's a very tolerant person.|R:From Latin tolerare (to bear), as in English "tolerant".
+i|valor|el|value; courage|Este anillo tiene mucho valor.|This ring has great value.|R:From valer (to be worth), as in English "value" and "valour".
+i|ventaja|la|advantage|Vivir en el centro es una ventaja.|Living in the centre is an advantage.|R:From French avantage, as in English "advantage".
+i|quizá||maybe; perhaps|Quizá vaya mañana.|Maybe I'll go tomorrow.|T:Quizá and quizás are the same. The subjunctive often follows.
+i|por lo tanto||therefore; so|Está cerrado; por lo tanto, volvemos mañana.|It's closed; therefore we'll come back tomorrow.|T:A more formal así que.
+j|ascenso|el|promotion (at work)|Le dieron un ascenso.|They gave her a promotion.|R:From ascender (to go up), as in English "ascent".
+j|carné|el|card; licence|He perdido el carné de conducir.|I've lost my driving licence.|R:From French carnet (small notebook). El carné de identidad = the ID card.
+j|contaminar||to pollute|Los coches van a contaminar menos.|Cars are going to pollute less.|R:From Latin contaminare, as in English "contaminate".
+j|crecimiento|el|growth|El crecimiento de la ciudad es rápido.|The growth of the city is fast.|R:From crecer (to grow), as in English "crescent".
+j|dañar||to damage|El sol puede dañar la piel.|The sun can damage your skin.|R:From Latin damnare, the source of English "damn".
+j|daño|el|damage; harm|La tormenta causó mucho daño.|The storm caused a lot of damage.|R:From Latin damnum, as in English "damage". Hacer daño = to hurt.
+j|despido|el|dismissal; redundancy|Su despido fue una sorpresa.|His dismissal was a surprise.|R:From despedir (to dismiss). La despedida is a farewell.
+j|dirigir||to manage; to direct|Ella va a dirigir el proyecto.|She's going to manage the project.|R:From Latin dirigere, as in English "direct". Yo dirijo.
+j|disminuir||to decrease; to reduce|El ruido va a disminuir.|The noise is going to decrease.|R:From Latin deminuere, as in English "diminish". Opposite: aumentar.
+j|fijo||fixed; permanent|Tengo un contrato fijo.|I have a permanent contract.|R:From Latin fixus, as in English "fixed".
+j|formación|la|training; education|La empresa ofrece formación gratuita.|The company offers free training.|R:From formar, as in English "formation". Formación profesional = vocational training.
+j|incluir||to include|El precio debe incluir el desayuno.|The price must include breakfast.|R:From Latin includere (to shut in), as in English "include". Yo incluyo.
+j|jubilación|la|retirement; pension|Mi padre espera la jubilación.|My father is waiting for retirement.|R:From Latin iubilare (to shout with joy), as in English "jubilation".
+j|jubilarse||to retire|Quiere jubilarse a los sesenta.|She wants to retire at sixty.|R:From Latin iubilare (to shout with joy), as in English "jubilant".
+j|límite|el|limit|El límite de velocidad es de 50.|The speed limit is 50.|R:From Latin limes, limitis (boundary), as in English "limit".
+j|mayoría|la|majority; most|La mayoría de la gente está de acuerdo.|Most people agree.|R:From mayor (greater), as in English "majority".
+j|medida|la|measure; measurement|Es una medida necesaria.|It's a necessary measure.|R:From medir (to measure). A medida = made to measure.
+j|mejora|la|improvement|Hay una clara mejora.|There is a clear improvement.|R:From mejorar (to improve), from mejor (better).
+j|minoría|la|minority|Es solo una minoría.|It's only a minority.|R:From menor (smaller), as in English "minority".
+j|plantilla|la|staff; template|La plantilla es de veinte personas.|The staff is made up of twenty people.|T:In an office it's the staff; on a computer, a template.
+j|presión|la|pressure|Trabaja bien bajo presión.|He works well under pressure.|R:From Latin pressio, as in English "pressure".
+j|realizar||to carry out; to do|Van a realizar una encuesta.|They're going to carry out a survey.|T:False friend: "to realise" is darse cuenta de.
+j|reclamar||to complain (formally); to claim|Puede reclamar en la oficina.|You can complain at the office.|R:From Latin reclamare (to cry out against), as in English "reclaim".
+j|reducción|la|reduction|Piden una reducción de precios.|They're asking for a price reduction.|R:From reducir (to reduce), as in English "reduction".
+j|requisito|el|requirement|El carné es un requisito.|A licence is a requirement.|R:From Latin requisitum, as in English "requisite".
+j|residuos|los|waste|Separamos los residuos en casa.|We separate our waste at home.|R:From Latin residuum (what stays behind), as in English "residue".|-
+j|responsabilidad|la|responsibility|Es una gran responsabilidad.|It's a big responsibility.|R:From responsable, as in English "responsibility".
+j|riesgo|el|risk|No quiero correr ese riesgo.|I don't want to take that risk.|T:Correr un riesgo = to take a risk, literally "to run a risk".
+j|salario|el|salary; wage|El salario mínimo ha subido.|The minimum wage has gone up.|R:From Latin salarium, from sal (salt), as in English "salary".
+j|sostenible||sustainable|Buscamos un turismo más sostenible.|We're looking for more sustainable tourism.|R:From sostener (to sustain, hold up).
+j|suficiente||enough; sufficient|No hay suficiente tiempo.|There isn't enough time.|R:From Latin sufficere, as in English "sufficient".
+j|sustituir||to replace; to substitute|Voy a sustituir a mi jefa.|I'm going to stand in for my boss.|R:From Latin substituere, as in English "substitute". Yo sustituyo.
+j|tarifa|la|rate; fare|¿Hay una tarifa para estudiantes?|Is there a student fare?|R:From Arabic ta'rifa (notification), as in English "tariff".
+j|temporal||temporary|Es un trabajo temporal.|It's a temporary job.|R:From Latin tempus (time), as in English "temporary". Un temporal is a storm.
+j|tendencia|la|trend; tendency|Es una tendencia nueva.|It's a new trend.|R:From tender (to tend), as in English "tendency".
+j|tratar||to treat; to deal with|Hay que tratar bien a los clientes.|You have to treat customers well.|T:Tratar de + infinitive = to try to. ¿De qué trata? = What is it about?
+j|trasladarse||to move; to relocate|La empresa va a trasladarse a Sevilla.|The company is going to relocate to Seville.|R:From Latin translatus (carried across), as in English "translate".
+j|traslado|el|transfer; move|Pidió un traslado a otra oficina.|She asked for a transfer to another office.|R:From trasladar (to move), from Latin translatus (carried across).
 `;

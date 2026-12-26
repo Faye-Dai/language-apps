@@ -124,6 +124,7 @@ details .pb{padding:0 12px 10px}
 .pbr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 4px;border-top:1px solid var(--line)}.pbr .py{font-size:19px}.pbr .say{grid-row:1/3;grid-column:2}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){
+ html{scroll-padding-bottom:130px}
  body{font-size:16px}
  nav{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:5;background:var(--band);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px 5px calc(5px + env(safe-area-inset-bottom))}
  nav a{border-radius:10px;padding:8px 2px;text-align:center;font-size:13.5px;overflow:hidden;text-overflow:ellipsis}
@@ -151,6 +152,8 @@ details .pb{padding:0 12px 10px}
 <main id="main"><p class="muted">Cargando…</p></main>
 <script src="pinyin.js"></script>
 <script src="words.js"></script>
+<script src="read.js"></script>
+<script src="drills.js"></script>
 <script>
 {
 const IV=[0,1,2,4,7,15,30,60],MASTER=5,KEY="hanyu-v1";
@@ -176,7 +179,9 @@ try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j&&j.v)S=Object.ass
 const all=()=>BASE.concat(S.mine||[]);
 const byId=id=>all().find(w=>w.id===id);
 const isMist=w=>!!(S.srs[w.id]&&S.srs[w.id].m);
-const inDeck=d=>all().filter(w=>d==="all"||(d==="mist"?isMist(w):d==="words"?!w.f:d==="phr"?w.f:w.deck===d));
+/* hard words: wrong at least twice and not mastered yet, worst first */
+const isHard=w=>{const e=S.srs[w.id];return !!e&&e.w>1&&status(w)!=="dominada"};
+const inDeck=d=>d==="hard"?all().filter(isHard).sort((a,b)=>S.srs[b.id].w-S.srs[a.id].w):all().filter(w=>d==="all"||(d==="mist"?isMist(w):d==="words"?!w.f:d==="phr"?w.f:w.deck===d));
 const esTxt=w=>w.es.replace(/;\s*/g,", ");
 const voice=w=>(w.hz||"").replace(/…+/g,"");
 const nsyl=w=>PY.syllables(w.py).length;
@@ -189,7 +194,7 @@ function applyView(){document.body.classList.toggle("nohz",S.hz===false)}
 /* ---------- saving: this device only (offline version) ---------- */
 let timer=0,sync="Tu progreso se guarda solo en este dispositivo. Haz una copia con «Exportar progreso» en Palabras";
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-function save(){S.t=Date.now();const keep=Object.keys(S.days).sort().slice(-90);S.days=Object.fromEntries(keep.map(k=>[k,S.days[k]]));if(S.log){const lk=Object.keys(S.log).sort().slice(-400);S.log=Object.fromEntries(lk.map(k=>[k,S.log[k]]))}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}stats()}
+function save(){S.t=Date.now();const keep=Object.keys(S.days).sort().slice(-800);S.days=Object.fromEntries(keep.map(k=>[k,S.days[k]]));if(S.log){const lk=Object.keys(S.log).sort().slice(-400);S.log=Object.fromEntries(lk.map(k=>[k,S.log[k]]))}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}stats()}
 let IMP=null;
 async function exportProgress(){const name="hanyu-progreso-"+today()+".json";const text=JSON.stringify(Object.assign({app:"hanyu"},S));
  try{const file=new File([text],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
@@ -215,7 +220,7 @@ const IOSVOICE="En iPhone: Ajustes › Accesibilidad › Contenido leído › Vo
 const ANDVOICE="En Android: Ajustes › busca «Salida de texto a voz» › Motor preferido: Servicios de voz de Google › ⚙ › Instalar datos de voz › Chino (Mandarín). Después cierra y vuelve a abrir la app (o Chrome).";
 const fallbackNote=()=>"";
 const voiceHelp=()=>VOICES.length?`Voces chinas encontradas: ${VOICES.length}. Las voces «en este dispositivo» suenan al instante, también sin internet.`:`<b>No se ha encontrado ninguna voz china en este dispositivo.</b> ${fallbackNote()}${ANDROID?ANDVOICE:IOSVOICE}`;
-function toast(m){let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");el.style.cssText="position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:100px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:9;max-width:90vw;text-align:center";document.body.appendChild(el)}el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",9000)}
+function toast(m){let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");el.style.cssText="position:fixed;left:0;right:0;margin:0 auto;width:fit-content;top:14px;pointer-events:none;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:9;max-width:90vw;text-align:center";document.body.appendChild(el)}el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",9000)}
 let UTT=null;
 function browserSay(t,v,onFail){try{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return onFail();const ss=speechSynthesis,was=ss.speaking||ss.pending;if(was)ss.cancel();
  const u=new SpeechSynthesisUtterance(t);UTT=u;if(v){u.voice=v;u.lang=v.lang}else u.lang="zh-CN";u.rate=S.slow?.6:.85;let started=false;
@@ -226,7 +231,7 @@ let warned=0;const noSound=()=>{if(Date.now()-warned<20000)return;warned=Date.no
 function say(t){if(!t)return;browserSay(t,zhVoice(),noSound)}
 
 /* ---------- spaced repetition ---------- */
-function grade(id,ok){const e=Object.assign({b:0,c:0,w:0},S.srs[id]);if(ok){e.b=Math.min(e.b+1,IV.length-1);e.c++;e.k=(e.k||0)+1;if(e.m&&e.k>=2)e.m=false}else{e.b=0;e.w++;e.m=true;e.k=0}e.d=addDays(IV[e.b]);S.srs[id]=e;countDay(ok)}
+function grade(id,ok){const e=Object.assign({b:0,c:0,w:0},S.srs[id]);const early=!!e.d&&e.d>today();if(ok){if(!early)e.b=Math.min(e.b+1,IV.length-1);e.c++;e.k=(e.k||0)+1;if(e.m&&e.k>=2)e.m=false}else{e.b=0;e.w++;e.m=true;e.k=0}if(!ok||!early)e.d=addDays(IV[e.b]);S.srs[id]=e;countDay(ok)}
 function countDay(ok){const t=today();S.days[t]=(S.days[t]||0)+1;const g=logDay(t);g.a++;if(ok)g.r++;save()}
 function logDay(t){S.log=S.log||{};const g=S.log[t]=Object.assign({a:0,r:0},S.log[t]);const ws=all();g.L=ws.filter(w=>S.srs[w.id]).length;g.M=ws.filter(w=>S.srs[w.id]&&S.srs[w.id].b>=MASTER).length;return g}
 const status=w=>{const e=S.srs[w.id];return !e?"nueva":e.b>=MASTER?"dominada":"aprendiendo"};
@@ -243,8 +248,15 @@ function checkEs(input,w){const g=dropArt(strip(input));if(!g)return {ok:false};
  for(const a of alts){const d=lev(g,a);if(d<best){best=d;hit=a}}
  if(best===0)return {ok:true,note:alts.length>1?`Todos los significados: ${esTxt(w)}.`:""};if(best<=room(hit))return {ok:true,note:`Pequeña errata: «${hit}».`};return {ok:false}}
 
+/* Words can share a meaning (xǐshǒujiān / cèsuǒ), so they must not appear as wrong options for each other. */
+const SENSE=new Map();const senses=w=>{let s=SENSE.get(w.id);if(!s||s.src!==w.es){s=new Set(w.es.split(/;/).map(s=>dropArt(strip(s))).filter(Boolean));s.src=w.es;SENSE.set(w.id,s)}return s};
+const sameSense=(a,b)=>{const t=senses(b);for(const x of senses(a))if(t.has(x))return true;return false};
+function nearMiss(v,it){const w=it.w,k=s=>keyPy(PY.fromNum(s)).replace(/[0-9]/g,""),g=k(v);if(!g)return"";
+ if(it.type==="ty_es"){const x=all().find(x=>k(x.py)===g&&k(x.py)!==k(w.py)&&sameSense(x,w));if(x)return `«${x.py}» también puede significar eso. Aquí se busca otra palabra, que empieza por «${PY.plain(w.py)[0]}».`}
+ if(it.type==="ty_py"){const x=all().find(x=>x.id!==w.id&&x.py.toLowerCase()===w.py.toLowerCase()&&checkEs(v,x).ok);if(x)return `Eso vale para otra palabra que suena igual (${x.hz||x.py}). ¿Qué más puede significar?`}
+ return""}
 /* ---------- views ---------- */
-const deckSel=(id,val,withAll)=>`<select id="${id}">${withAll?`<option value="all">Todo</option><option value="words"${val==="words"?" selected":""}>Todas las palabras</option><option value="phr"${val==="phr"?" selected":""}>Todas las frases</option><option value="mist"${val==="mist"?" selected":""}>Mis errores (${all().filter(isMist).length})</option>`:""}${DECKS.filter(d=>d.id!=="m"||(S.mine||[]).length).map(d=>`<option value="${d.id}"${d.id===val?" selected":""}>${esc(d.name)}</option>`).join("")}</select>`;
+const deckSel=(id,val,withAll)=>`<select id="${id}">${withAll?`<option value="all">Todo</option><option value="words"${val==="words"?" selected":""}>Todas las palabras</option><option value="phr"${val==="phr"?" selected":""}>Todas las frases</option><option value="mist"${val==="mist"?" selected":""}>Mis errores (${all().filter(isMist).length})</option>${val==="hard"||all().some(isHard)?`<option value="hard"${val==="hard"?" selected":""}>Palabras difíciles (${all().filter(isHard).length})</option>`:""}`:""}${DECKS.filter(d=>d.id!=="m"||(S.mine||[]).length).map(d=>`<option value="${d.id}"${d.id===val?" selected":""}>${esc(d.name)}</option>`).join("")}</select>`;
 const HOOKL={R:"El carácter",T:"Truco para recordar",P:"Pronunciación",N:"Uso"};
 function hookHtml(h){if(!h)return"";const k=(h.match(/^([RTPN]):/)||[])[1]||"T",t=h.replace(/^[RTPN]:/,"");return `<div class="hook"><b>${HOOKL[k]}</b>${esc(t)}</div>`}
 function cardHtml(w,extra,veil){return `<div class="tile center${veil?" veil":""}">${corners}
@@ -259,15 +271,15 @@ function cardHtml(w,extra,veil){return `<div class="tile center${veil?" veil":""
 function vToday(){const mc=all().filter(isMist).length,due=all().filter(isDue).length,news=all().filter(w=>!S.srs[w.id]).length,m=all().filter(w=>status(w)==="dominada").length;
  const cells=[];for(let i=13;i>=0;i--){const k=addDays(-i);cells.push(`<i class="${S.days[k]?"y":""}${i===0?" t":""}" title="${k}${S.days[k]?": "+S.days[k]+" respuestas":""}"></i>`)}
  const st=streak(),goal=S.goal||20,done=S.days[today()]||0;
- return `<div class="tile">${corners}<div class="today">
+ return `${planCard()}<div class="tile">${corners}<div class="today">
  <div><h1>${due?`${due} ${due>1?"palabras para repasar":"palabra para repasar"} hoy`:S.t?"Lo tienes todo al día":"<span class=\"py\">Nǐ hǎo</span>, empecemos"}</h1>
   <p class="muted">${due?"Lo que fallas vuelve antes. Lo que sabes espera más.":S.t?(news?`Aprende unas palabras nuevas y luego practícalas. Quedan ${news} por empezar.`:"Ya has empezado todo. Practica cuando quieras."):"Empieza por <a href=\"#sounds\">Sonidos</a> para conocer los tonos, y luego aprende tus primeras palabras."}</p>
-  <div class="row"><a class="btn or" href="#practice">${due?"Repasar ahora":"Practicar"}</a><a class="btn" href="#learn">Aprender nuevas</a>${mc?`<button class="btn" data-prac="mist">Mis errores (${mc})</button>`:""}</div></div>
+  <div class="row"><a class="btn or" href="#practice">${due?"Repasar ahora":"Practicar"}</a><a class="btn" href="#learn">Aprender nuevas</a><a class="btn" href="#check" id="goCheck" style="text-decoration:none;display:inline-flex;align-items:center">Ronda de memoria</a>${mc?`<button class="btn" data-prac="mist">Mis errores (${mc})</button>`:""}</div></div>
  <div><div class="big">${st}</div><div class="muted">${st===1?"día seguido":"días seguidos"}</div><div class="days">${cells.join("")}</div>
   <div class="small muted" style="margin-top:12px">Hoy ${done} de ${goal} respuestas${done>=goal?" · ¡objetivo cumplido!":""}</div><div class="meter" style="margin-bottom:4px"><i style="width:${Math.min(100,100*done/goal)}%;background:var(--or)"></i></div>
   <div class="small muted" style="margin-top:8px">${m} de ${all().length} dominadas</div><div class="meter"><i style="width:${(100*m/all().length).toFixed(1)}%"></i></div></div>
  </div></div>
- <h2>Temas</h2><div class="decks">${DECKS.map(d=>{const ws=inDeck(d.id);if(!ws.length)return"";const L=ws.filter(w=>S.srs[w.id]).length,M=ws.filter(w=>status(w)==="dominada").length,D=ws.filter(isDue).length;
+ ${checkCard()}${readCard()}${talkCard()}${mixCard()}<h2>Temas</h2><div class="decks">${DECKS.map(d=>{const ws=inDeck(d.id);if(!ws.length)return"";const L=ws.filter(w=>S.srs[w.id]).length,M=ws.filter(w=>status(w)==="dominada").length,D=ws.filter(isDue).length;
   return `<div class="deck"><div><b>${esc(d.name)}</b> <span class="small muted">${ws.length} · ${L} empezadas · ${M} dominadas${D?` · <b style="color:var(--or)">${D} para hoy</b>`:""}</span></div>
   <div class="meter" title="${M} dominadas, ${L} empezadas"><i style="width:${100*M/ws.length}%;float:left"></i><i class="l" style="width:${100*(L-M)/ws.length}%;float:left"></i></div>
   <div class="acts"><button class="btn" data-learn="${d.id}">Aprender</button><button class="btn pri" data-prac="${d.id}">Practicar</button></div></div>`}).join("")}</div>
@@ -317,7 +329,7 @@ function vPractice(){return `<h1>Practicar</h1><p class="muted">Primero lo que t
  ${settingsHtml()}
  <div class="full"><button class="btn or" id="pGo">Empezar una ronda</button></div></div></div>
  <p class="small muted">Al escribir pinyin puedes usar marcas (nǐ hǎo) o números (ni3 hao3). Si escribes sin tonos, cuenta como correcto y te mostramos los tonos, salvo que actives «Exigir los tonos». Los caracteres nunca hacen falta.</p>`}
-function distract(w,n,key){let pool=all().filter(x=>x.id!==w.id&&!!x.f===!!w.f&&x[key]!==w[key]&&PY.plain(x.py).toLowerCase()!==PY.plain(w.py).toLowerCase()&&x.es!==w.es);const same=pool.filter(x=>x.deck===w.deck);const ns=nsyl(w);
+function distract(w,n,key){let pool=all().filter(x=>x.id!==w.id&&!!x.f===!!w.f&&x[key]!==w[key]&&PY.plain(x.py).toLowerCase()!==PY.plain(w.py).toLowerCase()&&!sameSense(x,w));const same=pool.filter(x=>x.deck===w.deck);const ns=nsyl(w);
  const near=shuffle(same.length>=n?same:pool).sort((a,b)=>Math.abs(nsyl(a)-ns)-Math.abs(nsyl(b)-ns));return shuffle(near.slice(0,n*2)).slice(0,n)}
 function toneOpts(w){const sy=PY.syllables(w.py);const idx=sy.map((y,i)=>y.t?i:-1).filter(i=>i>=0);const right=sy.map(y=>y.t),key=a=>a.join("");const m=new Map([[key(right),right]]);
  if(idx.length===1&&sy.length===1){[1,2,3,4].forEach(t=>m.set(""+t,[t]))}else{let g=0;while(m.size<4&&g++<300){const ts=right.slice();const k=pick(idx);ts[k]=1+Math.floor(Math.random()*4);if(idx.length>1&&Math.random()<.5){const k2=pick(idx);ts[k2]=1+Math.floor(Math.random()*4)}m.set(key(ts),ts)}}
@@ -345,7 +357,7 @@ function answer(ok,note,yours){if(P.answered)return;P.answered=true;const it=P.q
  const tf=$("#tyF");if(tf)tf.querySelectorAll("input,button").forEach(e=>e.disabled=true);$("#qNext").focus();if(S.auto!==false&&(!ok||it.type==="mc_es"||it.type==="ty_es"))say(voice(w))}
 function override(){if(!P||!P.answered)return;const it=P.q[P.i],w=it.w,t=today();if(P.prev)S.srs[w.id]=P.prev;else delete S.srs[w.id];S.days[t]=Math.max(0,(S.days[t]||1)-1);const g=logDay(t);g.a=Math.max(0,g.a-1);
  P.q=P.q.filter((x,j)=>!(j>P.i&&x.again&&x.w===w));P.missed=P.missed.filter(x=>x!==w);grade(w.id,true);P.right++;const f=$("#fb .fb");f.className="fb ok";f.textContent="Contada como correcta. ¡Gracias por revisarlo!";$("#qOver")?.remove();$("#qNext").focus()}
-function endRound(){$("#main").innerHTML=`<div class="tile center">${corners}<h1>${P.missed.length?"Ronda terminada":"¡Ronda perfecta!"}</h1><div class="big">${P.right}/${P.q.length}</div><p class="muted">respuestas correctas. ${P.missed.length?"Lo que has fallado volverá antes.":"Estas palabras esperarán más hasta el próximo repaso."}</p>
+function endRound(){$("#main").innerHTML=`<div class="tile center">${corners}<h1>${P.missed.length?"Ronda terminada":"¡Ronda perfecta!"}</h1><div class="big">${P.right}/${P.q.length}</div><p class="muted">respuestas correctas. ${P.missed.length?"Lo que has fallado volverá antes.":P.extra?"Era práctica extra, así que las fechas de repaso no cambian.":"Estas palabras esperarán más hasta el próximo repaso."}</p>
  ${P.missed.length?`<div class="scroll"><table style="max-width:460px;margin:0 auto"><tbody>${P.missed.map(w=>`<tr><td><span class="py">${pyHtml(w.py)}</span>${hzHtml(w.hz)}</td><td>${esc(esTxt(w))}</td></tr>`).join("")}</tbody></table></div>`:""}
  <div class="row" style="justify-content:center;margin-top:18px">${all().some(isMist)?`<button class="btn pri" data-prac="mist">Mis errores (${all().filter(isMist).length})</button>`:""}<button class="btn or" id="pAgain">Otra ronda</button><a class="btn" href="#today">Volver a Hoy</a></div></div>`;P=null}
 
@@ -360,13 +372,15 @@ function snItems(deck){const ws=inDeck(deck);const out=[];for(const w of ws){if(
 function gapAt(x){if(x.ph)return -1;const ts=toks(x.py).map(t=>t.toLowerCase()),ws=toks(x.w.py).map(t=>t.toLowerCase());for(let i=0;i+ws.length<=ts.length;i++)if(ws.every((t,k)=>ts[i+k]===t))return i;return -1}
 function startSentences(deck,mode){S.sdeck=deck;S.smode=mode;let pool=snItems(deck);
  const fits=(x,m)=>m==="order"?(n=>n>=3&&n<=9)(toks(x.py).length):m==="gap"?gapAt(x)>=0:true;
+ if(mode!=="mix"){if(!pool.some(x=>fits(x,mode))){pool=snItems("all");toast("En ese tema no hay frases para este ejercicio: esta ronda usa todos los temas.")}pool=pool.filter(x=>fits(x,mode))}
  const started=pool.filter(x=>S.srs[x.w.id]);if(started.length>=8)pool=started;
  const q=[];for(const x of shuffle(pool)){if(q.length>=8)break;let m=mode==="mix"?pick(["order","order","gap","listen"]):mode;if(!fits(x,m))m=["order","listen"].find(k=>fits(x,k));if(mode!=="mix"&&m!==mode)continue;if(m)q.push(Object.assign({mode:m},x))}
  if(!q.length){$("#main").innerHTML=`<div class="tile center">${corners}<h1>No hay frases para este ejercicio</h1><p class="muted">Prueba otro tema o la mezcla.</p><div class="row" style="justify-content:center"><button class="btn pri" id="sQuit">Volver</button></div></div>`;return}
  SN={q,i:0,right:0,answered:false};save();renderSN()}
-function vPhrases(){const groups=DECKS.filter(d=>d.f);return `<h1>Frases</h1><p class="muted">Frases útiles del día a día: ordénalas, complétalas o entiéndelas al oído. Las frases y palabras que ya has empezado salen primero.</p>
+function vPhrases(){const groups=DECKS.filter(d=>d.f);return `<h1>Frases</h1><p class="muted">Frases útiles del día a día: ordénalas, complétalas o entiéndelas al oído. Las frases y palabras que ya has empezado salen primero.</p><p>${rdLink(RL.h+": "+RL.go)}</p>
  <div class="tile">${corners}<div class="form"><div><label for="sDeck">Tema</label>${deckSel("sDeck",S.sdeck||"phr",true)}</div><div><label for="sMode">Ejercicio</label><select id="sMode">${[["mix","Mezcla"],["order","Ordenar las palabras"],["gap","Completar la palabra que falta"],["listen","Escuchar y entender"]].map(([k,n])=>`<option value="${k}"${(S.smode||"mix")===k?" selected":""}>${n}</option>`).join("")}</select></div>
  <div class="full"><button class="btn or" id="sGo">Empezar 8 frases</button></div></div></div>
+ <h2>Números y gramática</h2><p class="muted">Cada ronda tiene 10 preguntas. Las que fallas vuelven primero en la ronda siguiente.</p><div class="decks">${UDRILLS.map(uCard).join("")}</div>
  <h2>El orden de la frase en un minuto</h2>
  <div class="hook" style="margin:0;max-width:none"><b>Sujeto, verbo, objeto, como en español</b><span class="py">Wǒ chī miàntiáo.</span> ${hzHtml("我吃面条。")} Yo como fideos. Los verbos no se conjugan nunca: <span class="py">wǒ chī, tā chī, wǒmen chī</span>.</div>
  <div class="hook" style="max-width:none"><b>El tiempo y el lugar van delante del verbo</b><span class="py">Wǒ míngtiān zài jiā chī fàn.</span> ${hzHtml("我明天在家吃饭。")} Literalmente: «yo mañana en casa como».</div>
@@ -515,7 +529,7 @@ function vStats(){const ws=all(),srs=S.srs;let c=0,w=0;for(const x of ws){const 
  <div class="row small muted" style="justify-content:space-between"><span>${fmtD(s30[0].k)}</span><span>Hoy</span></div>
  <h2>Oído</h2><div class="scroll"><table><thead><tr><th>Ejercicio</th><th class="r">Última</th><th class="r">Mejor</th></tr></thead><tbody>${TDRILLS.map(([k,n])=>`<tr><td>${n}</td><td class="r">${tq[k]?tq[k].last+"/"+tq[k].n:"–"}</td><td class="r">${tq[k]?tq[k].bp+"%":"–"}</td></tr>`).join("")}</tbody></table></div>
  <h2>Por tema</h2><div class="scroll"><table><thead><tr><th>Tema</th><th class="r">Empezadas</th><th class="r">Dominadas</th><th class="r">Bien</th></tr></thead><tbody>${decks}</tbody></table></div>
- <h2>Las más difíciles</h2>${hard.length?`<div class="scroll"><table><thead><tr><th>Pinyin</th><th>Español</th><th class="r">Mal</th><th class="r">Bien</th></tr></thead><tbody>${hard.map(x=>`<tr><td><span class="py">${pyHtml(x.py)}</span>${hzHtml(x.hz)}</td><td>${esc(esTxt(x))}</td><td class="r">${srs[x.id].w}</td><td class="r">${srs[x.id].c}</td></tr>`).join("")}</tbody></table></div><div class="row" style="margin-top:12px">${ws.some(isMist)?`<button class="btn pri" data-prac="mist">Practicar mis errores</button>`:""}</div>`:`<p class="muted">Todavía no hay errores. Lo que falles aparecerá aquí.</p>`}`}
+ <h2>Las más difíciles</h2>${hard.length?`<div class="scroll"><table><thead><tr><th>Pinyin</th><th>Español</th><th class="r">Mal</th><th class="r">Bien</th></tr></thead><tbody>${hard.map(x=>`<tr><td><span class="py">${pyHtml(x.py)}</span>${hzHtml(x.hz)}</td><td>${esc(esTxt(x))}</td><td class="r">${srs[x.id].w}</td><td class="r">${srs[x.id].c}</td></tr>`).join("")}</tbody></table></div><div class="row" style="margin-top:12px">${ws.some(isMist)?`<button class="btn pri" data-prac="mist">Practicar mis errores</button>`:""}${ws.some(isHard)?`<button class="btn" id="goHard">Ronda con las difíciles (${ws.filter(isHard).length})</button>`:""}</div>`:`<p class="muted">Todavía no hay errores. Lo que falles aparecerá aquí.</p>`}`}
 function drawGrowth(){const svg=$("#gSvg"),fig=$("#gFig"),tip=$("#gTip");if(!svg)return;const data=series(30);
  const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const ml=34,mr=W<520?10:96,mt=12,mb=26,iw=W-ml-mr,ih=H-mt-mb;
   const top=Math.max(10,...data.map(d=>d.L));const step=top<=20?5:top<=60?10:top<=150?25:top<=400?50:100;const ymax=Math.ceil(top/step)*step;
@@ -536,13 +550,211 @@ function drawGrowth(){const svg=$("#gSvg"),fig=$("#gFig"),tip=$("#gTip");if(!svg
  statRO=new ResizeObserver(draw);statRO.observe(fig);draw()}
 
 /* ---------- routing and events ---------- */
-const busy=()=>(P&&location.hash==="#practice")||(SN&&location.hash==="#phrases")||(TD&&location.hash==="#tones");
+/* ---------- números y gramática ---------- */
+let U=null;
+const UDRILLS=[["num","Números al oído","sānshíwǔ → 35","Escucha un número o un precio y escríbelo en cifras."],["numr","Números: de cifra a pinyin","2.024 → liǎng qiān líng èr shí sì","Elige cómo se dice el número."],["hora","La hora al oído","sān diǎn bàn → 3:30","Escucha y elige qué hora es."],["cl","Clasificadores","sān běn shū, liǎng zhāng piào","Entre el número y la cosa va siempre una palabra más."],["part","Partículas y negación","ma, ne, le, bù, méi","Las palabras pequeñas que organizan la frase."],["qw","Preguntas","shénme, shéi, nǎr, jǐ","Elige la palabra interrogativa."],["prep","Preposiciones","zài, cóng, gěi, lí, bǎ, bèi","Con quién, desde dónde, para quién y cómo."],["comp","Comparar y resultados","bǐ, gèng, zuì, tīngdǒng","Más que, igual que, y verbos con resultado."],["ord","Orden de la frase","Wǒ míngtiān qù Běijīng","Cuándo, dónde y con quién van antes del verbo."],["mod","Verbos modales","huì, néng, kěyǐ, děi","Saber, poder, querer y tener que."],["con","Conectores","yīnwèi, suīrán, rúguǒ","Unir dos frases: porque, aunque, si, no solo."]];
+const UPY=new Set(["numr","cl","part","qw","prep","comp","ord"]);
+/* rows you missed come back first, then new ones, then the ones you got right least often */
+const dh=s=>{let h=5381;for(const c of s)h=(h*33+c.codePointAt(0))>>>0;return h.toString(36)},uqId=(k,l)=>k+":"+dh(l.split("|")[0]);
+const uqGet=(k,l)=>((S.uq||{})[uqId(k,l)]||{}).n;
+function pick10(k,src){const rank=l=>{const n=uqGet(k,l);return n===undefined?1:n?n+1:0};return shuffle(shuffle(src.split("\n")).map(l=>[rank(l),l]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]))}
+function uqMark(it,ok){if(!it.row)return;const id=uqId(it.rk,it.row);S.uq=S.uq||{};S.uq[id]={n:ok?((S.uq[id]||{}).n||0)+1:0}}
+function uqKnown(k,src){const r=src.split("\n");return [r.filter(l=>uqGet(k,l)>0).length,r.length]}
+const uText=(it,o)=>it.pyo?pyHtml(o):esc(o);
+const nf=n=>String(n).replace(/\B(?=(\d{3})+$)/g,".");
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const anyNum=()=>pick([()=>rnd(11,99),()=>rnd(11,99),()=>rnd(101,999),()=>rnd(11,99)*10,()=>rnd(1001,9999),()=>rnd(11,99)*100,()=>rnd(10,99)*1000])();
+const playBtn=t=>`<button class="play" data-say="${esc(t)}" aria-label="Escuchar otra vez"><svg><use href="#spk"/></svg></button><div class="small muted" style="margin-top:6px">Pulsa para escuchar otra vez</div>`;
+const afterZh=(py,hz,es)=>`<span class="py" style="font-size:24px">${pyHtml(py)}</span> ${spk(hz)}<div>${hzHtml(hz)}</div>${es?`<div class="muted">${esc(es)}</div>`:""}`;
+function clock(){const h=rnd(1,12),m=pick([0,30,5,10,15,20,25,40,45,50,55]);const H=h===2?{hz:"两",py:"liǎng"}:NUM(h);const M=m===0?{hz:"",py:""}:m===30?{hz:"半",py:"bàn"}:m===5?{hz:"零五分",py:"líng wǔ fēn"}:{hz:NUM(m).hz+"分",py:NUM(m).py+" fēn"};return {t:h+":"+pad(m),h,m,hz:H.hz+"点"+M.hz,py:(H.py+" diǎn "+M.py).trim()}}
+function numOpts(n){const s=String(n),out=new Set([n]);let g=0;while(out.size<4&&g++<300){const a=s.split("");const i=rnd(0,a.length-1),j=rnd(0,a.length-1);let x;if(Math.random()<.5){[a[i],a[j]]=[a[j],a[i]];x=+a.join("")}else if(Math.random()<.4)x=n%10===0&&n>=110?n/10:n<9999?n*10:n;else{a[i]=String(rnd(1,9));x=+a.join("")}if(x>=10&&x<=99999)out.add(x)}return [...out]}
+function uItems(k){
+ if(k==="num")return Array.from({length:10},()=>{const n=anyNum(),price=Math.random()<.35,z=NUM(n),hz=z.hz+(price?"块":""),py=z.py+(price?" kuài":"");return {head:price?"¿Qué precio oyes? Escríbelo en cifras":"¿Qué número oyes? Escríbelo en cifras",body:playBtn(hz),typed:true,digits:true,ph:"123",test:v=>v.replace(/[.,\s]/g,"")===String(n),say:hz,listen:true,after:`<div class="big" style="font-size:44px">${nf(n)}</div>`+afterZh(py,hz,price?nf(n)+" yuanes":""),why:n>=10000?"El chino cuenta de diez mil en diez mil: wàn = 10.000. Así, 35.000 es «3 wàn 5 qiān».":String(n).slice(0,-1).includes("0")&&/0[1-9]/.test(String(n))?"El cero del medio se dice: líng. Varios ceros seguidos se dicen una sola vez.":""}});
+ if(k==="numr")return Array.from({length:10},()=>{const n=anyNum(),z=NUM(n),opts=shuffle(numOpts(n)).map(x=>NUM(x).py);return {head:"¿Cómo se dice este número?",body:`<div class="big" style="margin:14px 0">${nf(n)}</div>`,opts,ans:z.py,pyo:true,say:z.hz,after:afterZh(z.py,z.hz),why:n>=10000?"wàn = 10.000. Divide el número en grupos de cuatro cifras, no de tres.":""}});
+ if(k==="hora")return Array.from({length:10},()=>{const c=clock(),set=new Set([c.t]);let g=0;while(set.size<4&&g++<200){const d=clock();if(Math.random()<.5)d.t=c.h+":"+pad(d.m);else if(Math.random()<.5)d.t=d.h+":"+pad(c.m);set.add(d.t)}return {head:"¿Qué hora es?",body:playBtn(c.hz),opts:shuffle([...set]),ans:c.t,say:c.hz,listen:true,after:afterZh(c.py,c.hz,c.t),why:c.h===2?"Las dos se dice liǎng diǎn, no èr diǎn.":c.m===30?"Y media: bàn.":""}});
+ return pick10(k,window.DRILLS[k]).map(l=>{const [hz,py,o,es,why]=l.split("|"),op=o.split("/"),full=py.replace("___",op[0]),hzf=hz.replace(/[\[\]]/g,"");
+  const line=k==="ord"?"":py.split("___").map(t=>pyHtml(t)).join(`<span class="gap">_____</span>`);
+  return {rk:k,row:l,head:k==="cl"?"Elige el clasificador":k==="ord"?"Elige la frase con el orden correcto":"Completa la frase",body:`<div class="py" style="font-size:clamp(24px,5.5vw,32px);margin:14px 0 4px">${line}</div>${k==="ord"?`<div style="font-size:clamp(20px,4.6vw,26px)">${esc(es)}</div>`:`<div>${hzHtml(hz.replace(/\[[^\]]*\]/,"＿"))}</div><div class="muted">${esc(es)}</div>`}`,opts:shuffle(op),ans:op[0],pyo:true,say:hzf,after:afterZh(full,hzf,es),why}})}
+const uCard=([k,n,ex,d])=>{const r=(S.gram||{})[k],q=window.DRILLS[k]?uqKnown(k,window.DRILLS[k]):null;return `<div class="deck"><div><b>${n}</b> <span class="small muted py">${ex}</span><div class="small muted" style="margin-top:2px">${d}${r?` · Última: ${r.last}/${r.n} · mejor: ${r.bp}%`:""}${q?` · ${q[0]?q[0]+" de "+q[1]+" acertadas":q[1]+" preguntas"}`:""}</div></div><div class="acts"><button class="btn pri" data-use="${k}">Empezar</button></div></div>`};
+function startU(k){U={k,q:uItems(k),i:0,right:0,answered:false};renderU()}
+function renderU(){const it=U.q[U.i];if(!it)return endU();U.answered=false;const n=UDRILLS.find(d=>d[0]===U.k)[1];
+ const form=it.typed?`<form id="uF" style="margin-top:18px"><input id="uIn" class="ans py" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"${it.digits?` inputmode="numeric"`:""} placeholder="${esc(it.ph||"")}" aria-label="Tu respuesta"><div class="row" style="justify-content:center;margin-top:12px"><button class="btn" type="button" id="uSkip">No lo sé</button><button class="btn pri">Comprobar</button></div></form>`:`<div class="opts">${it.opts.map((o,i)=>`<button class="opt py" data-uopt="${i}">${uText(it,o)}</button>`).join("")}</div>`;
+ $("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h1>${n}</h1><button class="btn" id="uQuit">Terminar</button></div><div class="prog"><i style="width:${100*U.i/U.q.length}%"></i></div><div class="small muted" style="margin-top:6px">Pregunta ${U.i+1} de ${U.q.length}</div><div class="tile center">${corners}<div class="muted small" style="font-weight:700">${it.head}</div>${it.body}${form}<div id="fb"></div></div>`;
+ $("#uIn")?.focus();if(it.listen&&S.auto!==false)say(it.say)}
+function uAnswer(ok,yours){if(!U||U.answered)return;U.answered=true;const it=U.q[U.i];if(ok)U.right++;uqMark(it,ok);countDay(ok);document.querySelectorAll("#uF input,#uF button").forEach(b=>b.disabled=true);
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"¡Muy bien!":"No del todo."}${!ok&&yours?` Escribiste «${esc(yours)}».`:""}</div><div style="margin-top:12px">${it.after}</div>${it.why?`<div class="hook"><b>Por qué</b>${esc(it.why)}</div>`:""}<div class="row" style="justify-content:center;margin-top:14px"><button class="btn or" id="uNext">Siguiente →</button></div>`;$("#uNext").focus();if(it.say&&!it.listen&&S.auto!==false)say(it.say)}
+function endU(){const n=U.q.length,k=U.k;S.gram=S.gram||{};const prev=S.gram[k],pct=Math.round(100*U.right/n);S.gram[k]={last:U.right,n,bp:Math.max(pct,prev?prev.bp:0)};planDone("g");save();
+ $("#main").innerHTML=`<div class="tile center">${corners}<h1>Ronda terminada</h1><div class="big">${U.right}/${n}</div><p class="muted">${pct>=80?"<span class=\"py\">Hěn hǎo!</span> Muy bien.":"Sigue así: con unas cuantas rondas sale solo."}</p><div class="row" style="justify-content:center"><button class="btn or" data-use="${k}">Otra ronda</button><a class="btn" href="#phrases">Volver</a></div></div>`;U=null}
+/* its own listeners, so the other exercises stay untouched */
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.use){if(location.hash!=="#phrases")history.replaceState(null,"","#phrases");startU(t.dataset.use);return}
+ if(t.dataset.uopt!==undefined&&U&&!U.answered){const it=U.q[U.i],ok=it.opts[+t.dataset.uopt]===it.ans;document.querySelectorAll("[data-uopt]").forEach(b=>{if(it.opts[+b.dataset.uopt]===it.ans)b.classList.add("ok");else if(b===t)b.classList.add("no");b.disabled=true});uAnswer(ok);return}
+ if(t.id==="uNext"&&U){U.i++;renderU()}else if(t.id==="uQuit"){U=null;route()}else if(t.id==="uSkip")uAnswer(false,"")});
+document.addEventListener("submit",e=>{if(e.target.id!=="uF"||!U||U.answered)return;const v=$("#uIn").value.trim();if(v)uAnswer(U.q[U.i].test(v),v)});
+
+/* ---------- memory round: a big set of words, missed ones repeat until all are known. Kept in S.round, so it can be paused. ---------- */
+let Q=null;
+const qTerm=w=>`<span class="py">${pyHtml(w.py)}</span> ${hzHtml(w.hz)}`,qMean=w=>esTxt(w),qSay=w=>voice(w);
+const pct=R=>Math.round(100*(R.ids.length-R.m1.length)/R.ids.length);
+/* a fixed mixed order, so that "next words" goes through a whole deck before anything returns */
+const qHash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);h^=h>>>15;return Math.imul(h,2246822519)>>>0};
+const rInfo=()=>{const R=S.round;if(!R)return `Comprueba 500 palabras, o las que quieras, en una ronda. Las que falles se repiten hasta que las sepas.`;const seen=R.pass>1?R.ids.length:R.ids.length-R.left.length;return R.done?`Última ronda: ${R.ids.length} palabras, ${pct(R)} % a la primera`:`${seen} de ${R.ids.length} vistas, ${R.miss.length+(R.pass>1?R.left.length:0)} por repetir`};
+const checkCard=()=>{const R=S.round;return `<h2>Ronda de memoria</h2><div class="deck"><div><b>${R&&!R.done?"Ronda a medias":"Ronda de memoria"}</b><div class="small muted" style="margin-top:2px">${rInfo()}</div></div><div class="acts"><a class="btn or" href="#check" style="text-decoration:none;display:inline-flex;align-items:center">${!R?"Empezar":R.done?"Repetir":"Continuar"}</a></div></div>`};
+function vCheck(){const R=S.round,o=S.ropt||{};
+ return `<h1>Ronda de memoria</h1><p class="muted">Repasa muchas palabras seguidas. Las que no sepas vuelven a salir hasta que las sepas todas. Al día siguiente, repite el mismo grupo o pasa a las siguientes.</p>
+ ${R?`<div class="tile">${corners}<h2 style="margin-top:0">${R.done?"Última ronda terminada":"Ronda a medias"}</h2><p>${rInfo()}</p><div class="row">${R.done?`<button class="btn or" id="rdRep">Repetir las mismas ${R.ids.length}</button>${R.m1.length?`<button class="btn" id="rdMiss">Solo las ${R.m1.length} que fallé</button>`:""}<button class="btn pri" id="rdNext">Las ${R.size} siguientes</button>`:`<button class="btn or" id="rdGo">Continuar →</button>`}</div>${histHtml(R)}</div>`:""}
+ <div class="tile">${corners}<h2 style="margin-top:0">Nueva ronda</h2><div class="form"><div><label for="rdDeck">Tema</label>${deckSel("rdDeck",o.deck||"all",true)}</div>
+ <div><label for="rdN">Palabras por ronda</label><input id="rdN" type="number" inputmode="numeric" min="5" max="3000" value="${o.n||500}"><div class="row" style="margin-top:6px;gap:6px">${[100,200,300,500].map(n=>`<button type="button" class="btn" data-rdn="${n}" style="padding:4px 12px;border-width:1px">${n}</button>`).join("")}</div></div>
+ <div><label for="rdDir">Mostrar primero</label><select id="rdDir"><option value="w">el pinyin</option><option value="m"${o.dir==="m"?" selected":""}>el significado</option></select></div>
+ <div class="full"><label style="display:flex;gap:10px;align-items:center;font-weight:400;font-size:16px;min-height:44px"><input type="checkbox" id="rdSnd" style="min-height:0;width:22px;height:22px;flex:none"${o.snd?" checked":""}> Reproducir el audio de cada palabra</label></div>
+ <div class="full"><button class="btn ${R?"pri":"or"}" id="rdNew">Empezar la ronda</button><div id="rdMsg" class="small muted" role="status" style="margin-top:6px">${R&&!R.done?"Sustituye a la ronda a medias. Lo que ya has respondido queda guardado.":""}</div></div></div></div>`}
+const histHtml=R=>R.hist&&R.hist.length>1?`<div class="small muted" style="margin-top:16px">Aciertos a la primera con este grupo</div>${R.hist.map(h=>`<div style="display:grid;grid-template-columns:5em minmax(0,1fr) 3em;gap:8px;align-items:center;margin-top:4px" class="small"><span>${fmtD(h.d)}</span><span class="meter"><i style="width:${h.p}%"></i></span><b>${h.p}%</b></div>`).join("")}`:"";
+function rBegin(ids,o,hist){S.round={ids,left:shuffle(ids),miss:[],m1:[],n:ids.length,pass:1,done:false,deck:o.deck,size:o.n,hist:hist||[]};Q={};save();renderCheck();window.scrollTo(0,0)}
+function rNew(o,seen){const own=o.deck==="mist"||o.deck==="hard",ws=inDeck(o.deck).map(w=>w.id);if(own&&seen&&ws.some(x=>!seen.includes(x))){const u=ws.filter(x=>!seen.includes(x));ws.length=0;ws.push(...u)}if(o.deck!=="hard")ws.sort((a,b)=>qHash(a)-qHash(b)||(a<b?-1:1));if(!ws.length){$("#rdMsg").textContent="Aquí no hay palabras. Elige otro tema.";return}
+ S.ropt=o;S.rpos=S.rpos||{};const R=S.round;if(R&&!R.done&&R.pass===1&&R.next)S.rpos[R.deck]=Math.max(0,(S.rpos[R.deck]||0)-R.left.length);
+ const n=Math.min(o.n,ws.length),pos=own?0:(S.rpos[o.deck]||0)%ws.length,ids=ws.concat(ws).slice(pos,pos+n);if(!own)S.rpos[o.deck]=(pos+n)%ws.length;rBegin(ids,o);S.round.next=true}
+/* first pass counts for the review schedule: new and known returns in 1 to 3 weeks, new and missed in the next days */
+function rGrade(w,ok){const p=S.srs[w.id];if(p)return grade(w.id,ok);S.srs[w.id]=ok?{b:4,c:1,w:0,d:addDays(7+Math.floor(Math.random()*14))}:{b:0,c:0,w:1,m:true,k:0,d:addDays(1+Math.floor(Math.random()*5))};countDay(ok)}
+function rAnswer(ok){const R=S.round,w=Q.w;if(!R||!w||Q.open)return;const i=R.left.indexOf(w.id);if(i<0)return renderCheck();
+ Q.prev={w,ok,srs:S.srs[w.id]?Object.assign({},S.srs[w.id]):null};R.left.splice(i,1);if(!ok){R.miss.push(w.id);if(R.pass===1)R.m1.push(w.id)}
+ if(R.pass===1)rGrade(w,ok);else countDay(ok);
+ if(!ok){Q.open=true;renderCheck()}else renderCheck()}
+function rWrong(){const R=S.round,p=Q.prev;if(!R||!p||!p.ok||R.done)return;R.miss.push(p.w.id);if(R.pass===1){R.m1.push(p.w.id);if(p.srs)S.srs[p.w.id]=Object.assign({},p.srs,{b:0,w:(p.srs.w||0)+1,m:true,k:0,d:today()});else S.srs[p.w.id]={b:0,c:0,w:1,m:true,k:0,d:addDays(1+Math.floor(Math.random()*5))}}
+ const g=logDay(today());g.r=Math.max(0,g.r-1);p.ok=false;save();renderCheck()}
+const rStrip=()=>{const p=Q.prev;return p&&!Q.open?`<div class="small" style="display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:48px;margin-top:4px;border-bottom:1px solid var(--line)"><span><span class="muted">Anterior:</span> ${qTerm(p.w)} = ${esc(qMean(p.w))}</span>${p.ok?`<button class="btn" id="rdWrong" style="padding:4px 10px;border-width:1px;font-size:14px;flex:none">No la sabía</button>`:""}</div>`:`<div style="min-height:53px"></div>`};
+function renderCheck(){const R=S.round;if(!R){Q=null;$("#main").innerHTML=vCheck();return}
+ const known=new Map(all().map(w=>[w.id,w]));if(!Q.open){R.left=R.left.filter(id=>known.has(id));R.miss=R.miss.filter(id=>known.has(id))}
+ if(!Q.open&&!R.left.length){Q.w=null;
+  if(R.miss.length){$("#main").innerHTML=`${rStrip()}<div class="tile center">${corners}<h1>Vuelta ${R.pass} terminada</h1><div class="big">${R.n-R.miss.length}/${R.n}</div><p class="muted">Quedan ${R.miss.length} por repetir. Sigue ahora o haz una pausa y continúa más tarde.</p><div class="row" style="justify-content:center"><button class="btn or" id="rdPass">Repetir ${R.miss.length}</button><button class="btn" id="rdStop">Pausa</button></div></div>`;$("#rdPass").focus({preventScroll:true});return}
+  if(!R.done){R.done=true;R.hist=(R.hist||[]).concat([{d:today(),p:pct(R)}]).slice(-10);save()}
+  $("#main").innerHTML=`<div class="tile center">${corners}<h1>¡Ya te sabes las ${R.ids.length}!</h1><div class="big">${pct(R)}%</div><p class="muted">${pct(R)} % a la primera y todas en ${R.pass} vuelta${R.pass===1?"":"s"}. Repite las mismas mañana para que no se te olviden.</p>${histHtml(R)}<div class="row" style="justify-content:center;margin-top:16px"><button class="btn or" id="rdNext">Las ${R.size} siguientes</button><button class="btn" id="rdRep">Repetir las mismas ${R.ids.length}</button>${R.m1.length?`<button class="btn" id="rdMiss">Solo las ${R.m1.length} que fallé</button>`:""}<button class="btn" id="rdStop">Volver</button></div></div>`;return}
+ if(!Q.open)Q.w=known.get(R.left[0]);const w=Q.w,o=S.ropt||{},m=o.dir==="m",word=`${qTerm(w)} ${m&&!Q.open?"":spk(qSay(w))}`;
+ $("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h1>Ronda de memoria</h1><button class="btn" id="rdStop">Pausa</button></div><div class="prog"><i style="width:${100*(R.n-R.left.length)/R.n}%"></i></div><div class="small muted" style="margin-top:6px">${Q.open?`Vuelta ${R.pass} · ${R.n-R.left.length+1} de ${R.n} · ${R.miss.length} por repetir`.replace(String(R.n-R.left.length+1),String(R.n-R.left.length)):`Vuelta ${R.pass} · ${R.n-R.left.length+1} de ${R.n} · ${R.miss.length} por repetir`}</div>${rStrip()}
+ <div class="tile center" style="margin-top:10px">${corners}<div style="min-height:${Q.open?0:110}px;display:grid;place-items:center"><div class="word" style="font-size:clamp(28px,7.5vw,48px)">${m&&!Q.open?esc(qMean(w)):word}</div></div>
+ ${Q.open?`<div class="en" style="font-size:22px;font-weight:600">${esc(qMean(w))}</div>${hookHtml(w.hook)}<button class="btn or" id="rdOk" style="min-height:64px;width:100%;margin-top:18px">Siguiente →</button>`:`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px"><button class="btn" id="rdNo" style="min-height:64px">No la sé</button><button class="btn pri" id="rdYes" style="min-height:64px">La sé</button></div>`}</div>`;
+ if(o.snd&&(Q.open?m:!m))say(qSay(w))}
+window.addEventListener("hashchange",()=>{if(location.hash!=="#check")Q=null});
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const R=S.round;
+ if(t.dataset.prac){Q=null;return}
+ if(t.dataset.rdn){$("#rdN").value=t.dataset.rdn;return}
+ switch(t.id){
+  case "rdNew":rNew({deck:$("#rdDeck").value,n:Math.max(5,Math.min(3000,Math.round(+$("#rdN").value)||500)),dir:$("#rdDir").value,snd:$("#rdSnd").checked});break;
+  case "rdGo":Q={};renderCheck();window.scrollTo(0,0);break;
+  case "rdNext":{const o=Object.assign({},S.ropt,{deck:R.deck,n:R.size});rNew(o,R.ids)}break;
+  case "rdRep":rBegin(R.ids,{deck:R.deck,n:R.size},R.hist);break;
+  case "rdMiss":rBegin(R.m1,{deck:R.deck,n:R.size});break;
+  case "rdStop":Q=null;route();break;
+  case "rdPass":if(!R.miss.length)break;R.pass++;R.left=shuffle(R.miss);R.n=R.left.length;R.miss=[];Q={};save();renderCheck();break;
+  case "rdYes":if(Q)rAnswer(true);break;case "rdNo":if(Q)rAnswer(false);break;
+  case "rdOk":if(Q){Q.open=false;renderCheck()}break;
+  case "rdWrong":if(Q)rWrong();break}});
+document.addEventListener("keydown",e=>{if(!Q||e.target.matches("input,select,textarea"))return;const b=Q.open?{ArrowRight:"#rdOk",ArrowDown:"#rdOk"}[e.key]:{ArrowLeft:"#rdNo",ArrowRight:"#rdYes"}[e.key];if(b&&$(b)){e.preventDefault();$(b).click()}});
+
+const busy=()=>!!(Q&&location.hash==="#check")||(U&&location.hash==="#phrases")||(P&&location.hash==="#practice")||(SN&&location.hash==="#phrases")||(TD&&location.hash==="#tones");
 function setNav(v){document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v))}
-function route(){const h=(location.hash||"#today").slice(1);const VIEWS={today:vToday,learn:vLearn,practice:vPractice,phrases:vPhrases,tones:vTones,sounds:vSounds,words:vWords,progress:vStats};const v=VIEWS[h]?h:"today";
- setNav(v);if(statRO){statRO.disconnect();statRO=null}
- if(v==="practice"&&P){renderQ();stats();return}if(v==="phrases"&&SN){renderSN();stats();return}if(v==="tones"&&TD){renderTD();stats();return}
+/* ---------- reading texts with questions (read.js). Scores live in S.gram["rd-"+id], so they sync like the drills ---------- */
+let RD=null;
+const RL={"lang": "zh-CN", "h": "Lecturas", "intro": "Textos cortos en pinyin con preguntas en español. Lee primero y contesta después: puedes volver a mirar el texto cuando quieras.", "one": "Leer un texto", "sub": "{n} textos, {d} hechos", "open": "Leer", "again": "Volver a leer", "all": "Todos los textos", "listen": "Escuchar el texto", "tr": "Ver la traducción", "trh": "Ocultar la traducción", "w": "Palabras útiles", "q": "Preguntas", "score": "Última: {a}/{b} · mejor: {c}%", "ok": "¡Correcto!", "no": "No exactamente.", "res": "{a} de {b} correctas", "next": "Texto siguiente", "retry": "Contestar otra vez", "go": "Ir", "say": "Escuchar", "ql": "es", "ph": "Plan de hoy", "of": "{a} de {b} hecho", "p1": "Repasar {n} palabras", "p1d": "Repaso hecho", "p2": "Aprender 10 palabras nuevas", "p2n": "llevas {n}", "p3": "Leer un texto", "p4": "Hacer una ronda de números o gramática", "fin": "Plan terminado. ¡Muy bien!", "lf": "Escuchar primero (ocultar el texto)", "lt": "Ver el texto", "lh": "Escucha cada parte y contesta las preguntas. El texto aparece al terminar.", "add": "Guardar", "had": "Ya está", "sv": "Guardada"};
+const rdF=(s,o)=>s.replace(/\{(\w)\}/g,(m,k)=>o[k]),rdRes=r=>(S.gram||{})["rd-"+r.id];
+const rdTitle=(r,big)=>`<b class="py"${big?' style="font-size:24px;line-height:1.3"':""}>${pyHtml(r.t[1])}</b><div class="small muted">${esc(r.t[2])}</div>${big?hzHtml(r.t[0]):""}`;
+const rdFull=p=>`<div style="margin-top:18px"><p class="py" style="font-size:20px;line-height:1.7;margin:0">${pyHtml(p[1])} ${spk(p[0],RL.say)}</p>${hzHtml(p[0])}<p class="rtr muted" style="margin:6px 0 0"${RD.tr?"":" hidden"}>${esc(p[2])}</p></div>`;
+const rdHide=()=>S.rlisten&&RD&&Object.keys(RD.got).length<RD.r.q.length;
+const rdPara=(p,i)=>rdHide()?`<div class="row" style="margin-top:8px"><b>${i+1}</b>${spk(p[0],RL.say)}</div>`:rdFull(p);
+const rdWord=w=>`<div><b class="py" style="font-size:18px">${pyHtml(w[1])}</b> ${spk(w[0],RL.say)} <span class="muted" style="display:block;margin-top:-6px">${esc(w[2])}</span></div>`;
+const rdHas=w=>all().some(x=>x.hz===w[0]);
+const rdMake=w=>{const e=w[3]||["","",""];return {id:"m:"+w[0],at:Date.now(),deck:"m",hz:w[0],py:w[1],es:rdAlt(w[2],"; "),exh:e[0],exp:e[1],exe:e[2],hook:""}};
+const rdAlt=(t,s)=>t.replace(/,\s*(?![^(]*\))/g,s);
+const rdBtn=(w,i)=>RD.sv[i]?`<button class="btn" style="padding:4px 12px;white-space:nowrap" disabled>${RL.sv} ✓</button>`:rdHas(w)?`<span class="small muted" style="text-align:right">${RL.had}</span>`:`<button class="btn" style="padding:4px 12px;white-space:nowrap" data-rsave="${i}" aria-label="${esc(RL.add+": "+w[0])}">+ ${RL.add}</button>`;
+const rdRow=(w,i)=>`<div class="row" data-rw="${i}" style="justify-content:space-between;gap:4px 10px;padding:4px 0;flex-wrap:nowrap"><div style="min-width:0;flex:1">${rdWord(w)}</div>${rdBtn(w,i)}</div>`;
+/* today's plan: S.plan={d,n0 = words started when the day began, rd, g}. Steps tick themselves off. */
+const started=()=>Object.keys(S.srs).length;
+function plan(){if(!S.plan||S.plan.d!==today())S.plan={d:today(),n0:started()};return S.plan}
+function planDone(k){plan()[k]=1}
+function planCard(){const p=plan(),due=all().filter(isDue).length,nw=Math.max(0,started()-p.n0),left=all().length-started(),
+ st=[[nw>=10||!left,RL.p2+(nw&&nw<10?` (${rdF(RL.p2n,{n:nw})})`:""),`<a class="btn" href="#learn" style="text-decoration:none">${RL.go}</a>`],
+ [!due&&started()>0,due||!started()?rdF(RL.p1,{n:due}):RL.p1d,`<a class="btn" href="#practice" style="text-decoration:none">${RL.go}</a>`],
+ [p.rd,RL.p3,`<button class="btn" data-rnext>${RL.go}</button>`],[p.g,RL.p4,`<a class="btn" href="#phrases" style="text-decoration:none">${RL.go}</a>`]],a=st.filter(x=>x[0]).length;
+ return `<h2>${RL.ph} <span class="small muted" style="font-weight:400">${a===4?RL.fin:rdF(RL.of,{a,b:4})}</span></h2><div id="plan" class="deck" style="display:block">${st.map(x=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;min-height:52px"><span class="${x[0]?"muted":""}" style="display:flex"><span aria-hidden="true" style="flex:0 0 24px;font-weight:700;color:var(--ok)">${x[0]?"✓":"○"}</span><span>${x[1]}</span></span>${x[0]?"":x[2]}</div>`).join("")}</div>`}
+const rdDone=()=>window.READS.filter(rdRes).length;
+const rdLink=(t,c)=>`<a class="btn ${c||""}" href="#read" style="text-decoration:none;display:inline-flex;align-items:center">${t}</a>`;
+const readCard=()=>`<h2>${RL.h}</h2><div class="deck"><div><b>${RL.one}</b><div class="small muted" style="margin-top:2px">${rdF(RL.sub,{n:window.READS.length,d:rdDone()})}</div></div><div class="acts">${rdLink(RL.go,"or")}</div></div>`;
+// The next text or dialogue: the first undone one after the last finished one (or after i), then any undone one, then the weakest score.
+const upNext=(L,f,i)=>{if(i==null){i=-1;L.forEach((x,j)=>{if(f(x))i=j})}const r=i<0?L:[...L.slice(i+1),...L.slice(0,i)];return r.find(x=>!f(x))||[...r].sort((x,y)=>f(x).bp-f(y).bp)[0]};
+const upCard=(b,k,id,go)=>`<h2>Tu siguiente</h2><div class="deck" id="upNext"><div>${b}</div><div class="acts"><button class="btn or" data-${k}="${id}">${go}</button></div></div>`;
+const lvJump=(L,f,gs)=>`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">${gs.map((g,i)=>`<button class="btn" data-jump="${i}">${esc(g)} ${L.filter(x=>x.lv===g&&f(x)).length}/${L.filter(x=>x.lv===g).length}</button>`).join("")}</div>`;
+function vRead(){const gs=[...new Set(window.READS.map(r=>r.lv))];const u=upNext(window.READS,rdRes);return `<h1>${RL.h}</h1><p class="muted">${RL.intro}</p>${upCard(rdTitle(u),"read",u.id,rdRes(u)?RL.again:RL.open)}${lvJump(window.READS,rdRes,gs)}${gs.map((g,i)=>`<h2 id="lv${i}">${esc(g)}</h2><div class="decks">${window.READS.filter(r=>r.lv===g).map(r=>{const x=rdRes(r);return `<div class="deck"><div>${rdTitle(r)}${x?`<div class="small muted" style="margin-top:2px">${rdF(RL.score,{a:x.last,b:x.n,c:x.bp})}</div>`:""}</div><div class="acts"><button class="btn ${x?"":"pri"}" data-read="${r.id}">${x?RL.again:RL.open}</button></div></div>`}).join("")}</div>`).join("")}`}
+function startRead(id){const r=window.READS.find(x=>x.id===id);if(!r)return;RD={r,tr:false,sv:{},got:{},ord:r.q.map(()=>shuffle([1,2,3]))};renderRead();window.scrollTo(0,0)}
+function rdQ(i){const q=RD.r.q[i],g=RD.got[i],done=g!==undefined;return `<div data-rq="${i}" style="margin-top:22px"><p style="font-weight:600;font-size:18px;margin:0" lang="${RL.ql}">${i+1}. ${esc(q[0])}</p><div class="opts" style="grid-template-columns:minmax(0,1fr);margin-top:10px">${RD.ord[i].map(j=>`<button class="opt${done?j===1?" ok":j===g?" no":"":""}" style="font-size:17px;text-align:left;padding-inline:16px" data-ropt="${i}-${j}"${done?" disabled":""}>${esc(q[j])}</button>`).join("")}</div>${done?`<div class="fb ${g===1?"ok":"no"}" style="margin-top:10px">${g===1?RL.ok:RL.no}<div style="font-weight:400;color:var(--ink)">${esc(q[4])}</div></div>`:""}</div>`}
+function rdEnd(){const r=RD.r,n=r.q.length;if(Object.keys(RD.got).length<n)return "";const a=Object.values(RD.got).filter(x=>x===1).length,nx=upNext(window.READS,rdRes,window.READS.indexOf(r));
+ return `<div class="big" style="margin-top:24px;text-align:center">${a}/${n}</div><p class="muted" style="text-align:center">${rdF(RL.res,{a,b:n})}</p><div class="row" style="justify-content:center"><button class="btn or" data-read="${nx.id}">${RL.next}</button><button class="btn" data-read="${r.id}">${RL.retry}</button><button class="btn" data-rall>${RL.all}</button></div>`}
+function renderRead(){const r=RD.r;$("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h1>${RL.h}</h1><button class="btn" data-rall>${RL.all}</button></div>
+ <div class="tile">${corners}<div style="max-width:620px;margin:0 auto">${rdTitle(r,1)}<div class="row" style="margin:12px 0 4px"><button class="btn pri" data-say="${esc(r.p.map(p=>p[0]).join(" "))}">${RL.listen}</button>${rdHide()?"":`<button class="btn" id="rdTr" aria-expanded="${RD.tr}">${RD.tr?RL.trh:RL.tr}</button>`}${Object.keys(RD.got).length<r.q.length?`<button class="btn" id="rdLf" aria-pressed="${!!S.rlisten}">${S.rlisten?RL.lt:RL.lf}</button>`:""}</div>${rdHide()?`<p class="muted">${RL.lh}</p>`:""}
+ ${r.p.map(rdPara).join("")}${rdHide()?"":`<h2>${RL.w}</h2><div>${r.w.map(rdRow).join("")}</div>`}</div></div>
+ <div style="max-width:620px;margin:0 auto"><h2>${RL.q}</h2>${r.q.map((q,i)=>rdQ(i)).join("")}<div id="rdEnd" aria-live="polite">${rdEnd()}</div></div>`}
+function rdAnswer(i,j){if(!RD||RD.got[i]!==undefined)return;RD.got[i]=j;countDay(j===1);document.querySelector(`[data-rq="${i}"]`).outerHTML=rdQ(i);
+ const n=RD.r.q.length;if(Object.keys(RD.got).length===n){const a=Object.values(RD.got).filter(x=>x===1).length,k="rd-"+RD.r.id;S.gram=S.gram||{};const prev=S.gram[k],p=Math.round(100*a/n);S.gram[k]={last:a,n,bp:Math.max(p,prev?prev.bp:0)};planDone("rd");save();if(S.rlisten){const y=scrollY,h=document.documentElement.scrollHeight;renderRead();window.scrollTo(0,y+document.documentElement.scrollHeight-h)}else $("#rdEnd").innerHTML=rdEnd()}}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.jump){const h=document.getElementById("lv"+t.dataset.jump);if(h)h.scrollIntoView({block:"start"});return}
+ if(t.dataset.read){startRead(t.dataset.read);return}
+ if(t.dataset.rnext!==undefined){const r=upNext(window.READS,rdRes);location.hash="#read";startRead(r.id);return}
+ if(t.dataset.rsave!==undefined&&RD){const i=+t.dataset.rsave,w=RD.r.w[i];if(!rdHas(w))S.mine=(S.mine||[]).concat([rdMake(w)]);RD.sv[i]=1;save();document.querySelector(`[data-rw="${i}"]`).outerHTML=rdRow(w,i);return}
+ if(t.id==="rdLf"&&RD){S.rlisten=!S.rlisten;save();renderRead();return}
+ if(t.dataset.rall!==undefined){RD=null;route();return}
+ if(t.dataset.ropt){const[i,j]=t.dataset.ropt.split("-").map(Number);rdAnswer(i,j);return}
+ if(t.id==="rdTr"&&RD){RD.tr=!RD.tr;document.querySelectorAll(".rtr").forEach(x=>x.hidden=!RD.tr);t.textContent=RD.tr?RL.trh:RL.tr;t.setAttribute("aria-expanded",RD.tr)}});
+/* ---------- dialogues: the app plays one person, you say the other lines out loud ---------- */
+let TK=null;const TL={h:"Diálogos",intro:"Conversaciones cortas para practicar el habla. La app hace de la otra persona y tú dices tus frases en voz alta.",one:"Practicar un diálogo",sub:"{n} diálogos, {d} hechos",go:"Ir",open:"Empezar",again:"Repetir",all:"Todos los diálogos",you:"Tú",turn:"Te toca. Dilo en chino:",hint:"Primera palabra",show:"Ver la frase",ok:"Lo he dicho",no:"Todavía no",res:"Has dicho {a} de {b} frases",miss:"Frases para repasar",next:"Siguiente diálogo",retry:"Otra vez",swap:"Cambiar los papeles",whole:"Escuchar todo el diálogo",score:"Última {a}/{b}, mejor {c}%",say:"Escuchar"};
+const tkT=l=>`<span class="py" style="font-size:20px;line-height:1.6">${pyHtml(l[2])}</span> ${spk(l[1],TL.say)}<div>${hzHtml(l[1])}</div>`,tkM=l=>l[3],tkHd=t=>[pyHtml(t.t[1]),t.t[2]],tkFirst=l=>pyHtml(l[2].split(" ")[0].replace(/[.,!?]+$/,""))+" …";
+const tkRes=t=>(S.gram||{})["tk-"+t.id],tkCls=' class="py"';
+const talkCard=()=>`<h2>${TL.h}</h2><div class="deck"><div><b>${TL.one}</b><div class="small muted" style="margin-top:2px">${rdF(TL.sub,{n:window.TALKS.length,d:window.TALKS.filter(tkRes).length})}</div></div><div class="acts"><a class="btn or" href="#talk" style="text-decoration:none;display:inline-flex;align-items:center">${TL.go}</a></div></div>`;
+function vTalk(){const gs=[...new Set(window.TALKS.map(t=>t.lv))],u=upNext(window.TALKS,tkRes),uh=tkHd(u);return `<h1>${TL.h}</h1><p class="muted">${TL.intro}</p>${upCard(`<b${tkCls}>${uh[0]}</b><div class="small muted">${esc(uh[1])}</div>`,"talk",u.id,tkRes(u)?TL.again:TL.open)}${lvJump(window.TALKS,tkRes,gs)}${gs.map((g,i)=>`<h2 id="lv${i}">${esc(g)}</h2><div class="decks">${window.TALKS.filter(t=>t.lv===g).map(t=>{const x=tkRes(t),h=tkHd(t);return `<div class="deck"><div><b${tkCls}>${h[0]}</b><div class="small muted">${esc(h[1])}</div>${x?`<div class="small muted" style="margin-top:2px">${rdF(TL.score,{a:x.last,b:x.n,c:x.bp})}</div>`:""}</div><div class="acts"><button class="btn ${x?"":"pri"}" data-talk="${t.id}">${x?TL.again:TL.open}</button></div></div>`}).join("")}</div>`).join("")}`}
+function startTalk(id,me){const t=window.TALKS.find(x=>x.id===id);if(!t)return;TK={t,me:me||0,i:0,sh:false,hi:false,got:{}};tkGo();window.scrollTo(0,0)}
+/* moves past the other person's line and plays it, then waits for yours */
+function tkGo(){const l=TK.t.l[TK.i];if(l&&l[0]!==TK.me){TK.i++;if(S.auto!==false)say(l[1])}TK.sh=TK.hi=false;if(TK.i>=TK.t.l.length)tkSave();renderTalk()}
+function tkSave(){if(TK.done)return;TK.done=true;const v=Object.values(TK.got),a=v.filter(Boolean).length,n=v.length,k="tk-"+TK.t.id;S.gram=S.gram||{};const prev=S.gram[k],p=Math.round(100*a/n);S.gram[k]={last:a,n,bp:Math.max(p,prev?prev.bp:0)};save()}
+const tkLine=(l,i)=>{const me=l[0]===TK.me;return `<div class="tkl" style="margin:10px ${me?"0 10px 28px":"28px 10px 0"};padding:10px 14px;border-radius:12px;border:1px solid var(--line);${me?"background:color-mix(in srgb,var(--ok) 9%,transparent)":""}"><div class="small muted" style="font-weight:700">${me?TL.you+" · ":""}${esc(TK.t.who[l[0]])}${me&&TK.got[i]!==undefined?TK.got[i]?" ✓":" ↻":""}</div>${tkT(l)}<div class="small muted">${esc(tkM(l))}</div></div>`};
+function renderTalk(){const t=TK.t,h=tkHd(t),end=TK.i>=t.l.length,l=t.l[TK.i],v=Object.values(TK.got),nx=upNext(window.TALKS,tkRes,window.TALKS.indexOf(t));
+ const turn=end?`<div class="big" style="margin-top:20px;text-align:center">${v.filter(Boolean).length}/${v.length}</div><p class="muted" style="text-align:center">${rdF(TL.res,{a:v.filter(Boolean).length,b:v.length})}</p><div class="row" style="justify-content:center"><button class="btn or" data-talk="${nx.id}">${TL.next}</button><button class="btn" data-talk="${t.id}" data-me="${TK.me}">${TL.retry}</button><button class="btn" data-talk="${t.id}" data-me="${1-TK.me}">${TL.swap}</button><button class="btn" data-say="${esc(t.l.map(x=>x[1]).join(" "))}">${TL.whole}</button></div>`
+ :TK.sh?`${tkLine(l,TK.i)}<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-tk="0">${TL.no}</button><button class="btn or" data-tk="1">${TL.ok}</button></div>`
+ :`<div style="margin-top:18px;text-align:center"><div class="small muted" style="font-weight:700">${TL.turn}</div><p style="font-size:20px;font-weight:600;margin:6px 0">${esc(tkM(l))}</p>${TK.hi?`<p class="muted" style="margin:0 0 6px;font-size:18px">${tkFirst(l)}</p>`:""}<div class="row" style="justify-content:center">${TK.hi?"":`<button class="btn" id="tkHint">${TL.hint}</button>`}<button class="btn pri" id="tkShow">${TL.show}</button></div></div>`;
+ $("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h1>${TL.h}</h1><button class="btn" data-tall>${TL.all}</button></div><div class="prog"><i style="width:${100*TK.i/t.l.length}%"></i></div><div class="tile">${corners}<div style="max-width:620px;margin:0 auto"><b style="font-size:22px"${tkCls}>${h[0]}</b><div class="small muted">${esc(h[1])}</div>${t.l.slice(0,TK.i).map(tkLine).join("")}<div id="tkTurn" aria-live="polite">${turn}</div></div></div>`;stats()}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.talk){startTalk(t.dataset.talk,+t.dataset.me||0);return}
+ if(t.dataset.tall!==undefined){TK=null;route();window.scrollTo(0,0);return}
+ if(!TK)return;const into=()=>{const x=$("#tkTurn");if(x)x.scrollIntoView({block:"nearest"})};
+ if(t.id==="tkHint"){TK.hi=true;renderTalk();into()}
+ else if(t.id==="tkShow"){TK.sh=true;renderTalk();if(S.auto!==false)say(TK.t.l[TK.i][1]);into()}
+ else if(t.dataset.tk!==undefined&&TK.sh){const ok=t.dataset.tk==="1";TK.got[TK.i]=ok;countDay(ok);TK.i++;tkGo();into()}});
+/* ---------- mixed test: 10 words and 10 grammar questions, then where the mistakes were ---------- */
+let MX=null;const ML={h:"Test mixto",one:"Descubre tus puntos débiles",sub:"10 palabras y 10 preguntas de gramática, unos 5 minutos",intro:"20 preguntas: 10 palabras, casi todas ya vistas, y 10 de gramática de varios temas. Al final verás qué te conviene practicar.",go:"Empezar el test",open:"Ir",quit:"Terminar",word:"Elige el significado",ok:"¡Muy bien!",no:"No es correcto.",next:"Siguiente →",done:"Test terminado",words:"Palabras",gram:"Gramática",again:"Otro test",back:"Volver a Hoy",bad:"Repasa esto",mist:"Practicar mis errores",all:"Ni un solo error.",last:"Última: {a}/{b}, mejor: {c}%"};
+const mxDis=w=>distract(w,3,"es"),mxM=esTxt,mxCls="py",mxCount=countDay,mxW1=w=>`<b class="py">${pyHtml(w.py)}</b> ${spk(voice(w))} ${hzHtml(w.hz)}`,mxW=w=>`<div class="py" style="font-size:clamp(30px,8vw,44px);margin:14px 0 4px">${pyHtml(w.py)} ${spk(voice(w))}</div><div>${hzHtml(w.hz)}</div>`;
+const mxG=it=>`<div class="muted small" style="font-weight:700">${it.dn}</div>${it.body}`,mxFull=it=>it.after,mxO=o=>mxPy?pyHtml(o):esc(o),mxPy=true;
+const mxKeys=()=>UDRILLS.filter(d=>window.DRILLS[d[0]]),mxItems=uItems;
+function mxWords(){const met=shuffle(all().filter(w=>S.srs[w.id])).sort((a,b)=>S.srs[a.id].b-S.srs[b.id].b).slice(0,30),fresh=all().filter(w=>!S.srs[w.id]&&w.deck!=="m").sort((a,b)=>qHash(a.id)-qHash(b.id)).slice(0,60);
+ const ws=shuffle(met).slice(0,fresh.length?8:10);return ws.concat(shuffle(fresh).slice(0,10-ws.length)).map(w=>({w,opts:shuffle([w].concat(mxDis(w))),ans:w}))}
+function mxStart(){const ks=shuffle(mxKeys()),gs=[];for(let i=0;gs.length<10;i++){const k=ks[i%ks.length],used=gs.map(x=>x.row),it=mxItems(k[0]).find(x=>!used.includes(x.row));if(it)gs.push(Object.assign(it,{dn:k[1]}))}
+ MX={q:shuffle(mxWords().concat(gs)),i:0,got:[]};mxDraw();window.scrollTo(0,0)}
+const mxOk=(it,x)=>it.w?x===it.w:x===it.ans;
+function mxDraw(){const n=MX.q.length,it=MX.q[MX.i];if(!it)return mxEnd();MX.open=false;
+ $("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h1>${ML.h}</h1><button class="btn" id="mxQuit">${ML.quit}</button></div><div class="prog"><i style="width:${100*MX.i/n}%"></i></div><div class="small muted" style="margin-top:6px">${MX.i+1} / ${n}</div><div class="tile center">${corners}${it.w?`<div class="muted small" style="font-weight:700">${ML.word}</div>${mxW(it.w)}`:mxG(it)}<div class="opts">${it.opts.map((o,i)=>`<button class="opt${it.w?"":" "+mxCls}" data-mx="${i}">${it.w?esc(mxM(o)):mxO(o)}</button>`).join("")}</div><div id="fb" role="status"></div></div>`;stats()}
+function mxAns(b){const it=MX.q[MX.i],ok=mxOk(it,it.opts[+b.dataset.mx]);MX.open=true;MX.got[MX.i]=ok;document.querySelectorAll("[data-mx]").forEach(x=>{if(mxOk(it,it.opts[+x.dataset.mx]))x.classList.add("ok");else if(x===b)x.classList.add("no");x.disabled=true});
+ if(it.w)rGrade(it.w,ok);else{uqMark(it,ok);mxCount(ok)}save();
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?ML.ok:ML.no}${it.w?"":`<div style="font-weight:400;color:var(--ink);margin-top:4px">${mxFull(it)}<div class="small" style="margin-top:4px">${it.why}</div></div>`}</div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn or" id="mxNext">${ML.next}</button></div>`;$("#mxNext").focus()}
+function mxEnd(){const q=MX.q,g=MX.got,sc=f=>[q.filter((x,i)=>f(x)&&g[i]).length,q.filter(f).length],a=sc(()=>1),w=sc(x=>x.w),r=sc(x=>!x.w),bad=q.filter((x,i)=>!g[i]),p=Math.round(100*a[0]/a[1]);
+ if(!MX.done){MX.done=true;S.gram=S.gram||{};const o=S.gram.mix;S.gram.mix={last:a[0],n:a[1],bp:Math.max(p,o?o.bp:0)};save()}
+ const bar=(n,s)=>`<div style="display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin-top:8px"><span>${n}</span><span class="meter"><i style="width:${100*s[0]/s[1]}%"></i></span><b>${s[0]}/${s[1]}</b></div>`,ds=[...new Map(bad.filter(x=>!x.w).map(x=>[x.rk,x.dn]))];
+ $("#main").innerHTML=`<div class="tile center">${corners}<h1>${ML.done}</h1><div class="big">${p}%</div><div style="max-width:460px;margin:12px auto 0;text-align:left">${bar(ML.words,w)}${bar(ML.gram,r)}</div><div class="row" style="justify-content:center;margin-top:18px"><button class="btn or" id="mxGo">${ML.again}</button><a class="btn" href="#today" style="text-decoration:none;display:inline-flex;align-items:center">${ML.back}</a></div></div>${bad.length?`<h2>${ML.bad}</h2>${bad.map(x=>`<div class="mxr" style="font-size:18px;padding:12px 0;border-bottom:1px solid var(--line)">${x.w?`${mxW1(x.w)}<div class="muted">${esc(mxM(x.w))}</div>`:`${mxFull(x)}<div class="small muted" style="margin-top:2px">${x.why}</div>`}</div>`).join("")}<div class="row" style="margin-top:16px">${ds.map(([k,n])=>`<button class="btn" data-use="${k}">${n}</button>`).join("")}${w[0]<w[1]?`<button class="btn" data-prac="mist">${ML.mist}</button>`:""}</div>`:`<p>${ML.all}</p>`}`;stats();window.scrollTo(0,0)}
+function vMix(){const r=(S.gram||{}).mix;return `<h1>${ML.h}</h1><div class="tile">${corners}<p style="margin-top:0">${ML.intro}</p>${r?`<p class="muted">${rdF(ML.last,{a:r.last,b:r.n,c:r.bp})}</p>`:""}<button class="btn or" id="mxGo">${ML.go}</button></div>`}
+const mixCard=()=>{const r=(S.gram||{}).mix;return `<h2>${ML.h}</h2><div class="deck"><div><b>${ML.one}</b><div class="small muted" style="margin-top:2px">${r?rdF(ML.last,{a:r.last,b:r.n,c:r.bp}):ML.sub}</div></div><div class="acts"><a class="btn or" href="#mix" style="text-decoration:none;display:inline-flex;align-items:center">${ML.open}</a></div></div>`};
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.id==="mxGo")mxStart();else if(!MX)return;else if(t.id==="mxQuit"){MX=null;route()}else if(t.id==="mxNext"&&MX.open){MX.i++;mxDraw()}else if(t.dataset.mx!==undefined&&!MX.open)mxAns(t);else if(t.dataset.prac||t.dataset.use)MX=null});
+function route(){const h=(location.hash||"#today").slice(1);const VIEWS={today:vToday,check:vCheck,read:vRead,talk:vTalk,mix:vMix,learn:vLearn,practice:vPractice,phrases:vPhrases,tones:vTones,sounds:vSounds,words:vWords,progress:vStats};const v=VIEWS[h]?h:"today";
+ setNav(v==="check"||v==="read"||v==="talk"||v==="mix"?"today":v);if(v==="check"&&Q){renderCheck();stats();return}if(v==="read"&&RD){renderRead();stats();return}if(v==="talk"&&TK){renderTalk();return}if(v==="mix"&&MX){if(MX.open){MX.i++;MX.open=false}mxDraw();return}if(statRO){statRO.disconnect();statRO=null}
+ if(v==="practice"&&P){renderQ();stats();return}if(v==="phrases"&&U){renderU();stats();return}if(v==="phrases"&&SN){renderSN();stats();return}if(v==="tones"&&TD){renderTD();stats();return}
  $("#main").innerHTML=VIEWS[v]();if(v==="words")wRows();if(v==="progress")drawGrowth();if(v==="sounds")drawToneFig();stats();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
+/* a link to the view that is already open, such as "All exam parts", shows it again */
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===(location.hash||"#today")){e.preventDefault();if(a.id==="pBack")P=null;route()}});
 const go=h=>{if(location.hash===h)route();else location.hash=h};
 const stay=h=>{if(location.hash!==h)history.replaceState(null,"",h);setNav(h.slice(1))};
 document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;
@@ -550,6 +762,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if(t.dataset.tone){const el=document.getElementById(t.dataset.for);if(el&&!el.disabled){el.value=PY.applyTone(el.value,+t.dataset.tone);el.focus();el.setSelectionRange(el.value.length,el.value.length)}return}
  if(t.dataset.ins){const el=document.getElementById(t.dataset.for);if(el&&!el.disabled){const a=el.selectionStart??el.value.length,b=el.selectionEnd??el.value.length;el.value=el.value.slice(0,a)+t.dataset.ins+el.value.slice(b);el.focus();el.setSelectionRange(a+1,a+1)}return}
  if(t.dataset.learn){L.deck=t.dataset.learn;S.lastDeck=L.deck;go("#learn");return}
+ if(t.id==="goHard"){S.ropt=Object.assign({n:500},S.ropt,{deck:"hard"});save();location.hash="#check";return}
  if(t.dataset.prac){P=null;stay("#practice");startPractice(t.dataset.prac,S.pmode||"mix");return}
  if(t.dataset.opt&&P&&!P.answered){const w=P.q[P.i].w,ok=t.dataset.opt===w.id;t.classList.add(ok?"ok":"no");document.querySelectorAll(".opt").forEach(o=>{if(o.dataset.opt===w.id)o.classList.add("ok");o.disabled=true});answer(ok);return}
  if(t.dataset.top!==undefined&&P&&!P.answered){const it=P.q[P.i],o=it.tops[+t.dataset.top],ok=o.ok;document.querySelectorAll("[data-top]").forEach(b=>{if(it.tops[+b.dataset.top].ok)b.classList.add("ok");else if(b===t)b.classList.add("no");b.disabled=true});
@@ -560,7 +773,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if(t.dataset.slis!==undefined&&SN&&!SN.answered){const it=SN.q[SN.i],ok=it.lopts[+t.dataset.slis]===it.es;document.querySelectorAll("[data-slis]").forEach(b=>{if(it.lopts[+b.dataset.slis]===it.es)b.classList.add("ok");else if(b===t)b.classList.add("no");b.disabled=true});snFeedback(ok,"");return}
  if(t.dataset.td){stay("#tones");startTD(t.dataset.td);return}
  if(t.dataset.tt!==undefined&&TD){tdAnswer(t);return}
- if(t.dataset.del){S.mine=S.mine.filter(w=>w.id!==t.dataset.del);delete S.srs[t.dataset.del];save();wRows();return}
+ if(t.dataset.del){S.mine=S.mine.filter(w=>w.id!==t.dataset.del);delete S.srs[t.dataset.del];S.del=Object.assign({},S.del,{[t.dataset.del]:Date.now()});save();wRows();return}
  switch(t.id){
   case "lPrev":S.learn[L.deck]=Math.max(0,L.i-1);route();break;
   case "lNext":learnMark(false);break;case "lKnow":learnMark(true);break;
@@ -582,7 +795,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
   case "pQuit":P=null;route();break;
   case "pAgain":startPractice(S.pdeck,S.pmode);break;
   case "rst":$("#rstC").classList.add("on");break;case "rstN":$("#rstC").classList.remove("on");break;
-  case "rstY":S.srs={};S.days={};S.learn={};S.log={};S.tq={};save();route();break;}});
+  case "rstY":S.round=null;S.plan=null;S.rpos={};S.rt=Date.now();S.srs={};S.days={};S.learn={};S.log={};S.tq={};save();route();break;}});
 document.addEventListener("change",e=>{const id=e.target.id,c=e.target.checked;
  if(id==="pAuto"){S.auto=c;save()}if(id==="pSlow"){S.slow=c;save()}if(id==="pStrict"){S.strict=c;save()}
  if(id==="pHz"||id==="lHz"){S.hz=c;applyView();save()}if(id==="pCol"){S.col=c;save();route()}
@@ -591,14 +804,14 @@ document.addEventListener("change",e=>{const id=e.target.id,c=e.target.checked;
 document.addEventListener("mousedown",e=>{if(e.target.closest(".kbk"))e.preventDefault()});
 document.addEventListener("input",e=>{if(e.target.id==="wQ"){W.q=e.target.value;wRows()}});
 document.addEventListener("submit",e=>{e.preventDefault();
- if(e.target.id==="tyF"&&P&&!P.answered){const it=P.q[P.i],v=$("#tyIn").value;if(!v.trim())return;const r=it.type==="ty_py"?checkEs(v,it.w):PY.check(v,it.w.py,!!S.strict);answer(r.ok,r.note,v)}
+ if(e.target.id==="tyF"&&P&&!P.answered){const it=P.q[P.i],v=$("#tyIn").value;if(!v.trim())return;const r=it.type==="ty_py"?checkEs(v,it.w):PY.check(v,it.w.py,!!S.strict);if(!r.ok&&!it.near){const n=nearMiss(v,it);if(n){it.near=true;$("#fb").innerHTML=`<div class="fb" role="status" style="background:color-mix(in srgb,var(--or) 14%,transparent)">${esc(n)}</div>`;$("#tyIn").value="";$("#tyIn").focus();return}}answer(r.ok,r.note,v)}
  if(e.target.id==="addF"){const py=PY.fromNum($("#aPy").value.trim()).replace(/\s+/g," "),es=$("#aEs").value.trim(),hz=$("#aHz").value.trim();if(!py||!es)return;
   if(PY.syllables(py).some(y=>y.bad)){$("#aMsg").textContent="Revisa el pinyin: hay una sílaba que no existe.";return}
   const id="m:"+(hz||keyPy(py)+PY.toNum(py));if(all().some(w=>w.id===id)){$("#aMsg").textContent="Esa palabra ya está en Mis palabras.";return}
-  const h=$("#aHook").value.trim();S.mine=(S.mine||[]).concat([{id,deck:"m",hz,py,es,exh:"",exp:PY.fromNum($("#aExp").value.trim()),exe:$("#aExe").value.trim(),hook:h?"T:"+h:""}]);save();e.target.reset();$("#aMsg").textContent=`Añadida: ${py}.`;wRows()}});
+  const h=$("#aHook").value.trim();S.mine=(S.mine||[]).concat([{id,at:Date.now(),deck:"m",hz,py,es,exh:"",exp:PY.fromNum($("#aExp").value.trim()),exe:$("#aExe").value.trim(),hook:h?"T:"+h:""}]);save();e.target.reset();$("#aMsg").textContent=`Añadida: ${py}.`;wRows()}});
 document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea"))return;const h=location.hash;
  if(h==="#learn"&&!P){if(e.key==="ArrowRight")$("#lNext")?.click();if(e.key==="ArrowLeft")$("#lPrev")?.click()}
- if(e.key==="Enter"){const n=$("#qNext")||$("#snNext")||$("#tdNext");if(n){e.preventDefault();n.click();return}}
+ if(e.key==="Enter"){const n=$("#qNext")||$("#snNext")||$("#uNext")||$("#tdNext");if(n){e.preventDefault();n.click();return}}
  if(/^[1-4]$/.test(e.key)){const o=document.querySelectorAll(".opt:not([disabled]),.tbtn[data-tt]:not([disabled])")[+e.key-1];if(o)o.click()}});
 applyView();route();
 }

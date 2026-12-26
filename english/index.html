@@ -105,8 +105,9 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 6px;
 .chk{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px;min-height:44px}.chk input{min-height:0;width:22px;height:22px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){
+ html{scroll-padding-bottom:130px}
  header{padding-top:12px;padding-bottom:12px}
- nav{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:5;background:var(--band);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:5px 2px calc(5px + env(safe-area-inset-bottom));overflow:visible}
+ nav{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:5;background:var(--band);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding:5px 2px calc(5px + env(safe-area-inset-bottom));overflow:visible}
  nav a{border-radius:8px;padding:6px 0 5px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;line-height:1.1}
  nav .ni{display:block;width:22px;height:22px}
  main{padding-bottom:110px}
@@ -120,16 +121,18 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 6px;
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-today" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-learn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="15" rx="2"/><path d="M8 5V4h11a2 2 0 0 1 2 2v12"/></symbol><symbol id="i-practice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></symbol><symbol id="i-sentences" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h16M4 16h10"/></symbol><symbol id="i-words" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></symbol><symbol id="i-progress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V12M12 20V5M19 20v-9M3 20h18"/></symbol><symbol id="orn" viewBox="0 0 22 22"><path d="M1 12V1h11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 6h4M6 6v4" fill="none" stroke="currentColor" stroke-width="1"/></symbol><symbol id="spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-usage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14l-2 2a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0M15 10l2-2a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0M9 12h6"/></symbol><symbol id="i-today" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-learn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="15" rx="2"/><path d="M8 5V4h11a2 2 0 0 1 2 2v12"/></symbol><symbol id="i-practice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></symbol><symbol id="i-sentences" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h16M4 16h10"/></symbol><symbol id="i-words" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></symbol><symbol id="i-progress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V12M12 20V5M19 20v-9M3 20h18"/></symbol><symbol id="orn" viewBox="0 0 22 22"><path d="M1 12V1h11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 6h4M6 6v4" fill="none" stroke="currentColor" stroke-width="1"/></symbol><symbol id="spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol></defs></svg>
 <header>
  <div class="hrow"><div class="brand">Wordbench<small>英语 B2 词汇</small></div>
   <div class="stat"><b id="sStreak">0</b><span>天连续</span></div>
   <div class="stat"><b id="sMast">0</b><span id="sMastOf">已掌握</span></div>
  </div>
- <nav id="nav"><a href="#today"><svg class="ni" aria-hidden="true"><use href="#i-today"/></svg><span>今天</span></a><a href="#learn"><svg class="ni" aria-hidden="true"><use href="#i-learn"/></svg><span>学习</span></a><a href="#practice"><svg class="ni" aria-hidden="true"><use href="#i-practice"/></svg><span>练习</span></a><a href="#sentences"><svg class="ni" aria-hidden="true"><use href="#i-sentences"/></svg><span>句子</span></a><a href="#words"><svg class="ni" aria-hidden="true"><use href="#i-words"/></svg><span>词表</span></a><a href="#progress"><svg class="ni" aria-hidden="true"><use href="#i-progress"/></svg><span>进度</span></a></nav>
+ <nav id="nav"><a href="#today"><svg class="ni" aria-hidden="true"><use href="#i-today"/></svg><span>今天</span></a><a href="#learn"><svg class="ni" aria-hidden="true"><use href="#i-learn"/></svg><span>学习</span></a><a href="#practice"><svg class="ni" aria-hidden="true"><use href="#i-practice"/></svg><span>练习</span></a><a href="#sentences"><svg class="ni" aria-hidden="true"><use href="#i-sentences"/></svg><span>句子</span></a><a href="#usage"><svg class="ni" aria-hidden="true"><use href="#i-usage"/></svg><span>用法</span></a><a href="#words"><svg class="ni" aria-hidden="true"><use href="#i-words"/></svg><span>词表</span></a><a href="#progress"><svg class="ni" aria-hidden="true"><use href="#i-progress"/></svg><span>进度</span></a></nav>
 </header>
 <main id="main"><p class="muted">正在加载单词…</p></main>
 <script src="words.js"></script>
+<script src="read.js"></script>
+<script src="usage.js"></script>
 <script>
 {
 const IV=[0,1,2,4,7,15,30,60],MASTER=5,KEY="wordbench-v1";
@@ -144,7 +147,7 @@ const corners='<svg class="c c1"><use href="#orn"/></svg><svg class="c c2"><use 
 const spk=(t,lbl)=>`<button class="say" data-say="${esc(t)}" aria-label="${esc(lbl||"播放读音")}"><svg><use href="#spk"/></svg></button>`;
 
 const DECKS=window.DECKS.concat([{id:"m",name:"我的单词"}]);
-const GROUPS=[["日常生活","dkhtsovap"],["工作与工程","wgrecnxif"],["实用句型","123456"],["自己添加","m"]];
+const GROUPS=[["日常生活","dkhtbsovapjy"],["B2 核心词汇","lq"],["工作与工程","wgrecnxif"],["实用句型","123456"],["自己添加","m"]];
 const PH=new Set(DECKS.filter(d=>d.f).map(d=>d.id));
 const POSN={n:"名词",v:"动词",adj:"形容词",adv:"副词",pv:"短语动词",prep:"介词",conj:"连词",exp:"短语",phr:"短语"};
 const mk=o=>Object.assign(o,{ph:PH.has(o.deck)||o.en.trim().split(/\s+/).length>3});
@@ -155,7 +158,9 @@ try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j&&j.v)S=Object.ass
 const all=()=>BASE.concat((S.mine||[]).map(mk));
 const byId=id=>all().find(w=>w.id===id);
 const isMist=w=>!!(S.srs[w.id]&&S.srs[w.id].m);
-const inDeck=d=>all().filter(w=>d==="all"||(d==="mist"?isMist(w):d==="daily"?"dkhtsovap".includes(w.deck):d==="work"?"wgrecnxif".includes(w.deck):w.deck===d));
+/* hard words: wrong at least twice and not mastered yet, worst first */
+const isHard=w=>{const e=S.srs[w.id];return !!e&&e.w>1&&status(w)!=="mastered"};
+const inDeck=d=>d==="hard"?all().filter(isHard).sort((a,b)=>S.srs[b.id].w-S.srs[a.id].w):all().filter(w=>d==="all"||(d==="mist"?isMist(w):d==="daily"?"dkhtbsovapjy".includes(w.deck):d==="core"?"lq".includes(w.deck):d==="work"?"wgrecnxif".includes(w.deck):w.deck===d));
 const zhs=w=>w.zh.replace(/；/g,"，");
 const plain=s=>String(s||"").replace(/[\[\]]/g,"");
 const exHtml=s=>esc(s).replace(/\[([^\]]*)\]/,"<b>$1</b>");
@@ -164,7 +169,7 @@ const target=w=>{const m=(w.exe||"").match(/\[([^\]]+)\]/);return m?m[1]:""};
 /* ---------- saving: this device only (offline version) ---------- */
 let timer=0,sync="进度只保存在本设备。请在“词表”页用“导出进度”做备份";
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-function save(){S.t=Date.now();const keep=Object.keys(S.days).sort().slice(-90);S.days=Object.fromEntries(keep.map(k=>[k,S.days[k]]));if(S.log){const lk=Object.keys(S.log).sort().slice(-400);S.log=Object.fromEntries(lk.map(k=>[k,S.log[k]]))}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}stats()}
+function save(){S.t=Date.now();const keep=Object.keys(S.days).sort().slice(-800);S.days=Object.fromEntries(keep.map(k=>[k,S.days[k]]));if(S.log){const lk=Object.keys(S.log).sort().slice(-400);S.log=Object.fromEntries(lk.map(k=>[k,S.log[k]]))}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}stats()}
 let IMP=null;
 async function exportProgress(){const name="wordbench-progress-"+today()+".json";const text=JSON.stringify(Object.assign({app:"wordbench"},S));
  try{const file=new File([text],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
@@ -184,13 +189,13 @@ function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.te
 try{loadVoices();speechSynthesis.addEventListener("voiceschanged",loadVoices)}catch(e){}
 function enVoice(){if(S.voice&&S.voice!=="auto"){const v=VOICES.find(v=>v.name===S.voice);if(v)return v}return VOICES[0]||null}
 const voiceOpts=()=>[`<option value="auto">自动（最快的可用语音）</option>`].concat(VOICES.map(v=>`<option value="${esc(v.name)}"${S.voice===v.name?" selected":""}>${esc(v.name)} · ${esc(v.lang)} · ${v.localService?"本机，即时":"在线"}</option>`)).join("");
-function toast(m){let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");el.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:9;max-width:90vw;text-align:center";document.body.appendChild(el)}el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",4000)}
+function toast(m){let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");el.style.cssText="position:fixed;left:50%;top:14px;pointer-events:none;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:9;max-width:90vw;text-align:center";document.body.appendChild(el)}el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",4000)}
 function browserSay(t,v,onFail){try{if(!window.speechSynthesis)return onFail();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=S.slow?.75:.95;let started=false;u.onstart=()=>{started=true};u.onerror=()=>{if(!started)onFail()};speechSynthesis.speak(u);setTimeout(()=>{if(!started&&!speechSynthesis.speaking){try{speechSynthesis.cancel()}catch(e){}onFail()}},3000)}catch(e){onFail()}}
 let warned=false;const noSound=()=>!warned&&(warned=true)&&toast("这里无法播放声音。请检查音量和静音开关，或换个浏览器试试。");
 function say(t){t=plain(t);if(!t)return;browserSay(t,enVoice(),noSound)}
 
 /* ---------- spaced repetition ---------- */
-function grade(id,ok){const e=Object.assign({b:0,c:0,w:0},S.srs[id]);if(ok){e.b=Math.min(e.b+1,IV.length-1);e.c++;e.k=(e.k||0)+1;if(e.m&&e.k>=2)e.m=false}else{e.b=0;e.w++;e.m=true;e.k=0}e.d=addDays(IV[e.b]);S.srs[id]=e;const t=today();S.days[t]=(S.days[t]||0)+1;const g=logDay(t);g.a++;if(ok)g.r++;save()}
+function grade(id,ok){const e=Object.assign({b:0,c:0,w:0},S.srs[id]);const early=!!e.d&&e.d>today();if(ok){if(!early)e.b=Math.min(e.b+1,IV.length-1);e.c++;e.k=(e.k||0)+1;if(e.m&&e.k>=2)e.m=false}else{e.b=0;e.w++;e.m=true;e.k=0}if(!ok||!early)e.d=addDays(IV[e.b]);S.srs[id]=e;const t=today();S.days[t]=(S.days[t]||0)+1;const g=logDay(t);g.a++;if(ok)g.r++;save()}
 function logDay(t){S.log=S.log||{};const g=S.log[t]=Object.assign({a:0,r:0},S.log[t]);const ws=all();g.L=ws.filter(w=>S.srs[w.id]).length;g.M=ws.filter(w=>S.srs[w.id]&&S.srs[w.id].b>=MASTER).length;return g}
 const status=w=>{const e=S.srs[w.id];return !e?"new":e.b>=MASTER?"mastered":"learning"};
 const STN={new:"新词",learning:"学习中",mastered:"已掌握"};
@@ -206,8 +211,13 @@ const room=s=>s.length<=4?0:s.length<=8?1:2;
 function checkEn(input,want){let g=usuk(strip(input)),t=usuk(strip(want));if(!g)return {ok:false};g=g.replace(/^(to|a|an|the) /,"");t=t.replace(/^(to|a|an|the) /,"");const d=lev(g,t);
  if(d===0)return {ok:true,note:strip(input)!==strip(want)?`英式／美式拼写都算对。本应用写作“${plain(want)}”。`:""};if(d<=room(t))return {ok:true,note:`有个小拼写错误：正确拼写是“${plain(want)}”。`};return {ok:false}}
 
+/* Words can share a meaning (therefore / as a result), so they must not appear as wrong options for each other. */
+const SENSE=new Map();const senses=w=>{let s=SENSE.get(w.id);if(!s||s.src!==w.zh){s=new Set(w.zh.split(/[；，、;,]/).map(s=>s.replace(/[（(][^）)]*[）)]/g,"").replace(/^(使|把)/,"").replace(/[的地]$/,"").trim()).filter(Boolean));s.src=w.zh;SENSE.set(w.id,s)}return s};
+const sameSense=(a,b)=>{const t=senses(b);for(const x of senses(a))if(t.has(x))return true;return false};
+function nearMiss(v,it){const w=it.w,g=strip(v);if(it.type!=="ty_en"||!g)return"";const x=all().find(x=>strip(x.en)===g&&strip(x.en)!==strip(w.en)&&sameSense(x,w));
+ return x?`“${x.en}”也有这个意思，不过这里要写的是另一个词，以“${w.en[0]}”开头。`:""}
 /* ---------- views ---------- */
-const deckSel=(id,val,withAll)=>`<select id="${id}">${withAll?`<option value="all">全部词组</option><option value="daily"${val==="daily"?" selected":""}>日常生活（全部）</option><option value="work"${val==="work"?" selected":""}>工作与工程（全部）</option><option value="mist"${val==="mist"?" selected":""}>我的错题 (${all().filter(isMist).length})</option>`:""}${DECKS.filter(d=>d.id!=="m"||(S.mine||[]).length).map(d=>`<option value="${d.id}"${d.id===val?" selected":""}>${esc(d.name)}</option>`).join("")}</select>`;
+const deckSel=(id,val,withAll)=>`<select id="${id}">${withAll?`<option value="all">全部词组</option><option value="daily"${val==="daily"?" selected":""}>日常生活（全部）</option><option value="core"${val==="core"?" selected":""}>B2 核心词汇（全部）</option><option value="work"${val==="work"?" selected":""}>工作与工程（全部）</option><option value="mist"${val==="mist"?" selected":""}>我的错题 (${all().filter(isMist).length})</option>${val==="hard"||all().some(isHard)?`<option value="hard"${val==="hard"?" selected":""}>难词 (${all().filter(isHard).length})</option>`:""}`:""}${DECKS.filter(d=>d.id!=="m"||(S.mine||[]).length).map(d=>`<option value="${d.id}"${d.id===val?" selected":""}>${esc(d.name)}</option>`).join("")}</select>`;
 const HK={R:"词根词源",T:"记忆技巧",N:"用法搭配",C:"易混辨析",P:"发音提示"};
 function hookHtml(h){if(!h)return"";const k=(h.match(/^([RTNCP]):/)||[])[1]||"T",t=h.replace(/^[RTNCP]:/,"");return `<div class="hook"><b>${HK[k]}</b>${esc(t)}</div>`}
 const head=w=>`<div class="word en${w.ph?" ph":""}">${esc(w.en)} ${spk(w.en,"播放 "+w.en)}</div>${w.ipa?`<span class="ipa lg">/${esc(w.ipa)}/</span>`:""}`;
@@ -226,14 +236,15 @@ function vToday(){const mc=all().filter(isMist).length,due=all().filter(isDue).l
   return `<div class="deck"><div><b>${esc(d.name)}</b> <span class="small muted">${ws.length} 个 · 已学 ${L} · 已掌握 ${M}${D?` · <b style="color:var(--or)">待复习 ${D}</b>`:""}</span></div>
   <div class="meter" title="已掌握 ${M}，已学 ${L}"><i style="width:${100*M/ws.length}%;float:left"></i><i class="l" style="width:${100*(L-M)/ws.length}%;float:left"></i></div>
   <div class="acts"><button class="btn" data-learn="${d.id}">学习</button><button class="btn pri" data-prac="${d.id}">练习</button></div></div>`};
- return `<div class="tile">${corners}<div class="today">
+ return `${planCard()}<div class="tile">${corners}<div class="today">
  <div><h1>${due?`今天有 ${due} 个词要复习`:S.t?"今天的复习都完成了":"欢迎！我们开始吧"}</h1>
   <p class="muted">${due?"答错的词会更快回来，记住的词会隔更久再出现。":news?`先学几个新词，再做练习。还有 ${news} 个新词等着你。`:"所有词都学过了，随时可以加练。"}</p>
-  <div class="row"><a class="btn or" href="#practice">${due?"开始复习":"开始练习"}</a><a class="btn" href="#learn">学新词</a>${mc?`<button class="btn" data-prac="mist">练错题 (${mc})</button>`:""}</div></div>
+  <div class="row"><a class="btn or" href="#practice">${due?"开始复习":"开始练习"}</a><a class="btn" href="#learn">学新词</a><a class="btn" href="#check" id="goCheck" style="text-decoration:none;display:inline-flex;align-items:center">大轮速记</a>${mc?`<button class="btn" data-prac="mist">练错题 (${mc})</button>`:""}</div></div>
  <div><div class="big">${st}</div><div class="muted">天连续学习</div><div class="days">${cells.join("")}</div>
   <div class="small muted" style="margin-top:12px">今天已答 ${Math.min(done,9999)} / ${goal} 题${done>=goal?" · 目标达成！":""}</div><div class="meter" style="margin-bottom:4px"><i style="width:${Math.min(100,100*done/goal)}%;background:var(--or)"></i></div>
   <div class="small muted" style="margin-top:8px">已掌握 ${m} / ${all().length}</div><div class="meter"><i style="width:${(100*m/all().length).toFixed(1)}%"></i></div></div>
  </div></div>
+ ${checkCard()}${readCard()}${talkCard()}${mixCard()}
  ${GROUPS.map(([g,ids])=>{const rows=DECKS.filter(d=>ids.includes(d.id)).map(deckRow).join("");return rows?`<h2>${g}</h2><div class="decks">${rows}</div>`:""}).join("")}
  <p class="note"><span id="sync">${sync}</span>。小贴士：在 iPhone 上用 Safari 打开本页，点“分享”→“添加到主屏幕”，就能像 App 一样使用。音标为美式发音，英式和美式拼写都算对。</p>`}
 
@@ -271,7 +282,7 @@ function vPractice(){return `<h1>练习</h1><p class="muted">先复习到期的�
  <div class="full"><button class="btn or" id="pGo">开始一轮</button></div></div></div>
  <p class="small muted">拼写题会容忍小的拼写错误，并告诉你正确写法。英式拼写（colour, organise）和美式拼写（color, organize）都算对。</p>`}
 const typeForm=(ph,lab)=>`<form id="tyF" style="margin-top:18px"><input id="tyIn" class="ans en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${ph}" aria-label="${lab}"><div class="row" style="justify-content:center;margin-top:12px"><button class="btn" type="button" id="tySkip">我不知道</button><button class="btn pri">检查</button></div></form>`;
-function distract(w,n){const pool=all().filter(x=>x.id!==w.id&&x.en.toLowerCase()!==w.en.toLowerCase()&&x.zh!==w.zh&&x.ph===w.ph);const same=shuffle(pool.filter(x=>x.deck===w.deck));return (same.length>=n?same:same.concat(shuffle(pool.filter(x=>x.deck!==w.deck)))).slice(0,n)}
+function distract(w,n){const pool=all().filter(x=>x.id!==w.id&&x.en.toLowerCase()!==w.en.toLowerCase()&&!sameSense(x,w)&&x.ph===w.ph);const same=shuffle(pool.filter(x=>x.deck===w.deck));return (same.length>=n?same:same.concat(shuffle(pool.filter(x=>x.deck!==w.deck)))).slice(0,n)}
 function renderQ(){const it=P.q[P.i];if(!it)return endRound();const w=it.w,t=it.type;P.answered=false;
  const top=`<div class="row" style="justify-content:space-between"><h1>练习</h1><button class="btn" id="pQuit">结束本轮</button></div><div class="prog"><i style="width:${100*P.i/P.q.length}%"></i></div>`;
  if(!S.srs[w.id]&&!it.intro){$("#main").innerHTML=top+`<div class="small muted" style="margin-top:6px">新词：先看一看，然后回答一道题</div>`+cardHtml(w,`<div class="row" style="justify-content:center;margin-top:18px"><button class="btn or" id="qIntro">开始答题 →</button></div>`);$("#qIntro").focus({preventScroll:true});if(S.auto!==false)say(w.en);return}
@@ -340,7 +351,7 @@ function vStats(){const ws=all(),srs=S.srs;let c=0,w=0;for(const x of ws){const 
  <div class="bars">${s30.map(d=>{const wr=d.has?d.a-d.r:0,rt=d.has?d.r:d.a;return `<div title="${fmtD(d.k)}：${d.a} 题${d.has?`，答对 ${d.r}`:""}"><i style="height:${100*rt/maxA}%"></i>${wr?`<i class="w" style="height:${100*wr/maxA}%"></i>`:""}</div>`}).join("")}</div>
  <div class="row small muted" style="justify-content:space-between"><span>${fmtD(s30[0].k)}</span><span>今天</span></div>
  <h2>按词组</h2><div class="scroll"><table><thead><tr><th>词组</th><th class="r">已学</th><th class="r">已掌握</th><th class="r">正确率</th></tr></thead><tbody>${decks}</tbody></table></div>
- <h2>最难的词</h2>${hard.length?`<div class="scroll"><table><thead><tr><th>英文</th><th>中文</th><th class="r">错</th><th class="r">对</th></tr></thead><tbody>${hard.map(x=>`<tr><td class="en">${esc(x.en)}</td><td>${esc(zhs(x))}</td><td class="r">${srs[x.id].w}</td><td class="r">${srs[x.id].c}</td></tr>`).join("")}</tbody></table></div><div class="row" style="margin-top:12px">${ws.some(isMist)?`<button class="btn pri" data-prac="mist">练错题</button>`:""}</div>`:`<p class="muted">还没有错题。答错的词会显示在这里。</p>`}`}
+ <h2>最难的词</h2>${hard.length?`<div class="scroll"><table><thead><tr><th>英文</th><th>中文</th><th class="r">错</th><th class="r">对</th></tr></thead><tbody>${hard.map(x=>`<tr><td class="en">${esc(x.en)}</td><td>${esc(zhs(x))}</td><td class="r">${srs[x.id].w}</td><td class="r">${srs[x.id].c}</td></tr>`).join("")}</tbody></table></div><div class="row" style="margin-top:12px">${ws.some(isMist)?`<button class="btn pri" data-prac="mist">练错题</button>`:""}${ws.some(isHard)?`<button class="btn" id="goHard">难词速记 (${ws.filter(isHard).length})</button>`:""}</div>`:`<p class="muted">还没有错题。答错的词会显示在这里。</p>`}`}
 function drawGrowth(){const svg=$("#gSvg"),fig=$("#gFig"),tip=$("#gTip");if(!svg)return;const data=series(30);
  const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const ml=34,mr=W<520?10:80,mt=12,mb=26,iw=W-ml-mr,ih=H-mt-mb;
   const top=Math.max(10,...data.map(d=>d.L));const step=top<=20?5:top<=60?10:top<=150?25:top<=400?50:100;const ymax=Math.ceil(top/step)*step;
@@ -370,7 +381,7 @@ function sentenceOf(w){return w.ph?w.en:plain(w.exe)}
 function snPool(deck,mode){return inDeck(deck).filter(w=>{const s=sentenceOf(w);if(!s)return false;const n=tokens(s).length;if(mode==="order")return n>=4&&n<=12;return canGap(w)})}
 function startSentences(deck,mode){S.sdeck=deck;S.smode=mode;let pool=snPool(deck,mode==="mix"?"order":mode);if(!pool.length)pool=snPool("all",mode==="mix"?"order":mode);const started=pool.filter(w=>S.srs[w.id]);if(started.length>=8)pool=started;
  const q=shuffle(pool).slice(0,8).map(w=>({w,mode:mode==="mix"?(canGap(w)&&Math.random()<.5?"gap":"order"):mode}));SN={q,i:0,right:0,answered:false};save();renderSN()}
-function vSentences(){return `<h1>句子</h1><p class="muted">在真实的句子里练单词。已经学过的词优先出现。</p>
+function vSentences(){return `<h1>句子</h1><p class="muted">在真实的句子里练单词。已经学过的词优先出现。</p><p>${rdLink(RL.h+": "+RL.go)}</p>
  <div class="tile">${corners}<div class="form"><div><label for="sDeck">词组</label>${deckSel("sDeck",S.sdeck||"all",true)}</div><div><label for="sMode">练习方式</label><select id="sMode">${[["mix","混合"],["order","连词成句"],["gap","选词填空"]].map(([k,n])=>`<option value="${k}"${(S.smode||"mix")===k?" selected":""}>${n}</option>`).join("")}</select></div>
  <div class="full"><button class="btn or" id="sGo">开始 8 个句子</button></div></div></div>
  <h2>中国学生常见的语序问题</h2><div class="hook" style="margin:0;max-width:none"><b>时间、地点放在句尾</b>中文说“我明天在办公室开会”，英文通常说 <span class="en">I have a meeting in the office tomorrow.</span> 顺序一般是：主语 + 动词 + 宾语 + 地点 + 时间。</div>
@@ -389,9 +400,198 @@ function snFeedback(ok,extra){const it=SN.q[SN.i],w=it.w;SN.answered=true;if(ok)
  $("#snNext").focus();if(S.auto!==false)say(s)}
 function endSN(){const n=SN.q.length;$("#main").innerHTML=`<div class="tile center">${corners}<h1>本轮完成</h1><div class="big">${SN.right}/${n}</div><p class="muted">句答对。</p><div class="row" style="justify-content:center"><button class="btn or" id="sAgain">再来一轮</button><a class="btn" href="#today">回到今天</a></div></div>`;SN=null}
 
-function route(){const h=(location.hash||"#today").slice(1);const VIEWS={today:vToday,learn:vLearn,practice:vPractice,sentences:vSentences,words:vWords,progress:vStats};const v=VIEWS[h]?h:"today";
- document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v));
+/* ---------- usage drills: prepositions, collocations, confusing pairs, linking words, word forms ---------- */
+let U=null;
+const UDRILLS=[["prep","介词搭配","depend on, comply with","动词、形容词后面该用哪个介词？中文里没有对应，最容易出错。"],["col","固定搭配","make a decision, heavy traffic","哪些词习惯放在一起用？"],["conf","易混词","affect / effect, borrow / lend","分清看起来或意思相近的词。"],["link","连接词","however, unless, due to","让邮件和报告更连贯。"],["art","冠词","a, an, the","中文里没有冠词，所以特别容易漏掉或用错。"],["ten","时态与被动","have worked, was sent","选对时间，也选对主动或被动。"],["vp","动词 + 动词","decide to do, avoid doing","后面用 to do、doing 还是动词原形？"],["pv","短语动词","put off, find out","小小的副词会改变整个意思。"],["cond","条件句与虚拟","if I were you, unless it rains","真实的可能用现在时，不真实的情况用过去时。"],["rel","定语从句","the man who, the place where","英语的定语从句放在名词后面，和中文相反。"],["wf","词形变化","reliable → reliability","根据词根写出句子需要的形式。"]];
+/* rows you missed come back first, then new ones, then the ones you got right least often */
+const dh=s=>{let h=5381;for(const c of s)h=(h*33+c.codePointAt(0))>>>0;return h.toString(36)},uqId=(k,l)=>k+":"+dh(l.split("|")[0]);
+const uqGet=(k,l)=>((S.uq||{})[uqId(k,l)]||{}).n;
+function pick10(k,src){const rank=l=>{const n=uqGet(k,l);return n===undefined?1:n?n+1:0};return shuffle(shuffle(src.split("\n")).map(l=>[rank(l),l]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]))}
+function uqMark(it,ok){if(!it.row)return;const id=uqId(it.rk,it.row);S.uq=S.uq||{};S.uq[id]={n:ok?((S.uq[id]||{}).n||0)+1:0}}
+function uqKnown(k,src){const r=src.split("\n");return [r.filter(l=>uqGet(k,l)>0).length,r.length]}
+const uText=(it,o)=>esc(o);
+function uItems(k){return pick10(k,window.USAGE[k]).map(l=>{const f=l.split("|"),wf=k==="wf",sen=f[0],base=wf?f[1]:"",o=(wf?f[2]:f[1]).split("/"),zh=wf?f[3]:f[2],why=wf?f[4]:f[3],no=/不加冠词|不填/.test(o[0]),fill=no?"":o[0],full=no?sen.replace(/___ (.)/,(m,c,i)=>i?c:c.toUpperCase()):sen.replace("___",fill);
+ return {rk:k,row:l,head:wf?"写出括号里单词的正确形式":"选出正确的词",body:`<div class="gapS">${esc(sen).replace("___",`<span class="gap">_____</span>`)}${wf?` <span class="muted">(${esc(base)})</span>`:""}</div><div class="muted">${esc(zh)}</div>`,typed:wf,ph:"正确形式",test:v=>o.some(a=>usuk(strip(a))===usuk(strip(v))),opts:wf?null:shuffle(o),ans:o[0],why,say:full,after:`<div class="gapS">${no?esc(full):esc(sen).replace("___",`<b>${esc(o[0])}</b>`)} ${spk(full,"播放句子")}</div>`}})}
+const uCard=([k,n,ex,d])=>{const r=(S.gram||{})[k],q=uqKnown(k,window.USAGE[k]);return `<div class="deck"><div><b>${n}</b> <span class="small muted en">${ex}</span><div class="small muted" style="margin-top:2px">${d}${r?` · 上次 ${r.last}/${r.n}，最好 ${r.bp}%，已答对 ${q[0]}/${q[1]} 题`:` · 共 ${q[1]} 题`}</div></div><div class="acts"><button class="btn pri" data-use="${k}">开始</button></div></div>`};
+function startU(k){U={k,q:uItems(k),i:0,right:0,answered:false};renderU()}
+function renderU(){const it=U.q[U.i];if(!it)return endU();U.answered=false;const n=UDRILLS.find(d=>d[0]===U.k)[1];
+ const form=it.typed?`<form id="uF" style="margin-top:18px"><input id="uIn" class="ans en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"${it.digits?` inputmode="numeric"`:""} placeholder="${esc(it.ph||"")}" aria-label="你的答案"><div class="row" style="justify-content:center;margin-top:12px"><button class="btn" type="button" id="uSkip">我不知道</button><button class="btn pri">检查</button></div></form>`:`<div class="opts">${it.opts.map((o,i)=>`<button class="opt en" data-uopt="${i}">${uText(it,o)}</button>`).join("")}</div>`;
+ $("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h1>${n}</h1><button class="btn" id="uQuit">结束本轮</button></div><div class="prog"><i style="width:${100*U.i/U.q.length}%"></i></div><div class="small muted" style="margin-top:6px">第 ${U.i+1} / ${U.q.length} 题</div><div class="tile center">${corners}<div class="muted small" style="font-weight:700">${it.head}</div>${it.body}${form}<div id="fb"></div></div>`;
+ $("#uIn")?.focus();if(it.listen&&S.auto!==false)say(it.say)}
+function uAnswer(ok,yours){if(!U||U.answered)return;U.answered=true;const it=U.q[U.i];if(ok)U.right++;uqMark(it,ok);countAnswer(ok);document.querySelectorAll("#uF input,#uF button").forEach(b=>b.disabled=true);
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"答对了！":"不太对。"}${!ok&&yours?` 你写的是“${esc(yours)}”。`:""}</div><div style="margin-top:12px">${it.after}</div>${it.why?`<div class="hook"><b>用法说明</b>${esc(it.why)}</div>`:""}<div class="row" style="justify-content:center;margin-top:14px"><button class="btn or" id="uNext">下一题 →</button></div>`;$("#uNext").focus();if(it.say&&!it.listen&&S.auto!==false)say(it.say)}
+function endU(){const n=U.q.length,k=U.k;S.gram=S.gram||{};const prev=S.gram[k],pct=Math.round(100*U.right/n);S.gram[k]={last:U.right,n,bp:Math.max(pct,prev?prev.bp:0)};planDone("g");save();
+ $("#main").innerHTML=`<div class="tile center">${corners}<h1>本轮完成</h1><div class="big">${U.right}/${n}</div><p class="muted">${pct>=80?"很棒，继续保持！":"多练几轮，搭配会越来越自然。"}</p><div class="row" style="justify-content:center"><button class="btn or" data-use="${k}">再来一轮</button><a class="btn" href="#usage">全部练习</a></div></div>`;U=null}
+/* its own listeners, so the other exercises stay untouched */
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.use){if(location.hash!=="#usage")history.replaceState(null,"","#usage");startU(t.dataset.use);return}
+ if(t.dataset.uopt!==undefined&&U&&!U.answered){const it=U.q[U.i],ok=it.opts[+t.dataset.uopt]===it.ans;document.querySelectorAll("[data-uopt]").forEach(b=>{if(it.opts[+b.dataset.uopt]===it.ans)b.classList.add("ok");else if(b===t)b.classList.add("no");b.disabled=true});uAnswer(ok);return}
+ if(t.id==="uNext"&&U){U.i++;renderU()}else if(t.id==="uQuit"){U=null;route()}else if(t.id==="uSkip")uAnswer(false,"")});
+document.addEventListener("submit",e=>{if(e.target.id!=="uF"||!U||U.answered)return;const v=$("#uIn").value.trim();if(v)uAnswer(U.q[U.i].test(v),v)});
+
+function vUsage(){return `<h1>用法</h1><p class="muted">认识单词之后，下一步是用对。每轮 10 题，答完马上看到说明。答错的题下一轮会先出现。</p><div class="decks" style="margin-top:14px">${UDRILLS.map(uCard).join("")}</div>
+ <h2>三个常见的坑</h2><div class="hook" style="margin:0;max-width:none"><b>搭配要整块记</b>不要只背 decision，要背 make a decision；不要只背 rain，要背 heavy rain。</div>
+ <div class="hook" style="max-width:none"><b>不可数名词</b>advice, information, equipment, software, progress, research 都没有复数形式，前面也不加 a。需要数量时说 a piece of advice。</div>
+ <div class="hook" style="max-width:none"><b>一句话只用一个连接词</b>中文说“虽然……但是……”“因为……所以……”，英文只用其中一个：Although it was late, we continued.</div>`}
+/* ---------- memory round: a big set of words, missed ones repeat until all are known. Kept in S.round, so it can be paused. ---------- */
+let Q=null;
+const qTerm=w=>`<span class="en" style="font-size:inherit">${esc(w.en)}</span>`,qMean=w=>zhs(w),qSay=w=>w.en;
+const pct=R=>Math.round(100*(R.ids.length-R.m1.length)/R.ids.length);
+/* a fixed mixed order, so that "next words" goes through a whole deck before anything returns */
+const qHash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);h^=h>>>15;return Math.imul(h,2246822519)>>>0};
+const rInfo=()=>{const R=S.round;if(!R)return `一轮测 500 个词，数量可以自己定。不认识的词会重复，直到记住。`;const seen=R.pass>1?R.ids.length:R.ids.length-R.left.length;return R.done?`上一轮：${R.ids.length} 个词，第一遍认识 ${pct(R)}%`:`已过 ${seen} / ${R.ids.length} 个，待重复 ${R.miss.length+(R.pass>1?R.left.length:0)} 个`};
+const checkCard=()=>{const R=S.round;return `<h2>大轮速记</h2><div class="deck"><div><b>${R&&!R.done?"还没完成的一轮":"大轮速记"}</b><div class="small muted" style="margin-top:2px">${rInfo()}</div></div><div class="acts"><a class="btn or" href="#check" style="text-decoration:none;display:inline-flex;align-items:center">${!R?"开始":R.done?"再来一遍":"继续"}</a></div></div>`};
+function vCheck(){const R=S.round,o=S.ropt||{};
+ return `<h1>大轮速记</h1><p class="muted">一次快速过一大批单词。不认识的词会反复出现，直到全部认识。第二天可以重复同一批，也可以换下一批。</p>
+ ${R?`<div class="tile">${corners}<h2 style="margin-top:0">${R.done?"上一轮已完成":"还没完成的一轮"}</h2><p>${rInfo()}</p><div class="row">${R.done?`<button class="btn or" id="rdRep">重复这 ${R.ids.length} 个词</button>${R.m1.length?`<button class="btn" id="rdMiss">只练没记住的 ${R.m1.length} 个</button>`:""}<button class="btn pri" id="rdNext">下一批 ${R.size} 个词</button>`:`<button class="btn or" id="rdGo">继续 →</button>`}</div>${histHtml(R)}</div>`:""}
+ <div class="tile">${corners}<h2 style="margin-top:0">新的一轮</h2><div class="form"><div><label for="rdDeck">词组</label>${deckSel("rdDeck",o.deck||"all",true)}</div>
+ <div><label for="rdN">每轮词数</label><input id="rdN" type="number" inputmode="numeric" min="5" max="3000" value="${o.n||500}"><div class="row" style="margin-top:6px;gap:6px">${[100,200,300,500].map(n=>`<button type="button" class="btn" data-rdn="${n}" style="padding:4px 12px;border-width:1px">${n}</button>`).join("")}</div></div>
+ <div><label for="rdDir">先显示</label><select id="rdDir"><option value="w">英文</option><option value="m"${o.dir==="m"?" selected":""}>中文意思</option></select></div>
+ <div class="full"><label style="display:flex;gap:10px;align-items:center;font-weight:400;font-size:16px;min-height:44px"><input type="checkbox" id="rdSnd" style="min-height:0;width:22px;height:22px;flex:none"${o.snd?" checked":""}> 自动播放每个词的读音</label></div>
+ <div class="full"><button class="btn ${R?"pri":"or"}" id="rdNew">开始这一轮</button><div id="rdMsg" class="small muted" role="status" style="margin-top:6px">${R&&!R.done?"会替换还没完成的那一轮，已经回答的记录会保留。":""}</div></div></div></div>`}
+const histHtml=R=>R.hist&&R.hist.length>1?`<div class="small muted" style="margin-top:16px">这一批第一遍的成绩</div>${R.hist.map(h=>`<div style="display:grid;grid-template-columns:5em minmax(0,1fr) 3em;gap:8px;align-items:center;margin-top:4px" class="small"><span>${fmtD(h.d)}</span><span class="meter"><i style="width:${h.p}%"></i></span><b>${h.p}%</b></div>`).join("")}`:"";
+function rBegin(ids,o,hist){S.round={ids,left:shuffle(ids),miss:[],m1:[],n:ids.length,pass:1,done:false,deck:o.deck,size:o.n,hist:hist||[]};Q={};save();renderCheck();window.scrollTo(0,0)}
+function rNew(o,seen){const own=o.deck==="mist"||o.deck==="hard",ws=inDeck(o.deck).map(w=>w.id);if(own&&seen&&ws.some(x=>!seen.includes(x))){const u=ws.filter(x=>!seen.includes(x));ws.length=0;ws.push(...u)}if(o.deck!=="hard")ws.sort((a,b)=>qHash(a)-qHash(b)||(a<b?-1:1));if(!ws.length){$("#rdMsg").textContent="这里没有单词，请换个词组。";return}
+ S.ropt=o;S.rpos=S.rpos||{};const R=S.round;if(R&&!R.done&&R.pass===1&&R.next)S.rpos[R.deck]=Math.max(0,(S.rpos[R.deck]||0)-R.left.length);
+ const n=Math.min(o.n,ws.length),pos=own?0:(S.rpos[o.deck]||0)%ws.length,ids=ws.concat(ws).slice(pos,pos+n);if(!own)S.rpos[o.deck]=(pos+n)%ws.length;rBegin(ids,o);S.round.next=true}
+/* first pass counts for the review schedule: new and known returns in 1 to 3 weeks, new and missed in the next days */
+function rGrade(w,ok){const p=S.srs[w.id];if(p)return grade(w.id,ok);S.srs[w.id]=ok?{b:4,c:1,w:0,d:addDays(7+Math.floor(Math.random()*14))}:{b:0,c:0,w:1,m:true,k:0,d:addDays(1+Math.floor(Math.random()*5))};countAnswer(ok)}
+function rAnswer(ok){const R=S.round,w=Q.w;if(!R||!w||Q.open)return;const i=R.left.indexOf(w.id);if(i<0)return renderCheck();
+ Q.prev={w,ok,srs:S.srs[w.id]?Object.assign({},S.srs[w.id]):null};R.left.splice(i,1);if(!ok){R.miss.push(w.id);if(R.pass===1)R.m1.push(w.id)}
+ if(R.pass===1)rGrade(w,ok);else countAnswer(ok);
+ if(!ok){Q.open=true;renderCheck()}else renderCheck()}
+function rWrong(){const R=S.round,p=Q.prev;if(!R||!p||!p.ok||R.done)return;R.miss.push(p.w.id);if(R.pass===1){R.m1.push(p.w.id);if(p.srs)S.srs[p.w.id]=Object.assign({},p.srs,{b:0,w:(p.srs.w||0)+1,m:true,k:0,d:today()});else S.srs[p.w.id]={b:0,c:0,w:1,m:true,k:0,d:addDays(1+Math.floor(Math.random()*5))}}
+ const g=logDay(today());g.r=Math.max(0,g.r-1);p.ok=false;save();renderCheck()}
+const rStrip=()=>{const p=Q.prev;return p&&!Q.open?`<div class="small" style="display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:48px;margin-top:4px;border-bottom:1px solid var(--line)"><span><span class="muted">上一个:</span> ${qTerm(p.w)} = ${esc(qMean(p.w))}</span>${p.ok?`<button class="btn" id="rdWrong" style="padding:4px 10px;border-width:1px;font-size:14px;flex:none">其实记错了</button>`:""}</div>`:`<div style="min-height:53px"></div>`};
+function renderCheck(){const R=S.round;if(!R){Q=null;$("#main").innerHTML=vCheck();return}
+ const known=new Map(all().map(w=>[w.id,w]));if(!Q.open){R.left=R.left.filter(id=>known.has(id));R.miss=R.miss.filter(id=>known.has(id))}
+ if(!Q.open&&!R.left.length){Q.w=null;
+  if(R.miss.length){$("#main").innerHTML=`${rStrip()}<div class="tile center">${corners}<h1>第 ${R.pass} 遍完成</h1><div class="big">${R.n-R.miss.length}/${R.n}</div><p class="muted">还有 ${R.miss.length} 个词要重复。可以现在继续，也可以先暂停。</p><div class="row" style="justify-content:center"><button class="btn or" id="rdPass">重复 ${R.miss.length} 个词</button><button class="btn" id="rdStop">暂停</button></div></div>`;$("#rdPass").focus({preventScroll:true});return}
+  if(!R.done){R.done=true;R.hist=(R.hist||[]).concat([{d:today(),p:pct(R)}]).slice(-10);save()}
+  $("#main").innerHTML=`<div class="tile center">${corners}<h1>${R.ids.length} 个词全部认识了！</h1><div class="big">${pct(R)}%</div><p class="muted">第一遍认识 ${pct(R)}%，共用了 ${R.pass} 遍。明天再重复同一批，记得更牢。</p>${histHtml(R)}<div class="row" style="justify-content:center;margin-top:16px"><button class="btn or" id="rdNext">下一批 ${R.size} 个词</button><button class="btn" id="rdRep">重复这 ${R.ids.length} 个词</button>${R.m1.length?`<button class="btn" id="rdMiss">只练没记住的 ${R.m1.length} 个</button>`:""}<button class="btn" id="rdStop">返回</button></div></div>`;return}
+ if(!Q.open)Q.w=known.get(R.left[0]);const w=Q.w,o=S.ropt||{},m=o.dir==="m",word=`${qTerm(w)} ${m&&!Q.open?"":spk(qSay(w))}`;
+ $("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h1>大轮速记</h1><button class="btn" id="rdStop">暂停</button></div><div class="prog"><i style="width:${100*(R.n-R.left.length)/R.n}%"></i></div><div class="small muted" style="margin-top:6px">${Q.open?`第 ${R.pass} 遍 · ${R.n-R.left.length+1} / ${R.n} · 待重复 ${R.miss.length} 个`.replace(String(R.n-R.left.length+1),String(R.n-R.left.length)):`第 ${R.pass} 遍 · ${R.n-R.left.length+1} / ${R.n} · 待重复 ${R.miss.length} 个`}</div>${rStrip()}
+ <div class="tile center" style="margin-top:10px">${corners}<div style="min-height:${Q.open?0:110}px;display:grid;place-items:center"><div class="word" style="font-size:clamp(28px,7.5vw,48px)">${m&&!Q.open?esc(qMean(w)):word}</div></div>
+ ${Q.open?`<div class="en" style="font-size:22px;font-weight:600">${esc(qMean(w))}</div>${hookHtml(w.hook)}<button class="btn or" id="rdOk" style="min-height:64px;width:100%;margin-top:18px">下一个 →</button>`:`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px"><button class="btn" id="rdNo" style="min-height:64px">不认识</button><button class="btn pri" id="rdYes" style="min-height:64px">认识</button></div>`}</div>`;
+ if(o.snd&&(Q.open?m:!m))say(qSay(w))}
+window.addEventListener("hashchange",()=>{if(location.hash!=="#check")Q=null});
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const R=S.round;
+ if(t.dataset.prac){Q=null;return}
+ if(t.dataset.rdn){$("#rdN").value=t.dataset.rdn;return}
+ switch(t.id){
+  case "rdNew":rNew({deck:$("#rdDeck").value,n:Math.max(5,Math.min(3000,Math.round(+$("#rdN").value)||500)),dir:$("#rdDir").value,snd:$("#rdSnd").checked});break;
+  case "rdGo":Q={};renderCheck();window.scrollTo(0,0);break;
+  case "rdNext":{const o=Object.assign({},S.ropt,{deck:R.deck,n:R.size});rNew(o,R.ids)}break;
+  case "rdRep":rBegin(R.ids,{deck:R.deck,n:R.size},R.hist);break;
+  case "rdMiss":rBegin(R.m1,{deck:R.deck,n:R.size});break;
+  case "rdStop":Q=null;route();break;
+  case "rdPass":if(!R.miss.length)break;R.pass++;R.left=shuffle(R.miss);R.n=R.left.length;R.miss=[];Q={};save();renderCheck();break;
+  case "rdYes":if(Q)rAnswer(true);break;case "rdNo":if(Q)rAnswer(false);break;
+  case "rdOk":if(Q){Q.open=false;renderCheck()}break;
+  case "rdWrong":if(Q)rWrong();break}});
+document.addEventListener("keydown",e=>{if(!Q||e.target.matches("input,select,textarea"))return;const b=Q.open?{ArrowRight:"#rdOk",ArrowDown:"#rdOk"}[e.key]:{ArrowLeft:"#rdNo",ArrowRight:"#rdYes"}[e.key];if(b&&$(b)){e.preventDefault();$(b).click()}});
+
+/* ---------- reading texts with questions (read.js). Scores live in S.gram["rd-"+id], so they sync like the drills ---------- */
+let RD=null;
+const RL={"lang": "en", "h": "阅读", "intro": "英文短文加理解题。先读短文，再答题，答题时可以随时回看原文。", "one": "读一篇短文", "sub": "共 {n} 篇，已完成 {d} 篇", "open": "阅读", "again": "再读一遍", "all": "全部短文", "listen": "听全文", "tr": "显示译文", "trh": "隐藏译文", "w": "重点词汇", "q": "理解题", "score": "上次 {a}/{b}，最好 {c}%", "ok": "答对了！", "no": "不太对。", "res": "答对 {a} / {b} 题", "next": "下一篇", "retry": "重新答题", "go": "开始", "say": "播放", "ql": "en", "ph": "今天的计划", "of": "已完成 {a} / {b}", "p1": "复习 {n} 个词", "p1d": "复习完成", "p2": "学 10 个新词", "p2n": "已学 {n} 个", "p3": "读一篇短文", "p4": "做一轮用法练习", "fin": "今天的计划完成了，真棒！", "lf": "先听（隐藏原文）", "lt": "显示原文", "lh": "先听每一段，再回答问题。答完后会显示原文。", "add": "收藏", "had": "已在词表", "sv": "已收藏"};
+const rdF=(s,o)=>s.replace(/\{(\w)\}/g,(m,k)=>o[k]),rdRes=r=>(S.gram||{})["rd-"+r.id];
+const rdTitle=(r,big)=>`<b lang="${RL.lang}"${big?' style="font-size:24px;line-height:1.25"':""}>${esc(r.t[0])}</b><div class="small muted">${esc(r.t[1])}</div>`;
+const rdFull=p=>`<div style="margin-top:16px"><p lang="${RL.lang}" style="font-size:19px;line-height:1.65;margin:0">${esc(p[0])} ${spk(p[0],RL.say)}</p><p class="rtr muted" style="margin:4px 0 0"${RD.tr?"":" hidden"}>${esc(p[1])}</p></div>`;
+const rdHide=()=>S.rlisten&&RD&&Object.keys(RD.got).length<RD.r.q.length;
+const rdPara=(p,i)=>rdHide()?`<div class="row" style="margin-top:8px"><b>${i+1}</b>${spk(p[0],RL.say)}</div>`:rdFull(p);
+const rdWord=w=>`<div><b lang="${RL.lang}">${esc(w[0])}</b> ${spk(w[0],RL.say)} <span class="muted" style="display:block;margin-top:-6px">${esc(w[1])}</span></div>`;
+const rdHas=w=>all().some(x=>x.en.toLowerCase()===w[0].toLowerCase());
+const rdMake=w=>{const en=w[0],e=w[3]||["",""],i=e[0].toLowerCase().indexOf(en.toLowerCase());return {id:"m:"+en.toLowerCase(),at:Date.now(),deck:"m",en,pos:w[2],zh:w[1],exe:i<0?"":e[0].slice(0,i)+"["+e[0].slice(i,i+en.length)+"]"+e[0].slice(i+en.length),exz:i<0?"":e[1],hook:"",ipa:""}};
+const rdAlt=(t,s)=>t.replace(/,\s*(?![^(]*\))/g,s);
+const rdBtn=(w,i)=>RD.sv[i]?`<button class="btn" style="padding:4px 12px;white-space:nowrap" disabled>${RL.sv} ✓</button>`:rdHas(w)?`<span class="small muted" style="text-align:right">${RL.had}</span>`:`<button class="btn" style="padding:4px 12px;white-space:nowrap" data-rsave="${i}" aria-label="${esc(RL.add+": "+w[0])}">+ ${RL.add}</button>`;
+const rdRow=(w,i)=>`<div class="row" data-rw="${i}" style="justify-content:space-between;gap:4px 10px;padding:4px 0;flex-wrap:nowrap"><div style="min-width:0;flex:1">${rdWord(w)}</div>${rdBtn(w,i)}</div>`;
+/* today's plan: S.plan={d,n0 = words started when the day began, rd, g}. Steps tick themselves off. */
+const started=()=>Object.keys(S.srs).length;
+function plan(){if(!S.plan||S.plan.d!==today())S.plan={d:today(),n0:started()};return S.plan}
+function planDone(k){plan()[k]=1}
+function planCard(){const p=plan(),due=all().filter(isDue).length,nw=Math.max(0,started()-p.n0),left=all().length-started(),
+ st=[[nw>=10||!left,RL.p2+(nw&&nw<10?` (${rdF(RL.p2n,{n:nw})})`:""),`<a class="btn" href="#learn" style="text-decoration:none">${RL.go}</a>`],
+ [!due&&started()>0,due||!started()?rdF(RL.p1,{n:due}):RL.p1d,`<a class="btn" href="#practice" style="text-decoration:none">${RL.go}</a>`],
+ [p.rd,RL.p3,`<button class="btn" data-rnext>${RL.go}</button>`],[p.g,RL.p4,`<a class="btn" href="#usage" style="text-decoration:none">${RL.go}</a>`]],a=st.filter(x=>x[0]).length;
+ return `<h2>${RL.ph} <span class="small muted" style="font-weight:400">${a===4?RL.fin:rdF(RL.of,{a,b:4})}</span></h2><div id="plan" class="deck" style="display:block">${st.map(x=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;min-height:52px"><span class="${x[0]?"muted":""}" style="display:flex"><span aria-hidden="true" style="flex:0 0 24px;font-weight:700;color:var(--ok)">${x[0]?"✓":"○"}</span><span>${x[1]}</span></span>${x[0]?"":x[2]}</div>`).join("")}</div>`}
+const rdDone=()=>window.READS.filter(rdRes).length;
+const rdLink=(t,c)=>`<a class="btn ${c||""}" href="#read" style="text-decoration:none;display:inline-flex;align-items:center">${t}</a>`;
+const readCard=()=>`<h2>${RL.h}</h2><div class="deck"><div><b>${RL.one}</b><div class="small muted" style="margin-top:2px">${rdF(RL.sub,{n:window.READS.length,d:rdDone()})}</div></div><div class="acts">${rdLink(RL.go,"or")}</div></div>`;
+// The next text or dialogue: the first undone one after the last finished one (or after i), then any undone one, then the weakest score.
+const upNext=(L,f,i)=>{if(i==null){i=-1;L.forEach((x,j)=>{if(f(x))i=j})}const r=i<0?L:[...L.slice(i+1),...L.slice(0,i)];return r.find(x=>!f(x))||[...r].sort((x,y)=>f(x).bp-f(y).bp)[0]};
+const upCard=(b,k,id,go)=>`<h2>接着练</h2><div class="deck" id="upNext"><div>${b}</div><div class="acts"><button class="btn or" data-${k}="${id}">${go}</button></div></div>`;
+const lvJump=(L,f,gs)=>`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">${gs.map((g,i)=>`<button class="btn" data-jump="${i}">${esc(g)} ${L.filter(x=>x.lv===g&&f(x)).length}/${L.filter(x=>x.lv===g).length}</button>`).join("")}</div>`;
+function vRead(){const gs=[...new Set(window.READS.map(r=>r.lv))];const u=upNext(window.READS,rdRes);return `<h1>${RL.h}</h1><p class="muted">${RL.intro}</p>${upCard(rdTitle(u),"read",u.id,rdRes(u)?RL.again:RL.open)}${lvJump(window.READS,rdRes,gs)}${gs.map((g,i)=>`<h2 id="lv${i}">${esc(g)}</h2><div class="decks">${window.READS.filter(r=>r.lv===g).map(r=>{const x=rdRes(r);return `<div class="deck"><div>${rdTitle(r)}${x?`<div class="small muted" style="margin-top:2px">${rdF(RL.score,{a:x.last,b:x.n,c:x.bp})}</div>`:""}</div><div class="acts"><button class="btn ${x?"":"pri"}" data-read="${r.id}">${x?RL.again:RL.open}</button></div></div>`}).join("")}</div>`).join("")}`}
+function startRead(id){const r=window.READS.find(x=>x.id===id);if(!r)return;RD={r,tr:false,sv:{},got:{},ord:r.q.map(()=>shuffle([1,2,3]))};renderRead();window.scrollTo(0,0)}
+function rdQ(i){const q=RD.r.q[i],g=RD.got[i],done=g!==undefined;return `<div data-rq="${i}" style="margin-top:22px"><p style="font-weight:600;font-size:18px;margin:0" lang="${RL.ql}">${i+1}. ${esc(q[0])}</p><div class="opts" style="grid-template-columns:minmax(0,1fr);margin-top:10px">${RD.ord[i].map(j=>`<button class="opt${done?j===1?" ok":j===g?" no":"":""}" style="font-size:17px;text-align:left;padding-inline:16px" data-ropt="${i}-${j}"${done?" disabled":""}>${esc(q[j])}</button>`).join("")}</div>${done?`<div class="fb ${g===1?"ok":"no"}" style="margin-top:10px">${g===1?RL.ok:RL.no}<div style="font-weight:400;color:var(--ink)">${esc(q[4])}</div></div>`:""}</div>`}
+function rdEnd(){const r=RD.r,n=r.q.length;if(Object.keys(RD.got).length<n)return "";const a=Object.values(RD.got).filter(x=>x===1).length,nx=upNext(window.READS,rdRes,window.READS.indexOf(r));
+ return `<div class="big" style="margin-top:24px;text-align:center">${a}/${n}</div><p class="muted" style="text-align:center">${rdF(RL.res,{a,b:n})}</p><div class="row" style="justify-content:center"><button class="btn or" data-read="${nx.id}">${RL.next}</button><button class="btn" data-read="${r.id}">${RL.retry}</button><button class="btn" data-rall>${RL.all}</button></div>`}
+function renderRead(){const r=RD.r;$("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h1>${RL.h}</h1><button class="btn" data-rall>${RL.all}</button></div>
+ <div class="tile">${corners}<div style="max-width:620px;margin:0 auto">${rdTitle(r,1)}<div class="row" style="margin:12px 0 4px"><button class="btn pri" data-say="${esc(r.p.map(p=>p[0]).join(" "))}">${RL.listen}</button>${rdHide()?"":`<button class="btn" id="rdTr" aria-expanded="${RD.tr}">${RD.tr?RL.trh:RL.tr}</button>`}${Object.keys(RD.got).length<r.q.length?`<button class="btn" id="rdLf" aria-pressed="${!!S.rlisten}">${S.rlisten?RL.lt:RL.lf}</button>`:""}</div>${rdHide()?`<p class="muted">${RL.lh}</p>`:""}
+ ${r.p.map(rdPara).join("")}${rdHide()?"":`<h2>${RL.w}</h2><div>${r.w.map(rdRow).join("")}</div>`}</div></div>
+ <div style="max-width:620px;margin:0 auto"><h2>${RL.q}</h2>${r.q.map((q,i)=>rdQ(i)).join("")}<div id="rdEnd" aria-live="polite">${rdEnd()}</div></div>`}
+function rdAnswer(i,j){if(!RD||RD.got[i]!==undefined)return;RD.got[i]=j;countAnswer(j===1);document.querySelector(`[data-rq="${i}"]`).outerHTML=rdQ(i);
+ const n=RD.r.q.length;if(Object.keys(RD.got).length===n){const a=Object.values(RD.got).filter(x=>x===1).length,k="rd-"+RD.r.id;S.gram=S.gram||{};const prev=S.gram[k],p=Math.round(100*a/n);S.gram[k]={last:a,n,bp:Math.max(p,prev?prev.bp:0)};planDone("rd");save();if(S.rlisten){const y=scrollY,h=document.documentElement.scrollHeight;renderRead();window.scrollTo(0,y+document.documentElement.scrollHeight-h)}else $("#rdEnd").innerHTML=rdEnd()}}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.jump){const h=document.getElementById("lv"+t.dataset.jump);if(h)h.scrollIntoView({block:"start"});return}
+ if(t.dataset.read){startRead(t.dataset.read);return}
+ if(t.dataset.rnext!==undefined){const r=upNext(window.READS,rdRes);location.hash="#read";startRead(r.id);return}
+ if(t.dataset.rsave!==undefined&&RD){const i=+t.dataset.rsave,w=RD.r.w[i];if(!rdHas(w))S.mine=(S.mine||[]).concat([rdMake(w)]);RD.sv[i]=1;save();document.querySelector(`[data-rw="${i}"]`).outerHTML=rdRow(w,i);return}
+ if(t.id==="rdLf"&&RD){S.rlisten=!S.rlisten;save();renderRead();return}
+ if(t.dataset.rall!==undefined){RD=null;route();return}
+ if(t.dataset.ropt){const[i,j]=t.dataset.ropt.split("-").map(Number);rdAnswer(i,j);return}
+ if(t.id==="rdTr"&&RD){RD.tr=!RD.tr;document.querySelectorAll(".rtr").forEach(x=>x.hidden=!RD.tr);t.textContent=RD.tr?RL.trh:RL.tr;t.setAttribute("aria-expanded",RD.tr)}});
+/* ---------- dialogues: the app plays one person, you say the other lines out loud ---------- */
+let TK=null;const TL={h:"情景对话",intro:"用来练口语的短对话。应用读对方的话，你大声说出自己的部分。",one:"练一段对话",sub:"共 {n} 段，已练 {d} 段",go:"开始",open:"开始",again:"再练",all:"全部对话",you:"你",turn:"轮到你了，用英语说：",hint:"提示第一个词",show:"显示原句",ok:"我说对了",no:"还不会",res:"{b} 句里说对了 {a} 句",miss:"需要再练的句子",next:"下一段",retry:"再练一遍",swap:"交换角色",whole:"听整段对话",score:"上次 {a}/{b}，最好 {c}%",say:"播放"};
+const tkT=l=>`<span lang="${RL.lang}" style="font-size:19px;line-height:1.5">${esc(l[1])}</span> ${spk(l[1],TL.say)}`,tkM=l=>l[2],tkHd=t=>[esc(t.t[0]),t.t[1]],tkFirst=l=>`<span lang="${RL.lang}">${esc(l[1].split(" ")[0].replace(/[.,!?]+$/,""))} …</span>`;
+const tkRes=t=>(S.gram||{})["tk-"+t.id],tkCls=` lang="${RL.lang}"`;
+const talkCard=()=>`<h2>${TL.h}</h2><div class="deck"><div><b>${TL.one}</b><div class="small muted" style="margin-top:2px">${rdF(TL.sub,{n:window.TALKS.length,d:window.TALKS.filter(tkRes).length})}</div></div><div class="acts"><a class="btn or" href="#talk" style="text-decoration:none;display:inline-flex;align-items:center">${TL.go}</a></div></div>`;
+function vTalk(){const gs=[...new Set(window.TALKS.map(t=>t.lv))],u=upNext(window.TALKS,tkRes),uh=tkHd(u);return `<h1>${TL.h}</h1><p class="muted">${TL.intro}</p>${upCard(`<b${tkCls}>${uh[0]}</b><div class="small muted">${esc(uh[1])}</div>`,"talk",u.id,tkRes(u)?TL.again:TL.open)}${lvJump(window.TALKS,tkRes,gs)}${gs.map((g,i)=>`<h2 id="lv${i}">${esc(g)}</h2><div class="decks">${window.TALKS.filter(t=>t.lv===g).map(t=>{const x=tkRes(t),h=tkHd(t);return `<div class="deck"><div><b${tkCls}>${h[0]}</b><div class="small muted">${esc(h[1])}</div>${x?`<div class="small muted" style="margin-top:2px">${rdF(TL.score,{a:x.last,b:x.n,c:x.bp})}</div>`:""}</div><div class="acts"><button class="btn ${x?"":"pri"}" data-talk="${t.id}">${x?TL.again:TL.open}</button></div></div>`}).join("")}</div>`).join("")}`}
+function startTalk(id,me){const t=window.TALKS.find(x=>x.id===id);if(!t)return;TK={t,me:me||0,i:0,sh:false,hi:false,got:{}};tkGo();window.scrollTo(0,0)}
+/* moves past the other person's line and plays it, then waits for yours */
+function tkGo(){const l=TK.t.l[TK.i];if(l&&l[0]!==TK.me){TK.i++;if(S.auto!==false)say(l[1])}TK.sh=TK.hi=false;if(TK.i>=TK.t.l.length)tkSave();renderTalk()}
+function tkSave(){if(TK.done)return;TK.done=true;const v=Object.values(TK.got),a=v.filter(Boolean).length,n=v.length,k="tk-"+TK.t.id;S.gram=S.gram||{};const prev=S.gram[k],p=Math.round(100*a/n);S.gram[k]={last:a,n,bp:Math.max(p,prev?prev.bp:0)};save()}
+const tkLine=(l,i)=>{const me=l[0]===TK.me;return `<div class="tkl" style="margin:10px ${me?"0 10px 28px":"28px 10px 0"};padding:10px 14px;border-radius:12px;border:1px solid var(--line);${me?"background:color-mix(in srgb,var(--ok) 9%,transparent)":""}"><div class="small muted" style="font-weight:700">${me?TL.you+" · ":""}${esc(TK.t.who[l[0]])}${me&&TK.got[i]!==undefined?TK.got[i]?" ✓":" ↻":""}</div>${tkT(l)}<div class="small muted">${esc(tkM(l))}</div></div>`};
+function renderTalk(){const t=TK.t,h=tkHd(t),end=TK.i>=t.l.length,l=t.l[TK.i],v=Object.values(TK.got),nx=upNext(window.TALKS,tkRes,window.TALKS.indexOf(t));
+ const turn=end?`<div class="big" style="margin-top:20px;text-align:center">${v.filter(Boolean).length}/${v.length}</div><p class="muted" style="text-align:center">${rdF(TL.res,{a:v.filter(Boolean).length,b:v.length})}</p><div class="row" style="justify-content:center"><button class="btn or" data-talk="${nx.id}">${TL.next}</button><button class="btn" data-talk="${t.id}" data-me="${TK.me}">${TL.retry}</button><button class="btn" data-talk="${t.id}" data-me="${1-TK.me}">${TL.swap}</button><button class="btn" data-say="${esc(t.l.map(x=>x[1]).join(" "))}">${TL.whole}</button></div>`
+ :TK.sh?`${tkLine(l,TK.i)}<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-tk="0">${TL.no}</button><button class="btn or" data-tk="1">${TL.ok}</button></div>`
+ :`<div style="margin-top:18px;text-align:center"><div class="small muted" style="font-weight:700">${TL.turn}</div><p style="font-size:20px;font-weight:600;margin:6px 0">${esc(tkM(l))}</p>${TK.hi?`<p class="muted" style="margin:0 0 6px;font-size:18px">${tkFirst(l)}</p>`:""}<div class="row" style="justify-content:center">${TK.hi?"":`<button class="btn" id="tkHint">${TL.hint}</button>`}<button class="btn pri" id="tkShow">${TL.show}</button></div></div>`;
+ $("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h1>${TL.h}</h1><button class="btn" data-tall>${TL.all}</button></div><div class="prog"><i style="width:${100*TK.i/t.l.length}%"></i></div><div class="tile">${corners}<div style="max-width:620px;margin:0 auto"><b style="font-size:22px"${tkCls}>${h[0]}</b><div class="small muted">${esc(h[1])}</div>${t.l.slice(0,TK.i).map(tkLine).join("")}<div id="tkTurn" aria-live="polite">${turn}</div></div></div>`;stats()}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.talk){startTalk(t.dataset.talk,+t.dataset.me||0);return}
+ if(t.dataset.tall!==undefined){TK=null;route();window.scrollTo(0,0);return}
+ if(!TK)return;const into=()=>{const x=$("#tkTurn");if(x)x.scrollIntoView({block:"nearest"})};
+ if(t.id==="tkHint"){TK.hi=true;renderTalk();into()}
+ else if(t.id==="tkShow"){TK.sh=true;renderTalk();if(S.auto!==false)say(TK.t.l[TK.i][1]);into()}
+ else if(t.dataset.tk!==undefined&&TK.sh){const ok=t.dataset.tk==="1";TK.got[TK.i]=ok;countAnswer(ok);TK.i++;tkGo();into()}});
+/* ---------- mixed test: 10 words and 10 grammar questions, then where the mistakes were ---------- */
+let MX=null;const ML={h:"综合小测",one:"找出薄弱的地方",sub:"10 个单词加 10 道用法题，大约 5 分钟",intro:"共 20 题：10 个单词（大多是你学过的），10 道不同类型的用法题。做完后会告诉你接下来该练什么。",go:"开始小测",open:"开始",quit:"结束",word:"选出正确的中文意思",ok:"答对了！",no:"不对。",next:"下一题 →",done:"小测完成",words:"单词",gram:"用法",again:"再测一次",back:"回到今天",bad:"再看看这些",mist:"练错题",all:"全部答对。",last:"上次 {a}/{b}，最好 {c}%"};
+const mxDis=w=>distract(w,3),mxM=zhs,mxCls="en",mxCount=countAnswer,mxW1=w=>`<b class="en">${esc(w.en)}</b> ${spk(w.en)}`,mxW=w=>`<div class="word en${w.ph?" ph":""}">${esc(w.en)} ${spk(w.en)}</div>`;
+const mxG=it=>`<div class="muted small" style="font-weight:700">${it.dn}</div>${it.body}`,mxFull=it=>it.after,mxO=o=>mxPy?pyHtml(o):esc(o),mxPy=false;
+const mxKeys=()=>UDRILLS.filter(d=>d[0]!=="wf"),mxItems=uItems;
+function mxWords(){const met=shuffle(all().filter(w=>S.srs[w.id])).sort((a,b)=>S.srs[a.id].b-S.srs[b.id].b).slice(0,30),fresh=all().filter(w=>!S.srs[w.id]&&w.deck!=="m").sort((a,b)=>qHash(a.id)-qHash(b.id)).slice(0,60);
+ const ws=shuffle(met).slice(0,fresh.length?8:10);return ws.concat(shuffle(fresh).slice(0,10-ws.length)).map(w=>({w,opts:shuffle([w].concat(mxDis(w))),ans:w}))}
+function mxStart(){const ks=shuffle(mxKeys()),gs=[];for(let i=0;gs.length<10;i++){const k=ks[i%ks.length],used=gs.map(x=>x.row),it=mxItems(k[0]).find(x=>!used.includes(x.row));if(it)gs.push(Object.assign(it,{dn:k[1]}))}
+ MX={q:shuffle(mxWords().concat(gs)),i:0,got:[]};mxDraw();window.scrollTo(0,0)}
+const mxOk=(it,x)=>it.w?x===it.w:x===it.ans;
+function mxDraw(){const n=MX.q.length,it=MX.q[MX.i];if(!it)return mxEnd();MX.open=false;
+ $("#main").innerHTML=`<div class="row" style="justify-content:space-between"><h1>${ML.h}</h1><button class="btn" id="mxQuit">${ML.quit}</button></div><div class="prog"><i style="width:${100*MX.i/n}%"></i></div><div class="small muted" style="margin-top:6px">${MX.i+1} / ${n}</div><div class="tile center">${corners}${it.w?`<div class="muted small" style="font-weight:700">${ML.word}</div>${mxW(it.w)}`:mxG(it)}<div class="opts">${it.opts.map((o,i)=>`<button class="opt${it.w?"":" "+mxCls}" data-mx="${i}">${it.w?esc(mxM(o)):mxO(o)}</button>`).join("")}</div><div id="fb" role="status"></div></div>`;stats()}
+function mxAns(b){const it=MX.q[MX.i],ok=mxOk(it,it.opts[+b.dataset.mx]);MX.open=true;MX.got[MX.i]=ok;document.querySelectorAll("[data-mx]").forEach(x=>{if(mxOk(it,it.opts[+x.dataset.mx]))x.classList.add("ok");else if(x===b)x.classList.add("no");x.disabled=true});
+ if(it.w)rGrade(it.w,ok);else{uqMark(it,ok);mxCount(ok)}save();
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?ML.ok:ML.no}${it.w?"":`<div style="font-weight:400;color:var(--ink);margin-top:4px">${mxFull(it)}<div class="small" style="margin-top:4px">${it.why}</div></div>`}</div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn or" id="mxNext">${ML.next}</button></div>`;$("#mxNext").focus()}
+function mxEnd(){const q=MX.q,g=MX.got,sc=f=>[q.filter((x,i)=>f(x)&&g[i]).length,q.filter(f).length],a=sc(()=>1),w=sc(x=>x.w),r=sc(x=>!x.w),bad=q.filter((x,i)=>!g[i]),p=Math.round(100*a[0]/a[1]);
+ if(!MX.done){MX.done=true;S.gram=S.gram||{};const o=S.gram.mix;S.gram.mix={last:a[0],n:a[1],bp:Math.max(p,o?o.bp:0)};save()}
+ const bar=(n,s)=>`<div style="display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin-top:8px"><span>${n}</span><span class="meter"><i style="width:${100*s[0]/s[1]}%"></i></span><b>${s[0]}/${s[1]}</b></div>`,ds=[...new Map(bad.filter(x=>!x.w).map(x=>[x.rk,x.dn]))];
+ $("#main").innerHTML=`<div class="tile center">${corners}<h1>${ML.done}</h1><div class="big">${p}%</div><div style="max-width:460px;margin:12px auto 0;text-align:left">${bar(ML.words,w)}${bar(ML.gram,r)}</div><div class="row" style="justify-content:center;margin-top:18px"><button class="btn or" id="mxGo">${ML.again}</button><a class="btn" href="#today" style="text-decoration:none;display:inline-flex;align-items:center">${ML.back}</a></div></div>${bad.length?`<h2>${ML.bad}</h2>${bad.map(x=>`<div class="mxr" style="font-size:18px;padding:12px 0;border-bottom:1px solid var(--line)">${x.w?`${mxW1(x.w)}<div class="muted">${esc(mxM(x.w))}</div>`:`${mxFull(x)}<div class="small muted" style="margin-top:2px">${x.why}</div>`}</div>`).join("")}<div class="row" style="margin-top:16px">${ds.map(([k,n])=>`<button class="btn" data-use="${k}">${n}</button>`).join("")}${w[0]<w[1]?`<button class="btn" data-prac="mist">${ML.mist}</button>`:""}</div>`:`<p>${ML.all}</p>`}`;stats();window.scrollTo(0,0)}
+function vMix(){const r=(S.gram||{}).mix;return `<h1>${ML.h}</h1><div class="tile">${corners}<p style="margin-top:0">${ML.intro}</p>${r?`<p class="muted">${rdF(ML.last,{a:r.last,b:r.n,c:r.bp})}</p>`:""}<button class="btn or" id="mxGo">${ML.go}</button></div>`}
+const mixCard=()=>{const r=(S.gram||{}).mix;return `<h2>${ML.h}</h2><div class="deck"><div><b>${ML.one}</b><div class="small muted" style="margin-top:2px">${r?rdF(ML.last,{a:r.last,b:r.n,c:r.bp}):ML.sub}</div></div><div class="acts"><a class="btn or" href="#mix" style="text-decoration:none;display:inline-flex;align-items:center">${ML.open}</a></div></div>`};
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.id==="mxGo")mxStart();else if(!MX)return;else if(t.id==="mxQuit"){MX=null;route()}else if(t.id==="mxNext"&&MX.open){MX.i++;mxDraw()}else if(t.dataset.mx!==undefined&&!MX.open)mxAns(t);else if(t.dataset.prac||t.dataset.use)MX=null});
+function route(){const h=(location.hash||"#today").slice(1);const VIEWS={today:vToday,check:vCheck,read:vRead,talk:vTalk,mix:vMix,learn:vLearn,practice:vPractice,sentences:vSentences,usage:vUsage,words:vWords,progress:vStats};const v=VIEWS[h]?h:"today";
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+(v==="check"||v==="read"||v==="talk"||v==="mix"?"today":v)));
  if(v==="practice"&&P){renderQ();stats();return}if(v==="sentences"&&SN){renderSN();stats();return}
+ if(v==="usage"&&U){renderU();stats();return}
+ if(v==="check"&&Q){renderCheck();stats();return}if(v==="read"&&RD){renderRead();stats();return}if(v==="talk"&&TK){renderTalk();return}if(v==="mix"&&MX){if(MX.open){MX.i++;MX.open=false}mxDraw();return}
  if(statRO){statRO.disconnect();statRO=null}$("#main").innerHTML=VIEWS[v]();if(v==="words")wRows();if(v==="progress")drawGrowth();stats();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===(location.hash||"#today")){e.preventDefault();if(a.id==="pBack")P=null;route()}});
@@ -400,12 +600,13 @@ function ordCheck(it,done){const got=it.pick.map(i=>it.ts[i]).join(" "),want=it.
 document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;
  if(t.dataset.say!==undefined){say(t.dataset.say);return}
  if(t.dataset.learn){L.deck=t.dataset.learn;S.lastDeck=L.deck;go("#learn");return}
+ if(t.id==="goHard"){S.ropt=Object.assign({n:500},S.ropt,{deck:"hard"});save();location.hash="#check";return}
  if(t.dataset.prac){P=null;startPractice(t.dataset.prac,S.pmode&&t.dataset.prac!=="mist"?S.pmode:"mix");if(location.hash!=="#practice")history.replaceState(null,"","#practice");document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#practice"));return}
  if(t.dataset.opt&&P&&!P.answered){const w=P.q[P.i].w,ok=t.dataset.opt===w.id;t.classList.add(ok?"ok":"no");document.querySelectorAll(".opt").forEach(o=>{if(o.dataset.opt===w.id)o.classList.add("ok");o.disabled=true});answer(ok);return}
  if(t.dataset.sbag!==undefined){const it=cur();if(it&&it.bag){it.pick.push(+t.dataset.sbag);drawBag(it)}return}
  if(t.dataset.spick!==undefined){const it=cur();if(it&&it.bag){it.pick.splice(+t.dataset.spick,1);drawBag(it)}return}
  if(t.dataset.sgap&&SN&&!SN.answered){const it=SN.q[SN.i],ok=t.dataset.sgap===it.w.id;document.querySelectorAll("[data-sgap]").forEach(b=>{if(b.dataset.sgap===it.w.id)b.classList.add("ok");else if(b===t)b.classList.add("no");b.disabled=true});snFeedback(ok,`答案是 <b class="en">${esc(it.w.en)}</b>，在句中写作“${esc(target(it.w))}”。`);return}
- if(t.dataset.del){S.mine=S.mine.filter(w=>w.id!==t.dataset.del);delete S.srs[t.dataset.del];save();wRows();return}
+ if(t.dataset.del){S.mine=S.mine.filter(w=>w.id!==t.dataset.del);delete S.srs[t.dataset.del];S.del=Object.assign({},S.del,{[t.dataset.del]:Date.now()});save();wRows();return}
  switch(t.id){
   case "lPrev":S.learn[L.deck]=Math.max(0,L.i-1);route();break;
   case "lNext":learnMark(false);break;case "lKnow":learnMark(true);break;
@@ -425,22 +626,23 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
   case "pQuit":P=null;route();break;
   case "pAgain":startPractice(S.pdeck,S.pmode);break;
   case "rst":$("#rstC").classList.add("on");break;case "rstN":$("#rstC").classList.remove("on");break;
-  case "rstY":S.srs={};S.days={};S.learn={};S.log={};save();route();break;}});
+  case "rstY":S.round=null;S.plan=null;S.rpos={};S.rt=Date.now();S.srs={};S.days={};S.learn={};S.log={};save();route();break;}});
 document.addEventListener("change",e=>{const id=e.target.id;if(id==="pAuto"){S.auto=e.target.checked;save()}if(id==="pSlow"){S.slow=e.target.checked;save()}if(id==="pVoice"){S.voice=e.target.value;save();say("Hello! Shall we get started?")}if(id==="lSelf"){S.selftest=e.target.checked;save();route()}if(id==="goalSel"){S.goal=+e.target.value;save();route()}if(id==="lDeck"){L.deck=e.target.value;S.lastDeck=L.deck;route()}if(id==="wDeck"){W.deck=e.target.value;wRows()}});
 document.addEventListener("input",e=>{if(e.target.id==="wQ"){W.q=e.target.value;wRows()}});
 document.addEventListener("submit",e=>{e.preventDefault();
  if(e.target.id==="tyF"&&P&&!P.answered){const it=P.q[P.i],v=$("#tyIn").value;if(!v.trim())return;
   if(it.type==="gap"){const r=checkEn(v,it.want);if(!r.ok&&checkEn(v,it.w.en).ok)return answer(false,`词选对了，但这里要用“${it.want}”这个形式。`,v);return answer(r.ok,r.note,v)}
-  const r=checkEn(v,it.w.en);answer(r.ok,r.note,v)}
+  const r=checkEn(v,it.w.en);if(!r.ok&&!it.near){const n=nearMiss(v,it);if(n){it.near=true;$("#fb").innerHTML=`<div class="fb" role="status" style="background:color-mix(in srgb,var(--or) 14%,transparent)">${esc(n)}</div>`;$("#tyIn").value="";$("#tyIn").focus();return}}answer(r.ok,r.note,v)}
  if(e.target.id==="addF"){const en=$("#aEn").value.trim(),zh=$("#aZh").value.trim();if(!en||!zh)return;const id="m:"+en.toLowerCase();if(all().some(w=>w.id===id)){$("#aMsg").textContent="“我的单词”里已经有这个词了。";return}
   let exe=$("#aExe").value.trim().replace(/\|/g," ");if(exe&&!exe.includes("[")){const k=exe.toLowerCase().indexOf(en.toLowerCase());if(k>=0)exe=exe.slice(0,k)+"["+exe.slice(k,k+en.length)+"]"+exe.slice(k+en.length)}
   if((exe.match(/\[/g)||[]).length>1)exe=exe.replace(/[\[\]]/g,"");
-  const h=$("#aHook").value.trim();S.mine=(S.mine||[]).concat([{id,deck:"m",en,pos:$("#aPos").value,zh:zh.replace(/;/g,"；"),exe,exz:$("#aExz").value.trim(),hook:h?"T:"+h:"",ipa:""}]);save();e.target.reset();$("#aMsg").textContent=`已添加“${en}”。`;wRows()}});
+  const h=$("#aHook").value.trim();S.mine=(S.mine||[]).concat([{id,at:Date.now(),deck:"m",en,pos:$("#aPos").value,zh:zh.replace(/;/g,"；"),exe,exz:$("#aExz").value.trim(),hook:h?"T:"+h:"",ipa:""}]);save();e.target.reset();$("#aMsg").textContent=`已添加“${en}”。`;wRows()}});
 document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea"))return;const h=location.hash;
  if(h==="#learn"&&!P){if(e.key==="ArrowRight")$("#lNext")?.click();if(e.key==="ArrowLeft")$("#lPrev")?.click()}
  if(P&&P.answered&&e.key==="Enter"){e.preventDefault();$("#qNext")?.click()}
+ if(U&&U.answered&&e.key==="Enter"){e.preventDefault();$("#uNext")?.click();return}
  if(SN&&SN.answered&&e.key==="Enter"){e.preventDefault();$("#snNext")?.click()}
- if(((P&&!P.answered)||(SN&&!SN.answered))&&/^[1-4]$/.test(e.key)){const o=document.querySelectorAll(".opt")[+e.key-1];if(o)o.click()}});
+ if(((P&&!P.answered)||(SN&&!SN.answered)||(U&&!U.answered))&&/^[1-4]$/.test(e.key)){const o=document.querySelectorAll(".opt")[+e.key-1];if(o)o.click()}});
 route();
 }
 </script>

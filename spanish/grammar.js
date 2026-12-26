@@ -222,7 +222,29 @@ ventana|la|ventanas|window
 idea|la|ideas|idea
 apartamento|el|apartamentos|flat
 noche|la|noches|night
-mapa|el|mapas|map`
+mapa|el|mapas|map`,
+si:`___ aquí, por favor. (tú)|Ven/Vienes/Venga|Come here, please.|venir, command with tú: ven.
+___ la puerta, por favor. (tú)|Cierra/Cierras/Cierre|Close the door, please.|A regular tú command looks like the él form: cierra.
+No ___ tan rápido. (tú)|hables/hablas/habla|Don't speak so fast.|A negative command uses the subjunctive: no hables.
+No te ___. (tú)|preocupes/preocupas/preocupa|Don't worry.|Negative command: no te preocupes.
+___ usted, por favor.|Pase/Pasa/Pasas|Come in, please.|usted command: pase, siéntese, diga.
+___ la verdad. (tú)|Di/Dices/Diga|Tell the truth.|decir, command with tú: di.
+___ los deberes ahora. (tú)|Haz/Haces/Haga|Do your homework now.|hacer, command with tú: haz.
+___ aquí conmigo. (tú)|Siéntate/Te sientas/Se siente|Sit here with me.|Positive command: the pronoun goes at the end.
+Chicos, ___ aquí un momento. (vosotros)|venid/venís/vengan|Guys, come here a moment.|vosotros command: change the -r of the infinitive to -d.
+Si ___ mañana, nos quedamos en casa.|llueve/lloverá/llueva|If it rains tomorrow, we'll stay at home.|After si for a real possibility: present tense, never the future.
+Si tengo tiempo, te ___ esta tarde.|llamaré/llamaría/llamara|If I have time, I'll call you this afternoon.|si + present, then future.
+Si ___ dinero, compraría una casa.|tuviera/tengo/tendría|If I had money, I would buy a house.|Not real: si + imperfect subjunctive, then conditional.
+Si fuera rica, ___ por todo el mundo.|viajaría/viajaré/viajo|If I were rich, I would travel all over the world.|si fuera ..., then conditional.
+Yo que tú, ___ con ella.|hablaría/hablaré/hablara|If I were you, I'd talk to her.|yo que tú + conditional: advice.
+Si me lo ___ antes, te habría ayudado.|hubieras dicho/habías dicho/has dicho|If you had told me before, I would have helped you.|A past that didn't happen: hubieras + participle.
+Llámame cuando ___.|llegues/llegas/llegarás|Call me when you arrive.|cuando + future moment: subjunctive.
+___ me esperas, voy contigo.|Si/Sí/Que|If you wait for me, I'll go with you.|si without an accent = if.
+No ___ eso, es peligroso. (tú)|hagas/haces/haz|Don't do that, it's dangerous.|hacer, negative command: no hagas.
+___ cuidado con el escalón. (tú)|Ten/Tienes/Tenga|Mind the step.|tener, command with tú: ten.
+El libro es mío, ___, por favor. (tú)|dámelo/me lo da/lo dame|That book is mine, give it to me, please.|Two pronouns at the end: da + me + lo.
+No me lo ___ todavía. (tú)|digas/dices/di|Don't tell me yet.|In a negative command the pronouns go in front.
+Si no ___, vas a llegar tarde.|sales ya/salgas ya/saldrás ya|If you don't leave now, you'll be late.|si + present.`
 };
 /* past tenses: infinitive|preterite yo..ellos (6)|past participle|imperfect yo..ellos (6)|preterite kind (r regular, i irregular, sp spelling change in yo, 3 stem change in él/ellos, y i→y) */
 window.GRAMMAR.past=`hablar|hablé|hablaste|habló|hablamos|hablasteis|hablaron|hablado|hablaba|hablabas|hablaba|hablábamos|hablabais|hablaban|r
@@ -337,3 +359,154 @@ seguir|seguí|seguiste|siguió|seguimos|seguisteis|siguieron|seguido|seguía|seg
 elegir|elegí|elegiste|eligió|elegimos|elegisteis|eligieron|elegido|elegía|elegías|elegía|elegíamos|elegíais|elegían|3
 construir|construí|construiste|construyó|construimos|construisteis|construyeron|construido|construía|construías|construía|construíamos|construíais|construían|i
 haber|hube|hubiste|hubo|hubimos|hubisteis|hubieron|habido|había|habías|había|habíamos|habíais|habían|i`;
+/* Choice drills (2026-12-26). Row: sentence with ___ | right/wrong/wrong | English | why. The first option is always the right one. */
+window.GRAMMAR.choice={
+pp:`Este regalo es ___ ti.|para/por|This present is for you.|Who receives it: para.
+Gracias ___ tu ayuda.|por/para|Thank you for your help.|Thanks are always gracias por.
+Estudio ___ ser ingeniera.|para/por|I'm studying to become an engineer.|Purpose, in order to: para + infinitive.
+Paseamos ___ el parque.|por/para|We walk through the park.|Movement through or around a place: por.
+Necesito el informe ___ el lunes.|para/por|I need the report by Monday.|A deadline: para.
+Trabajo ___ la mañana.|por/para|I work in the morning.|Parts of the day: por la mañana, por la tarde, por la noche.
+He pagado veinte euros ___ el libro.|por/para|I paid twenty euros for the book.|Exchange, price: por.
+Mañana salimos ___ Sevilla.|para/por|We leave for Seville tomorrow.|Destination: para.
+Te llamo ___ teléfono.|por/para|I'll call you by phone.|Means of communication: por teléfono, por correo.
+Cerraron la calle ___ la lluvia.|por/para|They closed the street because of the rain.|Cause: por.
+___ mí, un café con leche.|Para/Por|A coffee with milk for me.|Ordering for someone: para mí.
+Tomo la pastilla dos veces ___ día.|por/para|I take the pill twice a day.|Frequency: por día.
+Trabaja ___ una empresa holandesa.|para/por|She works for a Dutch company.|Employer: para.
+___ favor, ¿dónde está la estación?|Por/Para|Please, where is the station?|Fixed phrase: por favor.
+Este vaso es ___ el agua.|para/por|This glass is for water.|What something is used for: para.
+Lo hago ___ amor.|por/para|I do it for love.|Motive: por.
+___ ser extranjero, habla muy bien español.|Para/Por|For a foreigner, he speaks Spanish very well.|Comparison with what you'd expect: para.
+Pasamos ___ Madrid para ir a Toledo.|por/para|We go via Madrid to get to Toledo.|Route, via: por.
+___ fin hemos llegado.|Por/Para|We've finally arrived.|Fixed phrase: por fin.
+¿___ qué sirve esto?|Para/Por|What is this for?|Purpose: ¿para qué? ¿Por qué? means why.`,
+gus:`A mí me ___ el chocolate.|gusta/gustan/gusto|I like chocolate.|One thing (el chocolate) pleases me: gusta.
+A mí me ___ los gatos.|gustan/gusta/gusto|I like cats.|Plural thing (los gatos): gustan.
+¿A ti ___ gusta bailar?|te/tú/se|Do you like dancing?|A ti goes with te.
+A Marta ___ gusta el cine.|le/la/se|Marta likes the cinema.|A él, a ella, a usted: le. Never la.
+A nosotros ___ gusta viajar.|nos/les/nosotros|We like travelling.|A nosotros goes with nos.
+A mis padres ___ gusta la ópera.|les/le/los|My parents like the opera.|A ellos, a ellas, a ustedes: les.
+Me ___ leer y cocinar.|gusta/gustan/gusto|I like reading and cooking.|With infinitives always gusta, even with two.
+A vosotros ___ gusta el fútbol.|os/vos/les|You all like football.|A vosotros goes with os.
+Me ___ la cabeza.|duele/duelen/duelo|My head hurts.|doler works like gustar. One head: duele.
+A Juan le ___ los pies.|duelen/duele/duelo|Juan's feet hurt.|Plural (los pies): duelen.
+Me ___ mucho estas canciones.|encantan/encanta/encanto|I love these songs.|encantar works like gustar. Plural: encantan.
+¿Os ___ la película?|interesa/interesan/interesáis|Are you all interested in the film?|La película is singular: interesa.
+No me gusta el té. — A mí ___.|tampoco/también/sí|I don't like tea. — Me neither.|Agreeing with a negative: a mí tampoco.
+Me gusta el sol. — A mí ___.|también/tampoco/no|I like the sun. — Me too.|Agreeing with a positive: a mí también.
+A mi hermano no le ___ las verduras.|gustan/gusta/gusto|My brother doesn't like vegetables.|Las verduras is plural: gustan.
+Nos ___ mucho vivir aquí.|gusta/gustan/gustamos|We really like living here.|Followed by an infinitive (vivir): gusta.
+Me ___ dinero para el billete.|falta/faltan/falto|I'm short of money for the ticket.|faltar works like gustar. Dinero is singular: falta.
+¿Te ___ bien estos zapatos?|quedan/queda/quedas|Do these shoes fit you?|quedar bien = to fit. Zapatos is plural: quedan.`,
+refl:`Yo ___ levanto a las siete.|me/se/mi|I get up at seven.|levantarse: yo me levanto.
+¿Cómo ___ llamas?|te/se/tú|What's your name?|llamarse: tú te llamas.
+Mi hijo ___ ducha por la noche.|se/le/su|My son showers in the evening.|ducharse: él se ducha.
+Nosotros ___ acostamos tarde.|nos/se/os|We go to bed late.|acostarse: nosotros nos acostamos.
+¿A qué hora ___ despertáis?|os/se/vos|What time do you all wake up?|despertarse: vosotros os despertáis.
+Ellos ___ visten rápido.|se/les/los|They get dressed quickly.|vestirse: ellos se visten.
+Voy a duchar___ ahora.|me/se/te|I'm going to take a shower now.|The pronoun can be attached to the infinitive: ducharme.
+Usted ___ sienta aquí.|se/le/te|You sit here.|sentarse: usted se sienta.
+Mi hermana ___ el pelo cada día.|se lava/lava su/le lava|My sister washes her hair every day.|Body parts: lavarse el pelo, with the article and no su.
+¿Te ___ bien? Estás muy pálida.|sientes/sientas/siente|Do you feel well? You're very pale.|sentirse (to feel): te sientes. Te sientas is from sentarse (to sit down).
+Siempre me ___ de las llaves.|olvido/olvida/olvidan|I always forget my keys.|olvidarse de: yo me olvido de.
+Los niños ___ aburren en casa.|se/les/los|The children get bored at home.|aburrirse: ellos se aburren.
+Hoy ___ quedo en casa.|me/se/mi|I'm staying at home today.|quedarse = to stay: me quedo.
+¿___ vas ya? Es temprano.|Te/Se/Tú|Are you leaving already? It's early.|irse = to leave: te vas.
+Ana y Luis ___ casan en mayo.|se/les/nos|Ana and Luis are getting married in May.|casarse: ellos se casan.
+Primero me ___ los dientes y después me acuesto.|cepillo/cepilla/cepillan|First I brush my teeth and then I go to bed.|cepillarse: yo me cepillo.
+Estamos preparándo___ para salir.|nos/se/os|We're getting ready to go out.|Attached to -ando or -iendo: preparándonos.
+¿Por qué ___ enfadas conmigo?|te/se/me|Why are you getting angry with me?|enfadarse: tú te enfadas.`,
+obj:`¿Tienes el libro? — Sí, ___ tengo.|lo/la/le|Do you have the book? — Yes, I have it.|El libro (masculine thing): lo.
+¿Ves la casa? — Sí, ___ veo.|la/lo/le|Do you see the house? — Yes, I see it.|La casa (feminine): la.
+¿Compras los billetes? — Sí, ___ compro hoy.|los/les/las|Are you buying the tickets? — Yes, I'll buy them today.|Los billetes: los.
+¿Conoces a mis hermanas? — No, no ___ conozco.|las/les/los|Do you know my sisters? — No, I don't know them.|Direct object, feminine plural: las.
+___ escribo una carta a mi abuela.|Le/La/Lo|I'm writing my grandmother a letter.|To whom: indirect object, le.
+___ doy los caramelos a los niños.|Les/Los/Le|I give the sweets to the children.|To whom, plural: les.
+¿Me das la sal? — Sí, ___ doy ahora mismo.|te la/te lo/la te|Can you give me the salt? — Yes, right away.|Indirect before direct: te + la (la sal).
+¿Le das el libro a Ana? — Sí, ___ doy.|se lo/le lo/lo le|Will you give Ana the book? — Yes, I'll give it to her.|le or les becomes se before lo, la, los, las: se lo.
+Quiero ver___. (la película)|la/lo/le|I want to see it. (the film)|Attached to the infinitive: verla.
+___ llamo mañana, ¿vale? (a ti)|Te/Tú/Ti|I'll call you tomorrow, OK?|Object form of tú: te.
+¿Nos ayudas? — Claro, ___ ayudo.|os/nos/les|Will you help us? — Of course I'll help you.|Speaking to you all in Spain: os.
+Las llaves están aquí. ¿___ quieres?|Las/Los/Les|The keys are here. Do you want them?|Las llaves: las.
+El café ___ tomo sin azúcar.|lo/le/la|I take my coffee without sugar.|An object put first is repeated with lo.
+___ regalo flores a mi madre.|Le/La/Lo|I give my mother flowers.|To whom: le, repeated together with a mi madre.
+Pon___ en la mesa. (los platos)|los/las/les|Put them on the table. (the plates)|Attached to a command: ponlos.
+No ___ sé. ¿Por qué lo preguntas?|lo/la/le|I don't know. Why do you ask?|A whole idea: lo. No lo sé.
+¿La tarta? ___ he hecho yo.|La/Lo/Le|The cake? I made it.|La tarta: la, before he hecho.
+¿Las fotos? Ya ___ he enviado a Luis.|se las/le las/las se|The photos? I've already sent them to Luis.|le becomes se before las: se las.`,
+subj:`Quiero que ___ conmigo.|vengas/vienes/venir|I want you to come with me.|querer que + subjunctive when the two people are different.
+Espero que ___ bien.|estés/estás/estar|I hope you're well.|esperar que + subjunctive.
+Cuando ___ a casa, te llamo.|llegue/llego/llegaré|When I get home, I'll call you.|cuando + subjunctive for the future.
+Cuando ___ a casa, siempre ceno.|llego/llegue/llegaré|When I get home, I always have dinner.|cuando + indicative for a habit.
+No creo que ___ razón.|tenga/tiene/tener|I don't think he's right.|no creer que + subjunctive.
+Creo que ___ razón.|tiene/tenga/tener|I think he's right.|creer que (positive) + indicative.
+Es importante que ___ agua.|bebas/bebes/beber|It's important that you drink water.|es importante que + subjunctive.
+Es importante ___ agua.|beber/bebas/bebes|It's important to drink water.|Without que, use the infinitive.
+Ojalá ___ sol mañana.|haga/hace/hará|I hope it's sunny tomorrow.|ojalá is always followed by the subjunctive.
+Te lo explico para que lo ___.|entiendas/entiendes/entender|I'll explain it so that you understand.|para que + subjunctive.
+No ___ tan rápido, por favor.|hables/hablas/habla|Don't speak so fast, please.|A negative command uses the subjunctive: no hables.
+Me alegro de que ___ aquí.|estés/estás/estar|I'm glad you're here.|Feelings + que + subjunctive.
+Busco un piso que ___ balcón.|tenga/tiene/tener|I'm looking for a flat with a balcony.|Not a specific flat yet, so subjunctive.
+Tengo un piso que ___ balcón.|tiene/tenga/tener|I have a flat with a balcony.|A real, known flat, so indicative.
+Mis padres quieren que ___ más.|estudie/estudio/estudiar|My parents want me to study more.|querer que + subjunctive.
+Quiero ___ más.|estudiar/estudie/estudio|I want to study more.|The same person does both, so the infinitive.
+Te recomiendo que ___ este libro.|leas/lees/leer|I recommend that you read this book.|recomendar que + subjunctive.
+Está claro que ___ caro.|es/sea/ser|It's clear that it's expensive.|Certainty (está claro, es verdad) takes the indicative.
+Quizás ___ tarde, no lo sé.|llegue/llegar/llegando|Maybe I'll arrive late, I don't know.|quizás often takes the subjunctive, because it's not certain.
+Salimos antes de que ___.|llueva/llueve/llover|We're leaving before it rains.|antes de que + subjunctive, always.`,
+prep:`Voy ___ trabajo en bici.|al/en el/a|I go to work by bike.|ir a + el becomes al.
+Vivo ___ Madrid.|en/a/de|I live in Madrid.|en for being in a place, a for going there.
+Veo ___ mi hermana todos los días.|a/en/–|I see my sister every day.|A person as direct object takes a: the personal a.
+Pienso mucho ___ ti.|en/de/a|I think about you a lot.|pensar en.
+Sueño ___ viajar a Perú.|con/de/en|I dream of travelling to Peru.|soñar con.
+La reunión empieza ___ las nueve.|a/en/de|The meeting starts at nine.|a las + time.
+Trabajo ___ lunes a viernes.|de/por/en|I work from Monday to Friday.|de ... a ..., without articles.
+El tren sale ___ cinco minutos.|en/a/de|The train leaves in five minutes.|en + time = after that time.
+Me acuerdo ___ mi primera casa.|de/en/con|I remember my first house.|acordarse de.
+Vamos ___ pie.|a/en/por|We're going on foot.|a pie, but en coche, en tren, en bici.
+Es un jersey ___ lana.|de/con/en|It's a woollen jumper.|de for the material.
+Estoy harta ___ esperar.|de/a/con|I'm fed up with waiting.|harto / harta de.
+Mi clase es ___ la mañana.|por/en/a|My class is in the morning.|por la mañana, por la tarde, por la noche.
+Depende ___ precio.|del/en el/al|It depends on the price.|depender de + el becomes del.
+Vivo aquí ___ 2020.|desde/desde hace/hace|I've lived here since 2020.|desde + a point in time.
+Vivo aquí ___ tres años.|desde hace/desde/en|I've lived here for three years.|desde hace + a length of time.
+Empiezo ___ entender el español.|a/de/–|I'm starting to understand Spanish.|empezar a + infinitive.
+Acabo ___ llegar.|de/a/en|I've just arrived.|acabar de + infinitive = to have just done.
+Estamos ___ la playa.|en/a/por|We're at the beach.|estar en.
+Gracias ___ tu ayuda.|por/para/de|Thanks for your help.|gracias por.`,
+pi:`Ayer ___ al cine con Ana.|fui/iba/he ido|Yesterday I went to the cinema with Ana.|One finished event at a known time: preterite.
+De niño ___ al cine todos los domingos.|iba/fui/voy|As a child I used to go to the cinema every Sunday.|A habit in the past: imperfect.
+Mientras yo ___, sonó el teléfono.|dormía/dormí/duermo|While I was sleeping, the phone rang.|The background is imperfect, the interruption preterite.
+Cuando entré, todos ___.|cantaban/cantan/han cantado|When I came in, everyone was singing.|Something already going on: imperfect.
+El año pasado ___ tres veces a Sevilla.|viajé/viajaba/viajo|Last year I travelled to Seville three times.|A counted, finished number of times: preterite.
+Mi abuela ___ el pelo blanco.|tenía/tuvo/ha tenido|My grandmother had white hair.|Descriptions in the past: imperfect.
+En 2010 ___ mi hija.|nació/nacía/ha nacido|My daughter was born in 2010.|A single event: preterite.
+___ las ocho cuando llegamos.|Eran/Fueron/Era|It was eight o'clock when we arrived.|Telling the time in the past: always imperfect.
+Antes ___ en un pueblo pequeño.|vivíamos/viviremos/hemos vivido|We used to live in a small village.|antes (in the past, back then) goes with the imperfect.
+De repente ___ a llover.|empezó/empezaba/empezar|Suddenly it started to rain.|de repente introduces a sudden event: preterite.
+Esta mañana ___ un café. (Spain)|he tomado/tomaba/tomaré|This morning I had a coffee.|In Spain, today's events go in the present perfect.
+Todavía no ___ el libro.|he leído/leía/leer|I haven't read the book yet.|todavía no and ya go with the present perfect.
+Ayer no salí porque ___ cansado.|estaba/estaré/estoy|I didn't go out yesterday because I was tired.|The reason or state behind an event: imperfect.
+La fiesta ___ a las tres de la mañana.|terminó/terminar/terminado|The party ended at three in the morning.|The end of something: preterite.
+Hacía sol y los niños ___ en el parque.|jugaban/jugarán/juegan|It was sunny and the children were playing in the park.|Setting the scene: imperfect.
+Vivimos en Roma dos años y luego ___ a casa.|volvimos/volvíamos/hemos vuelto|We lived in Rome for two years and then went back home.|A closed period, then the next event: preterite.`,
+muy:`Hoy estoy ___ cansada.|muy/mucho/mucha|I'm very tired today.|muy + adjective.
+Trabajas ___.|mucho/muy/muchos|You work a lot.|verb + mucho.
+Tengo ___ hambre.|mucha/muy/mucho|I'm very hungry.|el hambre is feminine: mucha hambre.
+Hay ___ gente en la calle.|mucha/mucho/muchas|There are a lot of people in the street.|la gente is singular: mucha gente.
+Este libro es ___ mejor.|mucho/muy/más|This book is much better.|mucho mejor, mucho peor, mucho más, never muy.
+No hay ___ leche en la nevera.|nada de/ninguna/nadie|There's no milk in the fridge.|nada de + something you can't count.
+¿Hay ___ en casa?|alguien/algo de/alguno|Is there anyone home?|alguien = somebody, anybody.
+No ha venido ___.|nadie/alguien/nada de|Nobody has come.|no ... nadie: Spanish uses two negatives.
+¿Tienes ___ pregunta?|alguna/algún/ninguno|Do you have any questions?|alguna before a feminine noun.
+No tengo ___ problema.|ningún/ninguno/ninguna|I have no problem.|ninguno loses the -o before a masculine noun.
+Quiero ___ café, por favor. (another one)|otro/un otro/otra|I'd like another coffee, please.|otro never takes un.
+Hay ___ sitio para todos, no te preocupes.|bastante/bastantes/pocos|There's enough room for everyone, don't worry.|bastante agrees in number: bastante sitio, bastantes sillas.
+Hace ___ calor en verano.|mucho/muy/mucha|It's very hot in summer.|el calor is a noun: mucho calor.
+Hay ___ coches en el centro. (too many)|demasiados/demasiado/demasiadas|There are too many cars in the centre.|demasiado agrees with the noun.
+Habla ___ bien el inglés.|muy/mucho/mucha|She speaks English very well.|muy + adverb: muy bien, muy rápido.
+___ los días desayuno fruta.|Todos/Todo/Cada|I have fruit for breakfast every day.|todos los días, or cada día.`
+};
+/* Future and conditional: stems that are irregular. All other verbs use the infinitive. */
+window.GRAMMAR.futStem={tener:"tendr",hacer:"har",poder:"podr",poner:"pondr",salir:"saldr",venir:"vendr",decir:"dir",querer:"querr",saber:"sabr",haber:"habr"};
